@@ -1,0 +1,25 @@
+name: Key check
+# Checks the eBay-sold API keys saved in this repo's secrets. Run by hand (Actions > Key check > Run workflow).
+# Prints only whether each key is saved and the SoldComps answer to /usage (free – it uses no request). Never prints a key.
+on:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Keys saved
+        env:
+          TRAWL: ${{ secrets.TRAWL_API_KEY }}
+          COMPSNIPER: ${{ secrets.COMPSNIPER_API_KEY }}
+          COMPSAPI: ${{ secrets.COMPSAPI_API_KEY }}
+          SOLDCOMPS: ${{ secrets.SOLDCOMPS_API_KEY }}
+        run: |
+          for n in TRAWL COMPSNIPER COMPSAPI SOLDCOMPS; do v="${!n}"; if [ -n "$v" ]; then echo "$n: saved (${#v} characters)"; else echo "$n: MISSING"; fi; done
+      - name: SoldComps answers
+        env:
+          KEY: ${{ secrets.SOLDCOMPS_API_KEY }}
+        run: |
+          code=$(curl -s -o usage.json -w '%{http_code}' -H "Authorization: Bearer $KEY" https://api.sold-comps.com/usage)
+          echo "SoldComps /usage: HTTP $code"
+          cat usage.json; echo
+          test "$code" = "200"
