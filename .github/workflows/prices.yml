@@ -64,6 +64,12 @@ jobs:
           EBAY_APP_ID: ${{ secrets.EBAY_APP_ID }}
           EBAY_CERT_ID: ${{ secrets.EBAY_CERT_ID }}
           EBAY_CAMPAIGN_ID: ${{ secrets.EBAY_CAMPAIGN_ID }}
+      - name: Game rankings
+        # Market › Game rankings (prices/rankings.json): works only when the market indexes or the facts changed
+        if: always()
+        run: node build/rankings-test.js && node build/rankings.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: News
         if: always()
         run: node build/news.js
