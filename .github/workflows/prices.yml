@@ -70,6 +70,13 @@ jobs:
         run: node build/rankings-test.js && node build/rankings.js
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Watch list prices
+        # Minty Support › Watch list (Cataclysm Arcade): eBay sales read through Trawl once a week → prices/watch.json (figures only)
+        if: always()
+        run: node build/watch-test.js && node build/watch.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TRAWL_API_KEY: ${{ secrets.TRAWL_API_KEY }}
       - name: News
         if: always()
         run: node build/news.js
