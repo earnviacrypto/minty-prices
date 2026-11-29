@@ -71,12 +71,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Watch list prices
-        # Minty Support › Watch list (Cataclysm Arcade): eBay sales read through Trawl once a week → prices/watch.json (figures only)
+        # Products no price list carries (Cataclysm Arcade, Korean Pokémon booster boxes): eBay sales read once a week through
+        # Trawl, SoldComps when Trawl fails → prices/watch.json (figures only)
         if: always()
         run: node build/watch-test.js && node build/watch.js
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TRAWL_API_KEY: ${{ secrets.TRAWL_API_KEY }}
+          SOLDCOMPS_API_KEY: ${{ secrets.SOLDCOMPS_API_KEY }}
       - name: News
         if: always()
         run: node build/news.js
