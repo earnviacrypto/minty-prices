@@ -1,0 +1,53 @@
+name: Pictures for products TCGplayer has none of
+# build/picfill.js in the private job code (his order 30 Nov 2026): eBay's catalogue stock pictures, then photos of
+# matching eBay listings; every picture is cleaned up and checked by build/picclean.py (pure white background, product
+# ~85% of the frame, nothing cut off, straight, sharp, no shop names / prices / web addresses / watermarks) and only then
+# kept (cards-N releases → https://minty-data.pages.dev/cards/pf-<id>.jpg, list in prices/picfill.json).
+# First run stops at 50 pictures (PF_LIMIT) so they can be looked at before it runs on all.
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Most new pictures this run'
+        default: '50'
+  schedule:
+    - cron: '29 10 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: picfill
+  cancel-in-progress: false
+jobs:
+  pictures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Job code (private project)
+        uses: actions/checkout@v4
+        with:
+          repository: earnviacrypto/minty-jobs
+          token: ${{ secrets.JOBS_TOKEN }}
+          path: jobs
+      - name: Use the job code for this run only
+        run: cp -r jobs/build jobs/config.json jobs/package.json . && rm -rf jobs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Picture tools
+        run: |
+          sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq tesseract-ocr > /dev/null
+          pip install -q "rembg[cpu]==2.0.88" pytesseract opencv-python-headless pillow numpy
+          python3 -c "from rembg import new_session; new_session('isnet-general-use')"
+      - name: Tests
+        run: node build/picfill-test.js
+      - name: Find pictures
+        run: node build/picfill.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EBAY_APP_ID: ${{ secrets.EBAY_APP_ID }}
+          EBAY_CERT_ID: ${{ secrets.EBAY_CERT_ID }}
+          PF_LIMIT: ${{ github.event.inputs.limit || '50' }}
