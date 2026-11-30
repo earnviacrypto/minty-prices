@@ -5,6 +5,10 @@ name: CardTrader pictures
 # already on the site was read first.
 on:
   workflow_dispatch:
+    inputs:
+      minutes:
+        description: 'Minutes for this run (a short run still deploys his own pictures)'
+        default: '40'
   schedule:
     - cron: '43 8 * * *'
 permissions:
@@ -36,4 +40,4 @@ jobs:
           CARDTRADER_TOKEN: ${{ secrets.CARDTRADER_TOKEN }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CT_MINUTES: '40'
+          CT_MINUTES: ${{ github.event.inputs.minutes || '40' }}
