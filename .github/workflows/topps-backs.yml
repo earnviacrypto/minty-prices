@@ -1,0 +1,44 @@
+name: Topps card backs
+# build/tpbacks.js in the private job code (his order 30 Nov 2026): each Topps card's own back from Bulbapedia's set pages,
+# cut to the card's edge and squared to a flat card picture by build/tpbacks.py, kept on Minty's server (cards-N releases →
+# https://minty-data.pages.dev/cards/tpb-*.jpg, list in prices/tp-backs.json). First run 40 backs, looked at before the rest.
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Most backs this run'
+        default: '40'
+permissions:
+  contents: write
+concurrency:
+  group: tpbacks
+  cancel-in-progress: false
+jobs:
+  backs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Job code (private project)
+        uses: actions/checkout@v4
+        with:
+          repository: earnviacrypto/minty-jobs
+          token: ${{ secrets.JOBS_TOKEN }}
+          path: jobs
+      - name: Use the job code for this run only
+        run: cp -r jobs/build jobs/config.json jobs/package.json . && rm -rf jobs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Picture tools
+        run: pip install -q opencv-python-headless pillow numpy
+      - name: Tests
+        run: node build/tpbacks-test.js
+      - name: Backs
+        run: node build/tpbacks.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TPB_LIMIT: ${{ github.event.inputs.limit || '40' }}
