@@ -1,0 +1,36 @@
+name: Pictures to a release
+# Puts pictures made outside GitHub (30 Nov 2026: the Topps backs cleaned by hand-checked cutting) on a cards-N release.
+# The pictures wait on a temporary branch; this run uploads every file on it to the release and then deletes the branch,
+# so no picture stays in the code history.
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Temporary branch holding the pictures'
+        required: true
+      release:
+        description: 'Release to put them on (for example cards-6)'
+        required: true
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.branch }}
+          path: pics
+      - name: Upload
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd pics
+          files=$(git ls-files)
+          gh release upload "${{ github.event.inputs.release }}" $files --clobber -R "${{ github.repository }}"
+          echo "uploaded $(echo "$files" | wc -l) files"
+      - name: Remove the temporary branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X DELETE "repos/${{ github.repository }}/git/refs/heads/${{ github.event.inputs.branch }}"
