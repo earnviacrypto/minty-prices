@@ -3,13 +3,17 @@ name: Pictures for products TCGplayer has none of
 # matching eBay listings; every picture is cleaned up and checked by build/picclean.py (pure white background, product
 # ~85% of the frame, nothing cut off, straight, sharp, no shop names / prices / web addresses / watermarks) and only then
 # kept (cards-N releases → https://minty-data.pages.dev/cards/pf-<id>.jpg, list in prices/picfill.json).
-# First run stops at 50 pictures (PF_LIMIT) so they can be looked at before it runs on all.
+# First run stops at 50 pictures (PF_LIMIT) so they can be looked at before it runs on all. Every picture is also read by a
+# picture model (build/picjudge.py, CLIP) for backs of boxes, labels, lone cards, several items; review=1 only reads the kept ones.
 on:
   workflow_dispatch:
     inputs:
       limit:
         description: 'Most new pictures this run'
         default: '50'
+      review:
+        description: 'Only read the kept pictures with the picture model (1 = yes)'
+        default: '0'
   schedule:
     - cron: '29 10 * * *'
 permissions:
@@ -40,8 +44,10 @@ jobs:
       - name: Picture tools
         run: |
           sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq tesseract-ocr > /dev/null
-          pip install -q "rembg[cpu]==2.0.88" pytesseract opencv-python-headless pillow numpy
+          pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "rembg[cpu]==2.0.88" "open_clip_torch==4.2.2" pytesseract opencv-python-headless pillow numpy
           python3 -c "from rembg import new_session; new_session('isnet-general-use')"
+          python3 -c "import open_clip; open_clip.create_model_and_transforms('ViT-B-32', pretrained='openai')"
       - name: Tests
         run: node build/picfill-test.js
       - name: Find pictures
@@ -51,3 +57,4 @@ jobs:
           EBAY_APP_ID: ${{ secrets.EBAY_APP_ID }}
           EBAY_CERT_ID: ${{ secrets.EBAY_CERT_ID }}
           PF_LIMIT: ${{ github.event.inputs.limit || '50' }}
+          PF_REVIEW: ${{ github.event.inputs.review || '0' }}
