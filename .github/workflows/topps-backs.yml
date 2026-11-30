@@ -8,6 +8,9 @@ on:
       limit:
         description: 'Most backs this run'
         default: '40'
+      redo:
+        description: 'Clean every back again (1 = yes)'
+        default: '0'
 permissions:
   contents: write
 concurrency:
@@ -42,3 +45,4 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TPB_LIMIT: ${{ github.event.inputs.limit || '40' }}
+          TPB_REDO: ${{ github.event.inputs.redo || '0' }}
