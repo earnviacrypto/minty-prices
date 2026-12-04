@@ -53,28 +53,31 @@ jobs:
           for b in bad[:50]: print('not kept', *b)
           PY
       - name: Upload to the cards releases
+        # GitHub allows only so many new files a minute (4 Dec 2026: thousands of single uploads were refused), so the
+        # pictures go up as a few bundles of ~20 MB (cn-pictures-N.tar); the Cloudflare copy (build/cfdata.js) unpacks
+        # them into /cards/ under each picture's own name.
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
           cd out
-          ls > ../todo.txt
-          for tag in cards-7 cards-8 cards-9 cards-10 cards-11 cards-12 cards-13 cards-14 cards-15; do
-            [ -s ../todo.txt ] || break
-            have=$(gh release view "$tag" -R "${{ github.repository }}" --json assets --jq '.assets[].name' 2>/dev/null | sort)
-            n=$(printf '%s\n' "$have" | grep -c . || true)
-            # a file already on this release is replaced in place (same name)
-            comm -12 <(sort ../todo.txt) <(printf '%s\n' "$have") > ../here.txt || true
-            room=$((990 - n))
-            comm -23 <(sort ../todo.txt) <(printf '%s\n' "$have") | head -n "$((room > 0 ? room : 0))" > ../new.txt || true
-            cat ../here.txt ../new.txt > ../go.txt
-            [ -s ../go.txt ] || continue
-            split -l 40 ../go.txt ../part.
-            ls ../part.* | xargs -P 6 -I{} sh -c 'gh release upload "'$tag'" $(cat {}) --clobber -R "${{ github.repository }}" && rm {}'
-            echo "$tag: $(wc -l < ../go.txt) files"
-            grep -vxF -f ../go.txt ../todo.txt > ../left.txt || true; mv ../left.txt ../todo.txt
-          done
-          echo "left without room: $(wc -l < ../todo.txt)"
+          python3 - <<'PY'
+          import os, tarfile
+          files = sorted(os.listdir('.')); part, size, n, tf = 1, 0, 0, None
+          for f in files:
+              s = os.path.getsize(f)
+              if tf is None or size + s > 20 * 1048576:
+                  if tf: tf.close()
+                  tf = tarfile.open('../cn-pictures-%d.tar' % part, 'w', format=tarfile.USTAR_FORMAT); part += 1; size = 0
+              tf.add(f, arcname=f); size += s + 1024; n += 1
+          tf.close(); print(n, 'pictures in', part - 1, 'bundles')
+          PY
+          cd ..
+          old=$(gh release view cards-7 -R "${{ github.repository }}" --json assets --jq '.assets[].name' | grep -E '^cn-pictures-[0-9]+\.tar$' || true)
+          for f in cn-pictures-*.tar; do gh release upload cards-7 "$f" --clobber -R "${{ github.repository }}"; done
+          # a bundle left from a bigger earlier list goes
+          for o in $old; do [ -f "$o" ] || gh release delete-asset cards-7 "$o" -y -R "${{ github.repository }}"; done
+          ls -la cn-pictures-*.tar
       - name: Remove the temporary branch
         if: always()
         env:
