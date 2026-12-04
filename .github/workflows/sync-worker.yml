@@ -12,9 +12,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Deploy
         working-directory: sync-worker
-        # the saved key ends with a line break (the jobs trim it too – build/*.js keyOf): wrangler refuses it as a header
+        # the saved key is kept as pasted (a "Bearer …" line): the same reading as the jobs' keyOf (build/cfdata.js)
         run: |
-          export CLOUDFLARE_API_TOKEN="$(printf %s "$CF_T" | tr -d '[:space:]')" CLOUDFLARE_ACCOUNT_ID="$(printf %s "$CF_A" | tr -d '[:space:]')"
+          key() { if printf %s "$1" | grep -qE 'Bearer[[:space:]]+[A-Za-z0-9_.-]+'; then printf %s "$1" | grep -oE 'Bearer[[:space:]]+[A-Za-z0-9_.-]+' | head -1 | sed -E 's/Bearer[[:space:]]+//'; else printf %s "$1" | tr -d '[:space:]'; fi; }
+          export CLOUDFLARE_API_TOKEN="$(key "$CF_T")" CLOUDFLARE_ACCOUNT_ID="$(key "$CF_A")"
           npx --yes wrangler@4 deploy
         env:
           CF_T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
