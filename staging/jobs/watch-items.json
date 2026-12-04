@@ -1,0 +1,1408 @@
+{
+ "comment": "Products no price list carries, priced once a week from recent eBay sales (build/watch.js). One search per game; each sale is matched to exactly one product by its title (match, minus not); sales matching none or two products, opened/unsealed ones and mixed lots (skip) are left out. single = the title's numbers are not pack counts. name and set = the product as Minty's built-in list names it (lib/data/indie-sealed.json): the app prices items with that name from this file. Change version when this file changes so the next run reads again. must = every counted sale's title has it (the language, for country Pokémon). unit 'box' = the title's numbers count boxes, not packs. Korean Pokémon (his order 28 Nov 2026: Pokémon of every country) are Pokémon products whose set starts \"Korean\". Cards (29 Nov 2026): a game with 'cards' also runs that search and prices single cards from the built-in card list (file, a copy of Minty's lib/data/<game>-cards.json): a sale counts for exactly one card and one set – no sealed product, lot, playset, foil, alt-art, metal or graded copy.",
+ "version": 13,
+ "games": [
+  {
+   "id": "cataclysm",
+   "query": "cataclysm arcade",
+   "skip": [
+    "opened",
+    "unsealed",
+    "\\bplus\\b",
+    "card lot",
+    "paper on edge",
+    "\\bproxy\\b",
+    "\\bcustom\\b",
+    "playmat",
+    "sleeves",
+    "\\bsingles?\\b"
+   ],
+   "products": [
+    {
+     "id": "demo-booster-2026",
+     "match": "demo booster",
+     "not": [
+      "gama",
+      "demo tape",
+      "early bird"
+     ],
+     "name": "Demo Booster 2026 (15-card pack)",
+     "set": "Demo 2026"
+    },
+    {
+     "id": "gama-demo-tape",
+     "match": "gama|demo tape",
+     "not": [
+      "early bird"
+     ],
+     "name": "Demo Tape, GAMA Edition",
+     "set": "GAMA Expo 2026"
+    },
+    {
+     "id": "early-bird-pack",
+     "match": "early bird",
+     "not": [
+      "gama",
+      "demo tape",
+      "founder"
+     ],
+     "name": "Early Bird Limited Edition Booster Pack",
+     "set": "Early Bird (EB1)"
+    },
+    {
+     "id": "founders-pack",
+     "match": "founder'?s?'? edition.*pack",
+     "not": [
+      "display",
+      "\\bbox\\b",
+      "early bird",
+      "\\bcase\\b",
+      "pack ?master",
+      "prize pack",
+      "apex",
+      "preview",
+      "early access",
+      "promo pack"
+     ],
+     "name": "Crawling from the Wreckage Founders' Edition Booster Pack",
+     "set": "Crawling from the Wreckage: Founders' Edition"
+    },
+    {
+     "id": "founders-display",
+     "match": "founder'?s?'? edition.*(display|\\bbox\\b)",
+     "not": [
+      "early bird",
+      "\\bcase\\b",
+      "pack ?master",
+      "retailer bundle"
+     ],
+     "single": true,
+     "name": "Crawling from the Wreckage Founders' Edition Booster Display (24 packs)",
+     "set": "Crawling from the Wreckage: Founders' Edition"
+    },
+    {
+     "id": "retail-pack",
+     "match": "crawling from the wreckage.*pack",
+     "not": [
+      "founder",
+      "display",
+      "\\bbox\\b",
+      "prize pack",
+      "apex",
+      "preview",
+      "early access",
+      "promo pack"
+     ],
+     "name": "Crawling from the Wreckage Booster Pack",
+     "set": "Crawling from the Wreckage"
+    },
+    {
+     "id": "retail-display",
+     "match": "crawling from the wreckage.*(display|\\bbox\\b)",
+     "not": [
+      "founder",
+      "\\bcase\\b",
+      "retailer bundle"
+     ],
+     "single": true,
+     "name": "Crawling from the Wreckage Booster Display (24 packs)",
+     "set": "Crawling from the Wreckage"
+    },
+    {
+     "id": "founders-case",
+     "match": "founder'?s?'? edition.*\\bcase\\b|display case",
+     "not": [
+      "early bird",
+      "retailer bundle"
+     ],
+     "single": true,
+     "name": "Crawling from the Wreckage Founders' Edition Booster Display Case (6 displays)",
+     "set": "Crawling from the Wreckage: Founders' Edition"
+    },
+    {
+     "id": "pack-master",
+     "match": "pack ?master",
+     "not": [],
+     "single": true,
+     "name": "Crawling from the Wreckage Founders' Edition Pack Master Set",
+     "set": "Crawling from the Wreckage: Founders' Edition"
+    },
+    {
+     "id": "ks-prize-pack",
+     "match": "kickstarter.*prize pack|prize pack.*kickstarter|founder'?s?'? edition.*prize pack",
+     "not": [
+      "2026"
+     ],
+     "single": true,
+     "name": "Founders' Edition Prize Pack (Kickstarter Exclusive)",
+     "set": "Crawling from the Wreckage: Founders' Edition"
+    },
+    {
+     "id": "retailer-bundle",
+     "match": "retailer bundle",
+     "not": [],
+     "single": true,
+     "name": "Founder's Edition Retailer Bundle",
+     "set": "Crawling from the Wreckage: Founders' Edition"
+    },
+    {
+     "id": "op-kit",
+     "match": "organi[sz]ed play kit|\\bop kit\\b",
+     "not": [],
+     "single": true,
+     "name": "Founder's Edition Organized Play Kit",
+     "set": "Crawling from the Wreckage: Founders' Edition"
+    },
+    {
+     "id": "ks-promo-scrapper",
+     "match": "scrapper",
+     "not": [
+      "rising star"
+     ],
+     "single": true,
+     "name": "Kickstarter Promo Pack: Scrapper Backer",
+     "set": "Crawling from the Wreckage: Founders' Edition"
+    },
+    {
+     "id": "ks-promo-rising",
+     "match": "rising star",
+     "not": [
+      "scrapper"
+     ],
+     "single": true,
+     "name": "Kickstarter Promo Pack: Rising Star Backer",
+     "set": "Crawling from the Wreckage: Founders' Edition"
+    },
+    {
+     "id": "apex-boss-pack",
+     "match": "apex.*(boss|early access)",
+     "not": [
+      "preview"
+     ],
+     "single": true,
+     "name": "Apex Edition Bosses Early Access Pack",
+     "set": "Crawling from the Wreckage"
+    },
+    {
+     "id": "apex-preview",
+     "match": "apex.*preview|preview pack",
+     "not": [
+      "early access"
+     ],
+     "single": true,
+     "name": "Apex Faction 4 Card Preview Pack",
+     "set": "Crawling from the Wreckage"
+    },
+    {
+     "id": "prize-pack-2026",
+     "match": "prize pack 2026|2026 prize pack",
+     "not": [
+      "kickstarter",
+      "founder"
+     ],
+     "single": true,
+     "name": "Prize Pack 2026",
+     "set": "Crawling from the Wreckage"
+    }
+   ],
+   "cards": {
+    "query": "cataclysm arcade card",
+    "file": "cataclysm-cards.json"
+   }
+  },
+  {
+   "id": "pokemon",
+   "query": "pokemon korean booster box",
+   "must": "korean|\\bkor\\b|한글|한국",
+   "skip": [
+    "opened",
+    "unsealed",
+    "\\bcase\\b",
+    "japanese",
+    "\\bjp\\b",
+    "\\bjpn\\b",
+    "english",
+    "chinese",
+    "build (?:&|and) battle",
+    "battle box",
+    "\\bdeck\\b",
+    "starter",
+    "gift",
+    "special box",
+    "collection",
+    "\\btin\\b",
+    "\\betb\\b",
+    "elite trainer",
+    "\\bempty\\b",
+    "\\bproxy\\b",
+    "\\bsingles?\\b",
+    "card lot",
+    "\\bpsa\\b",
+    "\\bgraded\\b"
+   ],
+   "products": [
+    {
+     "id": "kr-sv8a",
+     "match": "(?:terastal fest).*\\bbox|\\bbox\\b.*(?:terastal fest)",
+     "not": [
+      "battle partners",
+      "heat ?wave arena",
+      "glory of team rocket|team rocket'?s? glory|\\bsv10\\b",
+      "black bolt|\\bsv11b\\b",
+      "white flare|\\bsv11w\\b",
+      "mega brave|\\bm1l\\b",
+      "mega symphonia|\\bm1s\\b",
+      "inferno ?x|\\bm2\\b"
+     ],
+     "unit": "box",
+     "name": "Terastal Festival ex Booster Box (Korean)",
+     "set": "Korean Terastal Festival ex"
+    },
+    {
+     "id": "kr-battle-partners",
+     "match": "(?:battle partners).*\\bbox|\\bbox\\b.*(?:battle partners)",
+     "not": [
+      "terastal fest",
+      "heat ?wave arena",
+      "glory of team rocket|team rocket'?s? glory|\\bsv10\\b",
+      "black bolt|\\bsv11b\\b",
+      "white flare|\\bsv11w\\b",
+      "mega brave|\\bm1l\\b",
+      "mega symphonia|\\bm1s\\b",
+      "inferno ?x|\\bm2\\b"
+     ],
+     "unit": "box",
+     "name": "Battle Partners Booster Box (Korean)",
+     "set": "Korean Battle Partners"
+    },
+    {
+     "id": "kr-sv9a",
+     "match": "(?:heat ?wave arena).*\\bbox|\\bbox\\b.*(?:heat ?wave arena)",
+     "not": [
+      "terastal fest",
+      "battle partners",
+      "glory of team rocket|team rocket'?s? glory|\\bsv10\\b",
+      "black bolt|\\bsv11b\\b",
+      "white flare|\\bsv11w\\b",
+      "mega brave|\\bm1l\\b",
+      "mega symphonia|\\bm1s\\b",
+      "inferno ?x|\\bm2\\b"
+     ],
+     "unit": "box",
+     "name": "Heat Wave Arena Booster Box (Korean)",
+     "set": "Korean Heat Wave Arena"
+    },
+    {
+     "id": "kr-sv10",
+     "match": "(?:glory of team rocket|team rocket'?s? glory|\\bsv10\\b).*\\bbox|\\bbox\\b.*(?:glory of team rocket|team rocket'?s? glory|\\bsv10\\b)",
+     "not": [
+      "terastal fest",
+      "battle partners",
+      "heat ?wave arena",
+      "black bolt|\\bsv11b\\b",
+      "white flare|\\bsv11w\\b",
+      "mega brave|\\bm1l\\b",
+      "mega symphonia|\\bm1s\\b",
+      "inferno ?x|\\bm2\\b"
+     ],
+     "unit": "box",
+     "name": "The Glory of Team Rocket Booster Box (Korean)",
+     "set": "Korean The Glory of Team Rocket"
+    },
+    {
+     "id": "kr-sv11b",
+     "match": "(?:black bolt|\\bsv11b\\b).*\\bbox|\\bbox\\b.*(?:black bolt|\\bsv11b\\b)",
+     "not": [
+      "terastal fest",
+      "battle partners",
+      "heat ?wave arena",
+      "glory of team rocket|team rocket'?s? glory|\\bsv10\\b",
+      "white flare|\\bsv11w\\b",
+      "mega brave|\\bm1l\\b",
+      "mega symphonia|\\bm1s\\b",
+      "inferno ?x|\\bm2\\b"
+     ],
+     "unit": "box",
+     "name": "Black Bolt Booster Box (Korean)",
+     "set": "Korean Black Bolt"
+    },
+    {
+     "id": "kr-sv11w",
+     "match": "(?:white flare|\\bsv11w\\b).*\\bbox|\\bbox\\b.*(?:white flare|\\bsv11w\\b)",
+     "not": [
+      "terastal fest",
+      "battle partners",
+      "heat ?wave arena",
+      "glory of team rocket|team rocket'?s? glory|\\bsv10\\b",
+      "black bolt|\\bsv11b\\b",
+      "mega brave|\\bm1l\\b",
+      "mega symphonia|\\bm1s\\b",
+      "inferno ?x|\\bm2\\b"
+     ],
+     "unit": "box",
+     "name": "White Flare Booster Box (Korean)",
+     "set": "Korean White Flare"
+    },
+    {
+     "id": "kr-m1l",
+     "match": "(?:mega brave|\\bm1l\\b).*\\bbox|\\bbox\\b.*(?:mega brave|\\bm1l\\b)",
+     "not": [
+      "terastal fest",
+      "battle partners",
+      "heat ?wave arena",
+      "glory of team rocket|team rocket'?s? glory|\\bsv10\\b",
+      "black bolt|\\bsv11b\\b",
+      "white flare|\\bsv11w\\b",
+      "mega symphonia|\\bm1s\\b",
+      "inferno ?x|\\bm2\\b"
+     ],
+     "unit": "box",
+     "name": "Mega Brave Booster Box (Korean)",
+     "set": "Korean Mega Brave"
+    },
+    {
+     "id": "kr-m1s",
+     "match": "(?:mega symphonia|\\bm1s\\b).*\\bbox|\\bbox\\b.*(?:mega symphonia|\\bm1s\\b)",
+     "not": [
+      "terastal fest",
+      "battle partners",
+      "heat ?wave arena",
+      "glory of team rocket|team rocket'?s? glory|\\bsv10\\b",
+      "black bolt|\\bsv11b\\b",
+      "white flare|\\bsv11w\\b",
+      "mega brave|\\bm1l\\b",
+      "inferno ?x|\\bm2\\b"
+     ],
+     "unit": "box",
+     "name": "Mega Symphonia Booster Box (Korean)",
+     "set": "Korean Mega Symphonia"
+    },
+    {
+     "id": "kr-m2",
+     "match": "(?:inferno ?x|\\bm2\\b).*\\bbox|\\bbox\\b.*(?:inferno ?x|\\bm2\\b)",
+     "not": [
+      "terastal fest",
+      "battle partners",
+      "heat ?wave arena",
+      "glory of team rocket|team rocket'?s? glory|\\bsv10\\b",
+      "black bolt|\\bsv11b\\b",
+      "white flare|\\bsv11w\\b",
+      "mega brave|\\bm1l\\b",
+      "mega symphonia|\\bm1s\\b"
+     ],
+     "unit": "box",
+     "name": "Inferno X Booster Box (Korean)",
+     "set": "Korean Inferno X"
+    }
+   ]
+  }
+ ],
+ "topps": {
+  "game": "pokemon",
+  "file": "topps-cards.json",
+  "queries": [
+   "topps pokemon chrome",
+   "topps pokemon tv animation",
+   "topps pokemon movie"
+  ],
+  "sealed": {
+   "queries": [
+    "topps pokemon booster box",
+    "topps pokemon booster pack",
+    "topps pokemon tin",
+    "topps pokemon canadian"
+   ],
+   "must": "topps",
+   "skip": [
+    "opened",
+    "unsealed",
+    "\\bempty\\b",
+    "resealed",
+    "wrapper",
+    "\\bpsa\\b",
+    "\\bbgs\\b",
+    "\\bcgc\\b",
+    "graded",
+    "\\bcase\\b",
+    "\\bproxy\\b",
+    "\\bcustom\\b",
+    "\\breplica\\b",
+    "\\bdisplay only\\b",
+    "\\bart\\s*card"
+   ],
+   "products": [
+    {
+     "id": "topps-tv1-box",
+     "name": "Topps TV Animation Series 1 Booster Box",
+     "set": "Topps TV Animation Series 1",
+     "match": "^(?=.*\\b(tv|animation)\\b)(?=.*(series 1|series one|1999))(?=.*\\bbox)",
+     "not": [
+      "chrome",
+      "movie",
+      "johto",
+      "advanced",
+      "series (2|two|3|three)",
+      "(small box|bonus|extra pack|blaster|retail box)",
+      "\\bpacks? from (?:the |a |one )?box|\\b(?:1|one|single|x1)\\s+(?:sealed\\s+|factory sealed\\s+)?(?:booster\\s+)?pack\\b|\\b(?:1|one) (?:&|and) (?:2|two)\\b|\\bboxes\\b",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ],
+     "unit": "box"
+    },
+    {
+     "id": "topps-tv1-pack-blue",
+     "name": "Topps TV Animation Series 1 Booster Pack (Blue Logo)",
+     "set": "Topps TV Animation Series 1",
+     "match": "^(?=.*\\b(tv|animation)\\b)(?=.*(series 1|series one|1999))(?=.*blue logo)(?=.*\\bpacks?\\b)",
+     "not": [
+      "chrome",
+      "movie",
+      "johto",
+      "advanced",
+      "series (2|two|3|three)",
+      "\\bbox",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ]
+    },
+    {
+     "id": "topps-tv1-squirtle-tin",
+     "name": "Topps TV Animation Series 1 Squirtle Tin",
+     "set": "Topps TV Animation Series 1",
+     "match": "^(?=.*squirtle)(?=.*\\btin\\b)",
+     "not": [
+      "chrome",
+      "movie",
+      "johto",
+      "advanced",
+      "empty",
+      "tin topper",
+      "card only",
+      "series (2|two)",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ],
+     "single": true
+    },
+    {
+     "id": "topps-tv2-pack",
+     "name": "Topps TV Animation Series 2 Booster Pack",
+     "set": "Topps TV Animation Series 2",
+     "match": "^(?=.*series (2|two)\\b)(?=.*\\bpacks?\\b)",
+     "not": [
+      "chrome",
+      "movie",
+      "johto",
+      "advanced",
+      "series (1|one|3|three)\\b",
+      "\\bbox",
+      "(rainbow|collector.?s edition|special collector)",
+      "silver",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ]
+    },
+    {
+     "id": "topps-tv2-box",
+     "name": "Topps TV Animation Series 2 Booster Box",
+     "set": "Topps TV Animation Series 2",
+     "match": "^(?=.*series (2|two)\\b)(?=.*\\bbox)",
+     "not": [
+      "chrome",
+      "movie",
+      "johto",
+      "advanced",
+      "series (1|one|3|three)\\b",
+      "(rainbow|collector.?s edition|special collector)",
+      "silver",
+      "(small box|bonus|extra pack|blaster|retail box)",
+      "\\bpacks? from (?:the |a |one )?box|\\b(?:1|one|single|x1)\\s+(?:sealed\\s+|factory sealed\\s+)?(?:booster\\s+)?pack\\b|\\b(?:1|one) (?:&|and) (?:2|two)\\b|\\bboxes\\b",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ],
+     "unit": "box"
+    },
+    {
+     "id": "topps-tv3-pack",
+     "name": "Topps TV Animation Series 3 Booster Pack",
+     "set": "Topps TV Animation Series 3",
+     "match": "^(?=.*series (3|three)\\b)(?=.*\\bpacks?\\b)",
+     "not": [
+      "chrome",
+      "movie",
+      "johto",
+      "advanced",
+      "series (1|one|2|two)\\b",
+      "\\bbox",
+      "(rainbow|collector.?s edition|special collector)",
+      "silver",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ]
+    },
+    {
+     "id": "topps-tv3-box",
+     "name": "Topps TV Animation Series 3 Booster Box",
+     "set": "Topps TV Animation Series 3",
+     "match": "^(?=.*series (3|three)\\b)(?=.*\\bbox)",
+     "not": [
+      "chrome",
+      "movie",
+      "johto",
+      "advanced",
+      "series (1|one|2|two)\\b",
+      "(rainbow|collector.?s edition|special collector)",
+      "silver",
+      "(small box|bonus|extra pack|blaster|retail box)",
+      "\\bpacks? from (?:the |a |one )?box|\\b(?:1|one|single|x1)\\s+(?:sealed\\s+|factory sealed\\s+)?(?:booster\\s+)?pack\\b|\\b(?:1|one) (?:&|and) (?:2|two)\\b|\\bboxes\\b",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ],
+     "unit": "box"
+    },
+    {
+     "id": "topps-mv1-box",
+     "name": "Topps Pokémon the First Movie Booster Box",
+     "set": "Topps Pokémon the First Movie",
+     "match": "^(?=.*(first movie|movie edition|mewtwo strikes|1999.*movie))(?=.*\\bbox)",
+     "not": [
+      "chrome",
+      "johto",
+      "advanced",
+      "movie 2000",
+      "2000 movie",
+      "black logo",
+      "(small box|bonus|extra pack|blaster|retail box)",
+      "\\bpacks? from (?:the |a |one )?box|\\b(?:1|one|single|x1)\\s+(?:sealed\\s+|factory sealed\\s+)?(?:booster\\s+)?pack\\b|\\b(?:1|one) (?:&|and) (?:2|two)\\b|\\bboxes\\b",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ],
+     "unit": "box"
+    },
+    {
+     "id": "topps-mv1-box-black",
+     "name": "Topps Pokémon the First Movie Booster Box (Black Logo)",
+     "set": "Topps Pokémon the First Movie",
+     "match": "^(?=.*(first movie|movie edition|mewtwo strikes|1999.*movie))(?=.*black logo)(?=.*\\bbox)",
+     "not": [
+      "chrome",
+      "johto",
+      "advanced",
+      "movie 2000",
+      "2000 movie",
+      "(small box|bonus|extra pack|blaster|retail box)",
+      "\\bpacks? from (?:the |a |one )?box|\\b(?:1|one|single|x1)\\s+(?:sealed\\s+|factory sealed\\s+)?(?:booster\\s+)?pack\\b|\\b(?:1|one) (?:&|and) (?:2|two)\\b|\\bboxes\\b",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ],
+     "unit": "box"
+    },
+    {
+     "id": "topps-mv1-pack",
+     "name": "Topps Pokémon the First Movie Booster Pack",
+     "set": "Topps Pokémon the First Movie",
+     "match": "^(?=.*(first movie|movie edition|mewtwo strikes|1999.*movie))(?=.*\\bpacks?\\b)",
+     "not": [
+      "chrome",
+      "johto",
+      "advanced",
+      "movie 2000",
+      "2000 movie",
+      "\\bbox",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ]
+    },
+    {
+     "id": "topps-mv2-pack",
+     "name": "Topps Pokémon the Movie 2000 Booster Pack",
+     "set": "Topps Pokémon the Movie 2000",
+     "match": "^(?=.*(movie 2000|2000 movie|power of one))(?=.*\\bpacks?\\b)",
+     "not": [
+      "chrome",
+      "johto",
+      "advanced",
+      "first movie",
+      "\\bbox",
+      "(rainbow|collector.?s edition|special collector)",
+      "silver",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ]
+    },
+    {
+     "id": "topps-mv2-box",
+     "name": "Topps Pokémon the Movie 2000 Booster Box",
+     "set": "Topps Pokémon the Movie 2000",
+     "match": "^(?=.*(movie 2000|2000 movie|power of one))(?=.*\\bbox)",
+     "not": [
+      "chrome",
+      "johto",
+      "advanced",
+      "first movie",
+      "(rainbow|collector.?s edition|special collector)",
+      "silver",
+      "(small box|bonus|extra pack|blaster|retail box)",
+      "\\bpacks? from (?:the |a |one )?box|\\b(?:1|one|single|x1)\\s+(?:sealed\\s+|factory sealed\\s+)?(?:booster\\s+)?pack\\b|\\b(?:1|one) (?:&|and) (?:2|two)\\b|\\bboxes\\b",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ],
+     "unit": "box"
+    },
+    {
+     "id": "topps-tc1-box",
+     "name": "Topps Chrome Series 1 Booster Box",
+     "set": "Topps Chrome Series 1",
+     "match": "^(?=.*chrome)(?=.*\\bbox)",
+     "not": [
+      "series (2|two)\\b",
+      "johto",
+      "advanced",
+      "\\bpacks? from (?:the |a |one )?box|\\b(?:1|one|single|x1)\\s+(?:sealed\\s+|factory sealed\\s+)?(?:booster\\s+)?pack\\b|\\b(?:1|one) (?:&|and) (?:2|two)\\b|\\bboxes\\b",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ],
+     "unit": "box"
+    },
+    {
+     "id": "topps-tc1-pack",
+     "name": "Topps Chrome Series 1 Booster Pack",
+     "set": "Topps Chrome Series 1",
+     "match": "^(?=.*chrome)(?=.*\\bpacks?\\b)",
+     "not": [
+      "series (2|two)\\b",
+      "johto",
+      "advanced",
+      "\\bbox",
+      "blister",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ]
+    },
+    {
+     "id": "topps-tc2-pack",
+     "name": "Topps Chrome Series 2 Booster Pack",
+     "set": "Topps Chrome Series 2",
+     "match": "^(?=.*chrome)(?=.*series (2|two)\\b)(?=.*\\bpacks?\\b)",
+     "not": [
+      "series (1|one)\\b",
+      "johto",
+      "advanced",
+      "\\bbox",
+      "blister",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ]
+    },
+    {
+     "id": "topps-jo1-box",
+     "name": "Topps Johto Series 1 Booster Box",
+     "set": "Topps Johto Series 1",
+     "match": "^(?=.*johto)(?=.*\\bbox)",
+     "not": [
+      "champions",
+      "league",
+      "series (3|three)\\b",
+      "advanced",
+      "\\bpacks? from (?:the |a |one )?box|\\b(?:1|one|single|x1)\\s+(?:sealed\\s+|factory sealed\\s+)?(?:booster\\s+)?pack\\b|\\b(?:1|one) (?:&|and) (?:2|two)\\b|\\bboxes\\b",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ],
+     "unit": "box"
+    },
+    {
+     "id": "topps-jo1-pack",
+     "name": "Topps Johto Series 1 Booster Pack",
+     "set": "Topps Johto Series 1",
+     "match": "^(?=.*johto)(?=.*\\bpacks?\\b)",
+     "not": [
+      "champions",
+      "league",
+      "series (3|three)\\b",
+      "advanced",
+      "\\bbox",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ]
+    },
+    {
+     "id": "topps-jo3-pack",
+     "name": "Topps Johto Series 3 Booster Pack (Europe)",
+     "set": "Topps Johto Series 3",
+     "match": "^(?=.*johto)(?=.*series (3|three)\\b)(?=.*\\bpacks?\\b)",
+     "not": [
+      "champions",
+      "league",
+      "advanced",
+      "\\bbox",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ]
+    },
+    {
+     "id": "topps-adv-box",
+     "name": "Topps Advanced Booster Box",
+     "set": "Topps Advanced",
+     "match": "^(?=.*advanced)(?=.*\\bbox)",
+     "not": [
+      "challenge",
+      "johto",
+      "\\bpacks? from (?:the |a |one )?box|\\b(?:1|one|single|x1)\\s+(?:sealed\\s+|factory sealed\\s+)?(?:booster\\s+)?pack\\b|\\b(?:1|one) (?:&|and) (?:2|two)\\b|\\bboxes\\b",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ],
+     "unit": "box"
+    },
+    {
+     "id": "topps-adc-pack",
+     "name": "Topps Advanced Challenge Booster Pack",
+     "set": "Topps Advanced Challenge",
+     "match": "^(?=.*advanced challenge)(?=.*\\bpacks?\\b)",
+     "not": [
+      "johto",
+      "\\bbox",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ]
+    },
+    {
+     "id": "topps-tv1-pikachu-tin",
+     "name": "Topps TV Animation Series 1 Pikachu Tin",
+     "set": "Topps TV Animation Series 1",
+     "match": "^(?=.*(series 1|series one|1999))(?=.*pikachu)(?=.*\\btin\\b)",
+     "not": [
+      "chrome",
+      "movie",
+      "johto",
+      "advanced",
+      "empty",
+      "tin topper",
+      "card only",
+      "topper only",
+      "flying",
+      "series (2|two)",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ],
+     "single": true
+    },
+    {
+     "id": "topps-tv1-bulbasaur-tin",
+     "name": "Topps TV Animation Series 1 Bulbasaur Tin",
+     "set": "Topps TV Animation Series 1",
+     "match": "^(?=.*bulbasaur)(?=.*\\btin\\b)",
+     "not": [
+      "chrome",
+      "movie",
+      "johto",
+      "advanced",
+      "empty",
+      "tin topper",
+      "card only",
+      "topper only",
+      "series (2|two)",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ],
+     "single": true
+    },
+    {
+     "id": "topps-tv1-charmander-tin",
+     "name": "Topps TV Animation Series 1 Charmander Tin",
+     "set": "Topps TV Animation Series 1",
+     "match": "^(?=.*charmander)(?=.*\\btin\\b)",
+     "not": [
+      "chrome",
+      "movie",
+      "johto",
+      "advanced",
+      "empty",
+      "tin topper",
+      "card only",
+      "topper only",
+      "series (2|two)",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ],
+     "single": true
+    },
+    {
+     "id": "topps-tv1-meowth-tin",
+     "name": "Topps TV Animation Series 1 Meowth Tin",
+     "set": "Topps TV Animation Series 1",
+     "match": "^(?=.*meowth)(?=.*\\btin\\b)",
+     "not": [
+      "chrome",
+      "movie",
+      "johto",
+      "advanced",
+      "empty",
+      "tin topper",
+      "card only",
+      "topper only",
+      "series (2|two)",
+      "team rocket",
+      "jessie",
+      "james",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ],
+     "single": true
+    },
+    {
+     "id": "topps-tv2-tin-ash",
+     "name": "Topps TV Animation Series 2 Tin (Ash, Misty and Brock)",
+     "set": "Topps TV Animation Series 2",
+     "match": "^(?=.*\\b(ash|misty|brock)\\b)(?=.*\\btin\\b)",
+     "not": [
+      "chrome",
+      "movie",
+      "johto",
+      "advanced",
+      "empty",
+      "tin topper",
+      "card only",
+      "topper only",
+      "series (1|one)\\b",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ],
+     "single": true
+    },
+    {
+     "id": "topps-tv2-tin-rocket",
+     "name": "Topps TV Animation Series 2 Tin (Team Rocket)",
+     "set": "Topps TV Animation Series 2",
+     "match": "^(?=.*(team rocket|jessie|james))(?=.*\\btin\\b)",
+     "not": [
+      "chrome",
+      "movie",
+      "johto",
+      "advanced",
+      "empty",
+      "tin topper",
+      "card only",
+      "topper only",
+      "series (1|one)\\b",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ],
+     "single": true
+    },
+    {
+     "id": "topps-tv2-tin-flying",
+     "name": "Topps TV Animation Series 2 Tin (Flying Pikachu)",
+     "set": "Topps TV Animation Series 2",
+     "match": "^(?=.*flying pikachu)(?=.*\\btin\\b)",
+     "not": [
+      "chrome",
+      "movie",
+      "johto",
+      "advanced",
+      "empty",
+      "tin topper",
+      "card only",
+      "topper only",
+      "series (1|one)\\b",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ],
+     "single": true
+    },
+    {
+     "id": "topps-tv2-tin-charizard",
+     "name": "Topps TV Animation Series 2 Tin (Charizard)",
+     "set": "Topps TV Animation Series 2",
+     "match": "^(?=.*charizard)(?=.*\\btin\\b)",
+     "not": [
+      "chrome",
+      "movie",
+      "johto",
+      "advanced",
+      "empty",
+      "tin topper",
+      "card only",
+      "topper only",
+      "series (1|one)\\b",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ],
+     "single": true
+    },
+    {
+     "id": "topps-tc2-box",
+     "name": "Topps Chrome Series 2 Booster Box",
+     "set": "Topps Chrome Series 2",
+     "match": "^(?=.*chrome)(?=.*series (2|two)\\b)(?=.*\\bbox)",
+     "not": [
+      "series (1|one)\\b",
+      "johto",
+      "advanced",
+      "\\bpacks? from (?:the |a |one )?box|\\b(?:1|one|single|x1)\\s+(?:sealed\\s+|factory sealed\\s+)?(?:booster\\s+)?pack\\b|\\b(?:1|one) (?:&|and) (?:2|two)\\b|\\bboxes\\b",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ],
+     "unit": "box"
+    },
+    {
+     "id": "topps-adv-pack",
+     "name": "Topps Advanced Booster Pack",
+     "set": "Topps Advanced",
+     "match": "^(?=.*advanced)(?=.*\\bpacks?\\b)",
+     "not": [
+      "challenge",
+      "johto",
+      "\\bbox",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ]
+    },
+    {
+     "id": "topps-adc-box",
+     "name": "Topps Advanced Challenge Booster Box",
+     "set": "Topps Advanced Challenge",
+     "match": "^(?=.*advanced challenge)(?=.*\\bbox)",
+     "not": [
+      "johto",
+      "(small box|bonus|extra pack|blaster|retail box)",
+      "\\bpacks? from (?:the |a |one )?box|\\b(?:1|one|single|x1)\\s+(?:sealed\\s+|factory sealed\\s+)?(?:booster\\s+)?pack\\b|\\b(?:1|one) (?:&|and) (?:2|two)\\b|\\bboxes\\b",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ],
+     "unit": "box"
+    },
+    {
+     "id": "topps-jlc-pack",
+     "name": "Topps Johto League Champions Booster Pack",
+     "set": "Topps Johto League Champions",
+     "match": "^(?=.*johto)(?=.*(champions|league))(?=.*\\bpacks?\\b)",
+     "not": [
+      "advanced",
+      "\\bbox",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ]
+    },
+    {
+     "id": "topps-tv2-tin-group",
+     "name": "Topps TV Animation Series 2 Tin (Pokémon group)",
+     "set": "Topps TV Animation Series 2",
+     "match": "^(?=.*series (2|two)\\b)(?=.*\\btin\\b)",
+     "not": [
+      "chrome",
+      "movie",
+      "johto",
+      "advanced",
+      "empty",
+      "tin topper",
+      "card only",
+      "topper only",
+      "series (1|one)\\b",
+      "ash",
+      "misty",
+      "brock",
+      "team rocket",
+      "jessie",
+      "james",
+      "flying",
+      "charizard",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ],
+     "single": true
+    },
+    {
+     "id": "topps-tv1-smallbox",
+     "name": "Topps TV Animation Series 1 Small Box (Bonus 1 Extra Pack)",
+     "set": "Topps TV Animation Series 1",
+     "match": "^(?=.*\\b(tv|animation)\\b)(?=.*(series 1|series one|1999))(?=.*(small box|bonus|extra pack|blaster|retail box))(?=.*\\bbox)",
+     "not": [
+      "chrome",
+      "johto",
+      "advanced",
+      "movie",
+      "series (2|two|3|three)",
+      "\\bpacks? from (?:the |a |one )?box|\\b(?:1|one|single|x1)\\s+(?:sealed\\s+|factory sealed\\s+)?(?:booster\\s+)?pack\\b|\\b(?:1|one) (?:&|and) (?:2|two)\\b|\\bboxes\\b",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ],
+     "unit": "box"
+    },
+    {
+     "id": "topps-tv2-box-rainbow",
+     "name": "Topps TV Animation Series 2 Booster Box (Rainbow Foil)",
+     "set": "Topps TV Animation Series 2",
+     "match": "^(?=.*series (2|two)\\b)(?=.*(rainbow|collector.?s edition|special collector))(?=.*\\bbox)",
+     "not": [
+      "chrome",
+      "johto",
+      "advanced",
+      "movie",
+      "silver",
+      "(small box|bonus|extra pack|blaster|retail box)",
+      "series (1|one|3|three)\\b",
+      "\\bpacks? from (?:the |a |one )?box|\\b(?:1|one|single|x1)\\s+(?:sealed\\s+|factory sealed\\s+)?(?:booster\\s+)?pack\\b|\\b(?:1|one) (?:&|and) (?:2|two)\\b|\\bboxes\\b",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ],
+     "unit": "box"
+    },
+    {
+     "id": "topps-tv2-box-silver",
+     "name": "Topps TV Animation Series 2 Booster Box (Silver Foil)",
+     "set": "Topps TV Animation Series 2",
+     "match": "^(?=.*series (2|two)\\b)(?=.*silver)(?=.*\\bbox)",
+     "not": [
+      "chrome",
+      "johto",
+      "advanced",
+      "movie",
+      "(rainbow|collector.?s edition|special collector)",
+      "(small box|bonus|extra pack|blaster|retail box)",
+      "series (1|one|3|three)\\b",
+      "\\bpacks? from (?:the |a |one )?box|\\b(?:1|one|single|x1)\\s+(?:sealed\\s+|factory sealed\\s+)?(?:booster\\s+)?pack\\b|\\b(?:1|one) (?:&|and) (?:2|two)\\b|\\bboxes\\b",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ],
+     "unit": "box"
+    },
+    {
+     "id": "topps-tv2-pack-rainbow",
+     "name": "Topps TV Animation Series 2 Booster Pack (Rainbow Foil)",
+     "set": "Topps TV Animation Series 2",
+     "match": "^(?=.*series (2|two)\\b)(?=.*(rainbow|collector.?s edition|special collector))(?=.*\\bpacks?\\b)",
+     "not": [
+      "chrome",
+      "johto",
+      "advanced",
+      "movie",
+      "silver",
+      "\\bbox",
+      "series (1|one|3|three)\\b",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ]
+    },
+    {
+     "id": "topps-tv2-pack-silver",
+     "name": "Topps TV Animation Series 2 Booster Pack (Silver Foil)",
+     "set": "Topps TV Animation Series 2",
+     "match": "^(?=.*series (2|two)\\b)(?=.*silver)(?=.*\\bpacks?\\b)",
+     "not": [
+      "chrome",
+      "johto",
+      "advanced",
+      "movie",
+      "(rainbow|collector.?s edition|special collector)",
+      "\\bbox",
+      "series (1|one|3|three)\\b",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ]
+    },
+    {
+     "id": "topps-tv2-smallbox",
+     "name": "Topps TV Animation Series 2 Small Box (Bonus 1 Extra Pack)",
+     "set": "Topps TV Animation Series 2",
+     "match": "^(?=.*series (2|two)\\b)(?=.*(small box|bonus|extra pack|blaster|retail box))(?=.*\\bbox)",
+     "not": [
+      "chrome",
+      "johto",
+      "advanced",
+      "movie",
+      "series (1|one|3|three)\\b",
+      "\\bpacks? from (?:the |a |one )?box|\\b(?:1|one|single|x1)\\s+(?:sealed\\s+|factory sealed\\s+)?(?:booster\\s+)?pack\\b|\\b(?:1|one) (?:&|and) (?:2|two)\\b|\\bboxes\\b",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ],
+     "unit": "box"
+    },
+    {
+     "id": "topps-tv3-box-rainbow",
+     "name": "Topps TV Animation Series 3 Booster Box (Rainbow Foil)",
+     "set": "Topps TV Animation Series 3",
+     "match": "^(?=.*series (3|three)\\b)(?=.*(rainbow|collector.?s edition|special collector))(?=.*\\bbox)",
+     "not": [
+      "chrome",
+      "johto",
+      "advanced",
+      "movie",
+      "silver",
+      "(small box|bonus|extra pack|blaster|retail box)",
+      "series (1|one|2|two)\\b",
+      "\\bpacks? from (?:the |a |one )?box|\\b(?:1|one|single|x1)\\s+(?:sealed\\s+|factory sealed\\s+)?(?:booster\\s+)?pack\\b|\\b(?:1|one) (?:&|and) (?:2|two)\\b|\\bboxes\\b",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ],
+     "unit": "box"
+    },
+    {
+     "id": "topps-tv3-box-silver",
+     "name": "Topps TV Animation Series 3 Booster Box (Silver Foil)",
+     "set": "Topps TV Animation Series 3",
+     "match": "^(?=.*series (3|three)\\b)(?=.*silver)(?=.*\\bbox)",
+     "not": [
+      "chrome",
+      "johto",
+      "advanced",
+      "movie",
+      "(rainbow|collector.?s edition|special collector)",
+      "(small box|bonus|extra pack|blaster|retail box)",
+      "series (1|one|2|two)\\b",
+      "\\bpacks? from (?:the |a |one )?box|\\b(?:1|one|single|x1)\\s+(?:sealed\\s+|factory sealed\\s+)?(?:booster\\s+)?pack\\b|\\b(?:1|one) (?:&|and) (?:2|two)\\b|\\bboxes\\b",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ],
+     "unit": "box"
+    },
+    {
+     "id": "topps-tv3-pack-rainbow",
+     "name": "Topps TV Animation Series 3 Booster Pack (Rainbow Foil)",
+     "set": "Topps TV Animation Series 3",
+     "match": "^(?=.*series (3|three)\\b)(?=.*(rainbow|collector.?s edition|special collector))(?=.*\\bpacks?\\b)",
+     "not": [
+      "chrome",
+      "johto",
+      "advanced",
+      "movie",
+      "silver",
+      "\\bbox",
+      "series (1|one|2|two)\\b",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ]
+    },
+    {
+     "id": "topps-tv3-pack-silver",
+     "name": "Topps TV Animation Series 3 Booster Pack (Silver Foil)",
+     "set": "Topps TV Animation Series 3",
+     "match": "^(?=.*series (3|three)\\b)(?=.*silver)(?=.*\\bpacks?\\b)",
+     "not": [
+      "chrome",
+      "johto",
+      "advanced",
+      "movie",
+      "(rainbow|collector.?s edition|special collector)",
+      "\\bbox",
+      "series (1|one|2|two)\\b",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ]
+    },
+    {
+     "id": "topps-tv3-smallbox",
+     "name": "Topps TV Animation Series 3 Small Box (Bonus 1 Extra Pack)",
+     "set": "Topps TV Animation Series 3",
+     "match": "^(?=.*series (3|three)\\b)(?=.*(small box|bonus|extra pack|blaster|retail box))(?=.*\\bbox)",
+     "not": [
+      "chrome",
+      "johto",
+      "advanced",
+      "movie",
+      "series (1|one|2|two)\\b",
+      "\\bpacks? from (?:the |a |one )?box|\\b(?:1|one|single|x1)\\s+(?:sealed\\s+|factory sealed\\s+)?(?:booster\\s+)?pack\\b|\\b(?:1|one) (?:&|and) (?:2|two)\\b|\\bboxes\\b",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ],
+     "unit": "box"
+    },
+    {
+     "id": "topps-mv1-smallbox",
+     "name": "Topps Pokémon the First Movie Small Box (Bonus 1 Extra Pack)",
+     "set": "Topps Pokémon the First Movie",
+     "match": "^(?=.*(first movie|movie edition|mewtwo strikes|1999.*movie))(?=.*(small box|bonus|extra pack|blaster|retail box))(?=.*\\bbox)",
+     "not": [
+      "chrome",
+      "johto",
+      "advanced",
+      "movie 2000",
+      "2000 movie",
+      "\\bpacks? from (?:the |a |one )?box|\\b(?:1|one|single|x1)\\s+(?:sealed\\s+|factory sealed\\s+)?(?:booster\\s+)?pack\\b|\\b(?:1|one) (?:&|and) (?:2|two)\\b|\\bboxes\\b",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ],
+     "unit": "box"
+    },
+    {
+     "id": "topps-mv2-box-silver",
+     "name": "Topps Pokémon the Movie 2000 Booster Box (Silver Foil)",
+     "set": "Topps Pokémon the Movie 2000",
+     "match": "^(?=.*(movie 2000|2000 movie|power of one))(?=.*silver)(?=.*\\bbox)",
+     "not": [
+      "chrome",
+      "johto",
+      "advanced",
+      "first movie",
+      "(rainbow|collector.?s edition|special collector)",
+      "(small box|bonus|extra pack|blaster|retail box)",
+      "\\bpacks? from (?:the |a |one )?box|\\b(?:1|one|single|x1)\\s+(?:sealed\\s+|factory sealed\\s+)?(?:booster\\s+)?pack\\b|\\b(?:1|one) (?:&|and) (?:2|two)\\b|\\bboxes\\b",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ],
+     "unit": "box"
+    },
+    {
+     "id": "topps-mv2-box-rainbow",
+     "name": "Topps Pokémon the Movie 2000 Booster Box (Rainbow Foil)",
+     "set": "Topps Pokémon the Movie 2000",
+     "match": "^(?=.*(movie 2000|2000 movie|power of one))(?=.*(rainbow|collector.?s edition|special collector))(?=.*\\bbox)",
+     "not": [
+      "chrome",
+      "johto",
+      "advanced",
+      "first movie",
+      "silver",
+      "(small box|bonus|extra pack|blaster|retail box)",
+      "\\bpacks? from (?:the |a |one )?box|\\b(?:1|one|single|x1)\\s+(?:sealed\\s+|factory sealed\\s+)?(?:booster\\s+)?pack\\b|\\b(?:1|one) (?:&|and) (?:2|two)\\b|\\bboxes\\b",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ],
+     "unit": "box"
+    },
+    {
+     "id": "topps-mv2-pack-rainbow",
+     "name": "Topps Pokémon the Movie 2000 Booster Pack (Rainbow Foil)",
+     "set": "Topps Pokémon the Movie 2000",
+     "match": "^(?=.*(movie 2000|2000 movie|power of one))(?=.*(rainbow|collector.?s edition|special collector))(?=.*\\bpacks?\\b)",
+     "not": [
+      "chrome",
+      "johto",
+      "advanced",
+      "first movie",
+      "silver",
+      "\\bbox",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ]
+    },
+    {
+     "id": "topps-mv2-pack-silver",
+     "name": "Topps Pokémon the Movie 2000 Booster Pack (Silver Foil)",
+     "set": "Topps Pokémon the Movie 2000",
+     "match": "^(?=.*(movie 2000|2000 movie|power of one))(?=.*silver)(?=.*\\bpacks?\\b)",
+     "not": [
+      "chrome",
+      "johto",
+      "advanced",
+      "first movie",
+      "(rainbow|collector.?s edition|special collector)",
+      "\\bbox",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ]
+    },
+    {
+     "id": "topps-tc2-blister",
+     "name": "Topps Chrome Series 2 Blister Pack",
+     "set": "Topps Chrome Series 2",
+     "match": "^(?=.*chrome)(?=.*series (2|two)\\b)(?=.*blister)",
+     "not": [
+      "series (1|one)\\b",
+      "johto",
+      "advanced",
+      "\\bbox",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ]
+    },
+    {
+     "id": "topps-jlc-box",
+     "name": "Topps Johto League Champions Booster Box",
+     "set": "Topps Johto League Champions",
+     "match": "^(?=.*johto)(?=.*(champions|league))(?=.*\\bbox)",
+     "not": [
+      "advanced",
+      "\\bpacks? from (?:the |a |one )?box|\\b(?:1|one|single|x1)\\s+(?:sealed\\s+|factory sealed\\s+)?(?:booster\\s+)?pack\\b|\\b(?:1|one) (?:&|and) (?:2|two)\\b|\\bboxes\\b",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ],
+     "unit": "box"
+    },
+    {
+     "id": "topps-adc-bonusbox",
+     "name": "Topps Advanced Challenge Bonus Box (1 Extra Pack)",
+     "set": "Topps Advanced Challenge",
+     "match": "^(?=.*advanced challenge)(?=.*(bonus|extra pack))(?=.*\\bbox)",
+     "not": [
+      "johto",
+      "\\bpacks? from (?:the |a |one )?box|\\b(?:1|one|single|x1)\\s+(?:sealed\\s+|factory sealed\\s+)?(?:booster\\s+)?pack\\b|\\b(?:1|one) (?:&|and) (?:2|two)\\b|\\bboxes\\b",
+      "canad|bi-?lingu|bilingue|fran[cç]ais|french"
+     ],
+     "unit": "box"
+    },
+    {
+     "id": "topps-tv1-box-ca",
+     "name": "Topps TV Animation Series 1 Booster Box (Canadian)",
+     "set": "Topps TV Animation Series 1",
+     "match": "^(?=.*(canad|bi-?lingu|bilingue|fran[cç]ais|french))(?=.*(series 1|series one|animat))(?=.*\\bbox)",
+     "not": [
+      "chrome",
+      "movie",
+      "johto",
+      "advanced",
+      "series (2|two|3|three)",
+      "(small box|bonus|extra pack|blaster|retail box)",
+      "\\bpacks? from (?:the |a |one )?box|\\b(?:1|one|single|x1)\\s+(?:sealed\\s+|factory sealed\\s+)?(?:booster\\s+)?pack\\b|\\b(?:1|one) (?:&|and) (?:2|two)\\b|\\bboxes\\b"
+     ],
+     "unit": "box"
+    },
+    {
+     "id": "topps-tv1-pack-ca",
+     "name": "Topps TV Animation Series 1 Booster Pack (Canadian)",
+     "set": "Topps TV Animation Series 1",
+     "match": "^(?=.*(canad|bi-?lingu|bilingue|fran[cç]ais|french))(?=.*(series 1|series one|animat))(?=.*\\bpacks?\\b)",
+     "not": [
+      "chrome",
+      "movie",
+      "johto",
+      "advanced",
+      "series (2|two|3|three)",
+      "\\bbox",
+      "\\b(24|36)\\s*-?\\s*(ct|count|packs?)\\b"
+     ]
+    },
+    {
+     "id": "topps-tv2-box-ca",
+     "name": "Topps TV Animation Series 2 Booster Box (Canadian)",
+     "set": "Topps TV Animation Series 2",
+     "match": "^(?=.*(canad|bi-?lingu|bilingue|fran[cç]ais|french))(?=.*series (2|two)\\b)(?=.*\\bbox)",
+     "not": [
+      "chrome",
+      "movie",
+      "johto",
+      "advanced",
+      "series (1|one|3|three)\\b",
+      "(small box|bonus|extra pack|blaster|retail box)",
+      "\\bpacks? from (?:the |a |one )?box|\\b(?:1|one|single|x1)\\s+(?:sealed\\s+|factory sealed\\s+)?(?:booster\\s+)?pack\\b|\\b(?:1|one) (?:&|and) (?:2|two)\\b|\\bboxes\\b"
+     ],
+     "unit": "box"
+    },
+    {
+     "id": "topps-tv3-box-ca",
+     "name": "Topps TV Animation Series 3 Booster Box (Canadian)",
+     "set": "Topps TV Animation Series 3",
+     "match": "^(?=.*(canad|bi-?lingu|bilingue|fran[cç]ais|french))(?=.*series (3|three)\\b)(?=.*\\bbox)",
+     "not": [
+      "chrome",
+      "movie",
+      "johto",
+      "advanced",
+      "series (1|one|2|two)\\b",
+      "(small box|bonus|extra pack|blaster|retail box)",
+      "\\bpacks? from (?:the |a |one )?box|\\b(?:1|one|single|x1)\\s+(?:sealed\\s+|factory sealed\\s+)?(?:booster\\s+)?pack\\b|\\b(?:1|one) (?:&|and) (?:2|two)\\b|\\bboxes\\b"
+     ],
+     "unit": "box"
+    },
+    {
+     "id": "topps-mv1-box-ca",
+     "name": "Topps Pokémon the First Movie Booster Box (Canadian)",
+     "set": "Topps Pokémon the First Movie",
+     "match": "^(?=.*(canad|bi-?lingu|bilingue|fran[cç]ais|french))(?=.*(first movie|movie edition|mewtwo strikes))(?=.*\\bbox)",
+     "not": [
+      "chrome",
+      "johto",
+      "advanced",
+      "movie 2000",
+      "2000 movie",
+      "(small box|bonus|extra pack|blaster|retail box)",
+      "\\bpacks? from (?:the |a |one )?box|\\b(?:1|one|single|x1)\\s+(?:sealed\\s+|factory sealed\\s+)?(?:booster\\s+)?pack\\b|\\b(?:1|one) (?:&|and) (?:2|two)\\b|\\bboxes\\b"
+     ],
+     "unit": "box"
+    },
+    {
+     "id": "topps-mv1-pack-ca",
+     "name": "Topps Pokémon the First Movie Booster Pack (Canadian)",
+     "set": "Topps Pokémon the First Movie",
+     "match": "^(?=.*(canad|bi-?lingu|bilingue|fran[cç]ais|french))(?=.*(first movie|movie edition|mewtwo strikes))(?=.*\\bpacks?\\b)",
+     "not": [
+      "chrome",
+      "johto",
+      "advanced",
+      "movie 2000",
+      "2000 movie",
+      "\\bbox",
+      "\\b(24|36)\\s*-?\\s*(ct|count|packs?)\\b"
+     ]
+    },
+    {
+     "id": "topps-mv2-box-ca",
+     "name": "Topps Pokémon the Movie 2000 Booster Box (Canadian)",
+     "set": "Topps Pokémon the Movie 2000",
+     "match": "^(?=.*(canad|bi-?lingu|bilingue|fran[cç]ais|french))(?=.*(movie 2000|2000 movie|power of one))(?=.*\\bbox)",
+     "not": [
+      "chrome",
+      "johto",
+      "advanced",
+      "first movie",
+      "(small box|bonus|extra pack|blaster|retail box)",
+      "\\bpacks? from (?:the |a |one )?box|\\b(?:1|one|single|x1)\\s+(?:sealed\\s+|factory sealed\\s+)?(?:booster\\s+)?pack\\b|\\b(?:1|one) (?:&|and) (?:2|two)\\b|\\bboxes\\b"
+     ],
+     "unit": "box"
+    },
+    {
+     "id": "topps-mv2-pack-ca",
+     "name": "Topps Pokémon the Movie 2000 Booster Pack (Canadian)",
+     "set": "Topps Pokémon the Movie 2000",
+     "match": "^(?=.*(canad|bi-?lingu|bilingue|fran[cç]ais|french))(?=.*(movie 2000|2000 movie|power of one))(?=.*\\bpacks?\\b)",
+     "not": [
+      "chrome",
+      "johto",
+      "advanced",
+      "first movie",
+      "\\bbox",
+      "\\b(24|36)\\s*-?\\s*(ct|count|packs?)\\b"
+     ]
+    }
+   ]
+  }
+ }
+}
