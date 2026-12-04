@@ -36,13 +36,18 @@ jobs:
               data = None
               for t in range(3):
                   try:
-                      data = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0', 'Referer': 'https://pktcg.app/'}), timeout=20).read(); break
+                      data = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0', 'Referer': 'https://' + url.split('/')[2] + '/'}), timeout=20).read(); break
                   except Exception:
                       time.sleep(1 + t * 2)
-              if data and len(data) > 3000 and (data[:4] == b'RIFF' and data[8:12] == b'WEBP' or data[:3] == b'\xff\xd8\xff'):
+              if data and len(data) > 3000 and (data[:4] == b'RIFF' and data[8:12] == b'WEBP' or data[:3] == b'\xff\xd8\xff' or data[:8] == b'\x89PNG\r\n\x1a\n'):
                   try:
                       im = Image.open(io.BytesIO(data)); im.load(); w, h = im.size
                       if w >= 200 and 0.6 < w / h < 0.85:
+                          if data[:4] != b'RIFF':
+                              # the official Taiwan site's PNG pictures: made WEBP, at most 600 wide, as the others
+                              im = im.convert('RGBA') if im.mode in ('P', 'LA') else im
+                              if w > 600: im = im.resize((600, round(h * 600 / w)), Image.LANCZOS)
+                              b = io.BytesIO(); im.save(b, 'WEBP', quality=88, method=6); data = b.getvalue()
                           open('out/' + name, 'wb').write(data); return None
                   except Exception:
                       pass
