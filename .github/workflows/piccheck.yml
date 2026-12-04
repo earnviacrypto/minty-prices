@@ -1,0 +1,36 @@
+name: Picture check
+# Minty's daily picture check (4 Dec 2026): every card picture the app takes from Minty's server lists (Cataclysm Arcade,
+# Topps Pokémon, old promo cards) fetched as the app fetches it – missing, odd shape, clear border, the same picture twice,
+# a Cataclysm card printed with another set's code. Publishes prices/piccheck.json, shown in Minty Support (Checks tab).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 9 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: piccheck
+  cancel-in-progress: false
+jobs:
+  piccheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Job code (private project)
+        uses: actions/checkout@v4
+        with:
+          repository: earnviacrypto/minty-jobs
+          token: ${{ secrets.JOBS_TOKEN }}
+          path: jobs
+      - name: Use the job code for this run only
+        run: cp -r jobs/build jobs/config.json jobs/package.json jobs/checks . && rm -rf jobs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Picture tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr && python3 -m pip install -q opencv-python-headless numpy
+      - name: Picture check
+        run: python3 build/piccheck.py --selftest && node build/piccheck-test.js && node build/piccheck.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
