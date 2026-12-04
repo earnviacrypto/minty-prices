@@ -1,0 +1,21 @@
+name: Sync service deploy
+# Puts sync-worker/ (Minty's sync service: device sync, and the list of slabs with no price) live on Cloudflare.
+# Run by hand (or by Claude) after the worker code changes.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy
+        working-directory: sync-worker
+        run: npx --yes wrangler@4 deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Check
+        run: |
+          curl -s https://minty-sync.kgb-seattle.workers.dev/v1/slabs | head -c 300; echo

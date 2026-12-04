@@ -1,0 +1,10 @@
+# Minty's sync service (minty-sync.kgb-seattle.workers.dev). Code: Minty-app-source/server/sync-worker.mjs (copied here).
+name = "minty-sync"
+main = "sync-worker.mjs"
+compatibility_date = "2025-11-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "minty-sync"
+database_id = "e45169ad-14e7-4b59-8641-a6fc4acd9838"

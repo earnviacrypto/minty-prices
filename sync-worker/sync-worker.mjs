@@ -1,0 +1,193 @@
+// Minty sync service (Cloudflare Worker + D1 database "minty-sync", bound as DB).
+// It only ever holds LOCKED data: every device encrypts the collection with a key that never leaves the devices; this
+// service cannot read it. Per group of synced devices it keeps one locked copy of the collection with a version number,
+// one access pass per device (only a hash of it), and for a few minutes a locked "pairing envelope" plus a one-time
+// invite, so a new device can join by typing a short code.
+//
+// Every call except creating a group and fetching an envelope comes from a member device:
+//   headers X-Group, X-Device, Authorization: Bearer <that device's own pass>
+//
+//   POST   /v1/group              {group, dev, auth}             create a group with this device as its first member
+//   GET    /v1/version                                           {version, members} (cheap; devices poll it)
+//   GET    /v1/blob                                              {version, data}
+//   PUT    /v1/blob?base=N                                       store a new locked copy if nobody else wrote since N
+//   POST   /v1/pair               {lookup, envelope, invite}     park the envelope and a one-time invite for 10 minutes
+//   GET    /v1/pair/<lookup>                                     fetch the envelope once; 5 wrong tries per hour per address
+//   POST   /v1/join               {group, invite, dev, auth}     (no member headers) the new device joins with the invite
+//   DELETE /v1/member/<dev>       {note}                         remove another device: it is refused from then on and
+//                                                                gets the locked note (who removed it) for ENDED_DAYS
+//   DELETE /v1/member/me                                         this device leaves; when the last one leaves, the group
+//                                                                and its copy are deleted
+//
+// Schema (run once in the D1 console):
+//   CREATE TABLE IF NOT EXISTS groups (id TEXT PRIMARY KEY, auth TEXT NOT NULL, version INTEGER NOT NULL DEFAULT 0,
+//     data TEXT, size INTEGER DEFAULT 0, created TEXT, updated TEXT);
+//   CREATE TABLE IF NOT EXISTS members (grp TEXT NOT NULL, dev TEXT NOT NULL, auth TEXT NOT NULL, ended TEXT, at TEXT,
+//     PRIMARY KEY (grp, dev));
+//   CREATE TABLE IF NOT EXISTS invites (grp TEXT NOT NULL, hash TEXT PRIMARY KEY, expires INTEGER NOT NULL);
+//   CREATE TABLE IF NOT EXISTS pairs (lookup TEXT PRIMARY KEY, envelope TEXT NOT NULL, expires INTEGER NOT NULL);
+//   CREATE TABLE IF NOT EXISTS tries (ip TEXT NOT NULL, at INTEGER NOT NULL);
+//   CREATE TABLE IF NOT EXISTS slabs (k TEXT PRIMARY KEY, card TEXT NOT NULL, seen INTEGER NOT NULL);  (made on first use)
+//
+// Graded cards with no price (3 Dec 2026, his order "Yeah, let's do this"): no free price list has graded prices for One
+// Piece, Gundam and most games, so each copy of Minty sends the slabs it can't price – card name, set, number, version,
+// rarity, grading company and grade; nothing else, no device or group – and the weekly price job (minty-jobs build/slabs.js)
+// reads the list and publishes the middle price of their recent sales (prices/slabs.json). No member headers needed.
+//   POST   /v1/slabs              {cards: [{g, n, s, no, pr, ra, co, gr}]}   up to 300 cards, refreshed each time they are sent
+//   GET    /v1/slabs                                                     {cards: [...]} seen in the last 60 days
+
+const MAX_BLOB = 1500000;          // ~1.5 MB of locked data per group – a large collection is a few hundred KB
+const PAIR_MINUTES = 10, TRIES_PER_HOUR = 5, ENDED_DAYS = 60;
+const ID = /^[A-Za-z0-9_-]{16,64}$/;
+const SLAB_MAX = 300, SLAB_ROWS = 20000, SLAB_DAYS = 60, SLAB_KEEP = 120;
+// One slab as sent: plain short text only.
+function slabCard(c) {
+  const f = (v, n) => typeof v === 'string' ? v.replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n) : '';
+  const o = { g: f(c && c.g, 40), n: f(c && c.n, 120), s: f(c && c.s, 120), no: f(c && c.no, 40), pr: f(c && c.pr, 60), ra: f(c && c.ra, 40), co: f(c && c.co, 12).toUpperCase(), gr: f(c && c.gr, 20) };
+  return /^[a-z0-9]{2,40}$/.test(o.g) && o.n && /^[A-Z]{2,12}$/.test(o.co) && o.gr ? o : null;
+}
+
+// Phone apps built on web views call from their own origin: allow it (every request still needs a device's pass).
+const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, POST, PUT, DELETE, OPTIONS', 'access-control-allow-headers': 'content-type, authorization, x-group, x-device', 'access-control-max-age': '86400' };
+const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: Object.assign({ 'content-type': 'application/json', 'cache-control': 'no-store' }, CORS) });
+const err = (status, message) => json({ error: message }, status);
+const nowIso = () => new Date().toISOString();
+
+async function sha256(s) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+function same(a, b) { // constant time
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+  let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0;
+}
+// The calling device: {g: group row, dev} – or {ended: note} for a removed device, or null.
+async function member(req, env) {
+  const grp = req.headers.get('x-group') || '', dev = req.headers.get('x-device') || '', tok = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
+  if (!ID.test(grp) || !ID.test(dev) || tok.length < 32) return null;
+  const m = await env.DB.prepare('SELECT auth, ended FROM members WHERE grp = ? AND dev = ?').bind(grp, dev).first();
+  if (!m || !same(m.auth, await sha256(tok))) return null;
+  if (m.ended) return { ended: m.ended };
+  const g = await env.DB.prepare('SELECT id, version FROM groups WHERE id = ?').bind(grp).first();
+  return g ? { g, dev } : null;
+}
+async function purge(env) {
+  const old = new Date(Date.now() - ENDED_DAYS * 864e5).toISOString();
+  await env.DB.prepare('DELETE FROM members WHERE ended IS NOT NULL AND at < ?').bind(old).run();
+  await env.DB.prepare('DELETE FROM invites WHERE expires < ?').bind(Date.now()).run();
+  await env.DB.prepare('DELETE FROM pairs WHERE expires < ?').bind(Date.now()).run();
+}
+
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url), p = url.pathname, m = req.method;
+    if (m === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+    try {
+      if (p === '/v1/group' && m === 'POST') {
+        const b = await req.json().catch(() => ({}));
+        if (!ID.test(b.group || '') || !ID.test(b.dev || '') || typeof b.auth !== 'string' || b.auth.length < 32) return err(400, 'bad group');
+        await purge(env);
+        const r = await env.DB.prepare('INSERT OR IGNORE INTO groups (id, auth, version, created, updated) VALUES (?, ?, 0, ?, ?)').bind(b.group, '-', nowIso(), nowIso()).run();
+        if (!r.meta || !r.meta.changes) return err(409, 'group exists');
+        await env.DB.prepare('INSERT INTO members (grp, dev, auth, at) VALUES (?, ?, ?, ?)').bind(b.group, b.dev, await sha256(b.auth), nowIso()).run();
+        return json({ ok: true, version: 0 });
+      }
+      if (p.startsWith('/v1/pair/') && m === 'GET') {
+        const ip = req.headers.get('cf-connecting-ip') || 'unknown', now = Date.now();
+        await env.DB.prepare('DELETE FROM tries WHERE at < ?').bind(now - 3600e3).run();
+        const t = await env.DB.prepare('SELECT COUNT(*) AS n FROM tries WHERE ip = ?').bind(ip).first();
+        if (t && t.n >= TRIES_PER_HOUR) return err(429, 'too many tries');
+        await env.DB.prepare('DELETE FROM pairs WHERE expires < ?').bind(now).run();
+        const lookup = p.slice(9);
+        const row = ID.test(lookup) ? await env.DB.prepare('SELECT envelope FROM pairs WHERE lookup = ?').bind(lookup).first() : null;
+        if (!row) { await env.DB.prepare('INSERT INTO tries (ip, at) VALUES (?, ?)').bind(ip, now).run(); return err(404, 'no such code'); }
+        await env.DB.prepare('DELETE FROM pairs WHERE lookup = ?').bind(lookup).run(); // one use only
+        return json({ envelope: row.envelope });
+      }
+      if (p === '/v1/join' && m === 'POST') {
+        const b = await req.json().catch(() => ({}));
+        if (!ID.test(b.group || '') || !ID.test(b.dev || '') || typeof b.auth !== 'string' || b.auth.length < 32 || typeof b.invite !== 'string' || b.invite.length < 32) return err(400, 'bad join');
+        const h = await sha256(b.invite);
+        const inv = await env.DB.prepare('SELECT grp, expires FROM invites WHERE hash = ?').bind(h).first();
+        if (!inv || inv.grp !== b.group || inv.expires < Date.now()) return err(404, 'no such invite');
+        await env.DB.prepare('DELETE FROM invites WHERE hash = ?').bind(h).run(); // one use only
+        if (!await env.DB.prepare('SELECT id FROM groups WHERE id = ?').bind(b.group).first()) return err(404, 'no such group');
+        await env.DB.prepare('INSERT OR REPLACE INTO members (grp, dev, auth, ended, at) VALUES (?, ?, ?, NULL, ?)').bind(b.group, b.dev, await sha256(b.auth), nowIso()).run();
+        return json({ ok: true });
+      }
+      if (p === '/v1/slabs' && (m === 'POST' || m === 'GET')) {
+        await env.DB.prepare('CREATE TABLE IF NOT EXISTS slabs (k TEXT PRIMARY KEY, card TEXT NOT NULL, seen INTEGER NOT NULL)').run();
+        const now = Date.now();
+        if (m === 'GET') {
+          const r = await env.DB.prepare('SELECT card FROM slabs WHERE seen > ? ORDER BY seen DESC LIMIT ?').bind(now - SLAB_DAYS * 864e5, SLAB_ROWS).all();
+          return json({ cards: ((r && r.results) || []).map(x => { try { return JSON.parse(x.card); } catch (_) { return null; } }).filter(Boolean) });
+        }
+        const b = await req.json().catch(() => ({}));
+        const cards = (Array.isArray(b.cards) ? b.cards : []).slice(0, SLAB_MAX).map(slabCard).filter(Boolean);
+        if (!cards.length) return err(400, 'no cards');
+        await env.DB.prepare('DELETE FROM slabs WHERE seen < ?').bind(now - SLAB_KEEP * 864e5).run();
+        const c = await env.DB.prepare('SELECT COUNT(*) AS n FROM slabs').first();
+        let added = 0;
+        for (const card of cards) {
+          const k = await sha256([card.g, card.n, card.s, card.no, card.pr, card.ra, card.co, card.gr].join('|').toLowerCase());
+          const r = await env.DB.prepare('UPDATE slabs SET seen = ? WHERE k = ?').bind(now, k).run();
+          if (r.meta && r.meta.changes) continue;
+          if (c && c.n + added >= SLAB_ROWS) continue; // full: known slabs still refresh, new ones wait
+          await env.DB.prepare('INSERT OR IGNORE INTO slabs (k, card, seen) VALUES (?, ?, ?)').bind(k, JSON.stringify(card), now).run(); added++;
+        }
+        return json({ ok: true, cards: cards.length });
+      }
+      const me = await member(req, env);
+      if (!me) return err(401, 'not allowed');
+      if (me.ended) return json({ error: 'removed', note: me.ended }, 410);
+      const g = me.g;
+      if (p === '/v1/version' && m === 'GET') { // + how many devices are in the group (sync only counts once a second one joins)
+        const c = await env.DB.prepare('SELECT COUNT(*) AS n FROM members WHERE grp = ? AND ended IS NULL').bind(g.id).first();
+        return json({ version: g.version, members: c ? c.n : 0 });
+      }
+      if (p === '/v1/blob' && m === 'GET') {
+        const r = await env.DB.prepare('SELECT version, data FROM groups WHERE id = ?').bind(g.id).first();
+        return json({ version: r.version, data: r.data || null });
+      }
+      if (p === '/v1/blob' && m === 'PUT') {
+        const base = parseInt(url.searchParams.get('base'), 10), data = await req.text();
+        if (!Number.isFinite(base)) return err(400, 'base version needed');
+        if (!data || data.length > MAX_BLOB) return err(413, 'too large');
+        const r = await env.DB.prepare('UPDATE groups SET data = ?, size = ?, version = version + 1, updated = ? WHERE id = ? AND version = ?')
+          .bind(data, data.length, nowIso(), g.id, base).run();
+        if (!r.meta || !r.meta.changes) return err(409, 'changed elsewhere');
+        return json({ ok: true, version: base + 1 });
+      }
+      if (p === '/v1/pair' && m === 'POST') {
+        const b = await req.json().catch(() => ({}));
+        if (!ID.test(b.lookup || '') || typeof b.envelope !== 'string' || b.envelope.length > 2000 || typeof b.invite !== 'string' || !/^[0-9a-f]{64}$/.test(b.invite)) return err(400, 'bad pairing');
+        const exp = Date.now() + PAIR_MINUTES * 60e3;
+        await env.DB.prepare('INSERT OR REPLACE INTO pairs (lookup, envelope, expires) VALUES (?, ?, ?)').bind(b.lookup, b.envelope, exp).run();
+        await env.DB.prepare('INSERT OR REPLACE INTO invites (grp, hash, expires) VALUES (?, ?, ?)').bind(g.id, b.invite, exp).run();
+        return json({ ok: true, minutes: PAIR_MINUTES });
+      }
+      if (p.startsWith('/v1/member/') && m === 'DELETE') {
+        const who = p.slice(11);
+        if (who === 'me') { // this device leaves; the last one out deletes the group and its copy
+          await env.DB.prepare('DELETE FROM members WHERE grp = ? AND dev = ?').bind(g.id, me.dev).run();
+          const left = await env.DB.prepare('SELECT COUNT(*) AS n FROM members WHERE grp = ? AND ended IS NULL').bind(g.id).first();
+          if (!left || !left.n) {
+            await env.DB.prepare('DELETE FROM groups WHERE id = ?').bind(g.id).run();
+            await env.DB.prepare('DELETE FROM members WHERE grp = ?').bind(g.id).run();
+            await env.DB.prepare('DELETE FROM invites WHERE grp = ?').bind(g.id).run();
+            return json({ ok: true, deleted: true });
+          }
+          return json({ ok: true, deleted: false });
+        }
+        if (!ID.test(who) || who === me.dev) return err(400, 'bad device');
+        const b = await req.json().catch(() => ({}));
+        const note = typeof b.note === 'string' && b.note.length <= 2000 ? b.note : 'removed';
+        await env.DB.prepare('UPDATE members SET ended = ?, at = ? WHERE grp = ? AND dev = ?').bind(note, nowIso(), g.id, who).run();
+        return json({ ok: true });
+      }
+      return err(404, 'not found');
+    } catch (e) {
+      return err(500, 'server error');
+    }
+  }
+};

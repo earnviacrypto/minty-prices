@@ -24,6 +24,10 @@ To show prices and pictures, Minty downloads public information from:
 
 Like any website, these services can see your device's internet (IP) address when Minty downloads from them. Minty sends them nothing about you or your collection – only the name or number of the card or product being looked up.
 
+## Graded cards with no price
+
+Some graded cards (slabs) have no price in any free price list – for example One Piece and Gundam slabs. So that Minty can price them from their recent sales, it sends Minty's sync service only what identifies the card: the game, the card's name, set, number, version and rarity, and the grading company and grade. Nothing else is sent – not your collection, what you paid, how many you have, or anything about your device. The list keeps a card for up to 120 days after any copy of Minty last sent it, and Minty's price job uses it once a week to look up the card's recent sales. Like any web service, the sync service sees your device's internet (IP) address when it connects; it does not keep it for this list.
+
 ## Sync between your devices (only if you turn it on)
 
 Sync is off until you set it up. It keeps the same portfolio on your own devices – for example your home computer, your work computer and your phone. If you set it up:

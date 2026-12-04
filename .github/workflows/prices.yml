@@ -79,6 +79,15 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TRAWL_API_KEY: ${{ secrets.TRAWL_API_KEY }}
           SOLDCOMPS_API_KEY: ${{ secrets.SOLDCOMPS_API_KEY }}
+      - name: Slab prices from sales
+        # Graded cards no price list covers (One Piece, Gundam …): the list copies of Minty send to the sync service, each
+        # slab's recent eBay sales read once a week through Trawl (SoldComps when Trawl fails) → prices/slabs.json (figures only)
+        if: always()
+        run: node build/slabs-test.js && node build/slabs.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TRAWL_API_KEY: ${{ secrets.TRAWL_API_KEY }}
+          SOLDCOMPS_API_KEY: ${{ secrets.SOLDCOMPS_API_KEY }}
       - name: News
         if: always()
         run: node build/news.js
