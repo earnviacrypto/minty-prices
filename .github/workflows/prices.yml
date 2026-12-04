@@ -88,6 +88,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TRAWL_API_KEY: ${{ secrets.TRAWL_API_KEY }}
           SOLDCOMPS_API_KEY: ${{ secrets.SOLDCOMPS_API_KEY }}
+      - name: Where each promo came in
+        # Bulbapedia's Black Star promo lists, read once a week → prices/list-promo-origins.json (the app's "Came in:" line)
+        if: always()
+        run: node build/promoorigins-test.js && node build/promoorigins.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: News
         if: always()
         run: node build/news.js
