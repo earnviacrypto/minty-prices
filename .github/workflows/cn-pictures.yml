@@ -1,0 +1,81 @@
+name: Chinese card pictures
+# His order 4 Dec 2026 ("Images of cards are facts"): the pictures of the Chinese Pokémon cards Minty prices from
+# PokeInvest. The list (cn-pictures.json: [address, file name] pairs, made by matching each PokeInvest card to its
+# card on pktcg.app by set, number and name) waits on a temporary branch. Every picture is downloaded, checked to be a
+# whole WEBP/JPEG picture of card shape, and put on the first cards-N release with room (all of them land in
+# https://minty-data.pages.dev/cards/). The branch is deleted at the end.
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Temporary branch holding cn-pictures.json'
+        required: true
+permissions:
+  contents: write
+jobs:
+  pictures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.branch }}
+          path: list
+      - name: Download and check
+        run: |
+          pip install -q pillow
+          python3 - <<'PY'
+          import json, os, time, urllib.request, io
+          from PIL import Image
+          pairs = json.load(open('list/cn-pictures.json'))
+          os.makedirs('out', exist_ok=True); bad = []
+          for url, name in pairs:
+              if os.path.exists('out/' + name): continue
+              data = None
+              for t in range(3):
+                  try:
+                      data = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0', 'Referer': 'https://pktcg.app/'}), timeout=30).read(); break
+                  except Exception as e:
+                      time.sleep(2 + t * 3)
+              ok = False
+              if data and len(data) > 3000 and (data[:4] == b'RIFF' and data[8:12] == b'WEBP' or data[:3] == b'\xff\xd8\xff'):
+                  try:
+                      im = Image.open(io.BytesIO(data)); im.load(); w, h = im.size
+                      ok = w >= 200 and 0.6 < w / h < 0.85 or 0.6 < h / w < 0.85 and w >= 200
+                  except Exception:
+                      ok = False
+              if ok: open('out/' + name, 'wb').write(data)
+              else: bad.append([url, name, len(data or b'')])
+              time.sleep(0.15)
+          print('kept', len(os.listdir('out')), 'of', len(pairs), '– not kept', len(bad))
+          for b in bad[:50]: print('not kept', *b)
+          json.dump(bad, open('bad.json', 'w'))
+          PY
+      - name: Upload to the cards releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          cd out
+          ls > ../todo.txt
+          for tag in cards-7 cards-8 cards-9 cards-10 cards-11 cards-12 cards-13 cards-14 cards-15; do
+            [ -s ../todo.txt ] || break
+            have=$(gh release view "$tag" -R "${{ github.repository }}" --json assets --jq '.assets[].name' 2>/dev/null | sort)
+            n=$(printf '%s\n' "$have" | grep -c . || true)
+            # a file already on this release is replaced in place (same name)
+            comm -12 <(sort ../todo.txt) <(printf '%s\n' "$have") > ../here.txt || true
+            room=$((990 - n))
+            comm -23 <(sort ../todo.txt) <(printf '%s\n' "$have") | head -n "$((room > 0 ? room : 0))" > ../new.txt || true
+            cat ../here.txt ../new.txt > ../go.txt
+            [ -s ../go.txt ] || continue
+            split -l 40 ../go.txt ../part.
+            for p in ../part.*; do gh release upload "$tag" $(cat "$p") --clobber -R "${{ github.repository }}"; rm "$p"; done
+            echo "$tag: $(wc -l < ../go.txt) files"
+            grep -vxF -f ../go.txt ../todo.txt > ../left.txt || true; mv ../left.txt ../todo.txt
+          done
+          echo "left without room: $(wc -l < ../todo.txt)"
+      - name: Remove the temporary branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh api -X DELETE "repos/${{ github.repository }}/git/refs/heads/${{ github.event.inputs.branch }}" || true
