@@ -1,0 +1,105 @@
+{
+ "about": "Every item picture of Minty (his orders 30 Nov 2026: his own pictures replace any other picture of that product; every card and product picture lives on the server, none in the installer). tid = TCGplayer product id, or game + set + name for a product only Minty's built-in list has; file = the picture beside this list. ctpictures.js gives each a Minty number once and puts it on the site marked own.",
+ "pictures": [
+  {
+   "tid": "108589",
+   "file": "own/ancient-mew-108589.jpg",
+   "why": "Ancient Mew (©1999-2000 Wizards international print): TCGplayer's picture is 200x282 and blurry; his 746x1040 flat scan"
+  },
+  {
+   "tid": "723245",
+   "file": "own/xarx-zero-exbp037-723245.jpg",
+   "why": "Gundam EX Base EXBP-037 XARX-ZERO (English): TCGplayer has no picture (Image Coming Soon), Bandai lists none; his photo of the real card, straightened and cut from the sleeve, corners on white"
+  },
+  {
+   "tid": "235714",
+   "file": "own/collectors-pin-two-pack-necrozma-235714.jpg",
+   "why": "Collector's Pin Two Pack Blisters [Dawn Wings Necrozma]: photo found on the web (eBay listing / shop page), trimmed and centred, no shop names or watermarks; TCGplayer has no picture; was built into the app (lib/data/extra-pictures.json) until 30 Nov 2026"
+  },
+  {
+   "tid": "610741",
+   "file": "own/costco-evolving-skies-etb-tin-610741.jpg",
+   "why": "Costco Pokemon Evolving Skies Elite Trainer Box and Tin: photo found on the web (eBay listing / shop page), trimmed and centred, no shop names or watermarks; TCGplayer has no picture; was built into the app (lib/data/extra-pictures.json) until 30 Nov 2026"
+  },
+  {
+   "tid": "661998",
+   "file": "own/mega-battle-deck-display-661998.jpg",
+   "why": "Mega Battle Deck Display (Mega Gengar ex/Mega Diancie ex): photo found on the web (eBay listing / shop page), trimmed and centred, no shop names or watermarks; TCGplayer has no picture; was built into the app (lib/data/extra-pictures.json) until 30 Nov 2026"
+  },
+  {
+   "tid": "683004",
+   "file": "own/poke-ball-two-mini-tins-sams-683004.jpg",
+   "why": "Poke Ball with Two Mini Tins (Sam's Club): photo found on the web (eBay listing / shop page), trimmed and centred, no shop names or watermarks; TCGplayer has no picture; was built into the app (lib/data/extra-pictures.json) until 30 Nov 2026"
+  },
+  {
+   "tid": "685924",
+   "file": "own/costco-6-pack-poke-ball-tins-g25-685924.jpg",
+   "why": "Costco 6-Pack Poke Ball Tins (G25): photo found on the web (eBay listing / shop page), trimmed and centred, no shop names or watermarks; TCGplayer has no picture; was built into the app (lib/data/extra-pictures.json) until 30 Nov 2026"
+  },
+  {
+   "tid": "731226",
+   "file": "own/melmetal-black-kyurem-ex-box-set-731226.jpg",
+   "why": "Melmetal ex Box & Black Kyurem ex Box [Set of 2]: photo found on the web (eBay listing / shop page), trimmed and centred, no shop names or watermarks; TCGplayer has no picture; was built into the app (lib/data/extra-pictures.json) until 30 Nov 2026"
+  },
+  {
+   "tid": "615027",
+   "file": "own/prismatic-booster-bundle-case-615027.jpg",
+   "why": "Prismatic Evolutions Booster Bundle Case: photo found on the web (eBay listing / shop page), trimmed and centred, no shop names or watermarks; TCGplayer has no picture; was built into the app (lib/data/extra-pictures.json) until 30 Nov 2026"
+  },
+  {
+   "tid": "635011",
+   "file": "own/prismatic-booster-bundle-display-case-635011.jpg",
+   "why": "Prismatic Evolutions Booster Bundle Display Case: photo found on the web (eBay listing / shop page), trimmed and centred, no shop names or watermarks; TCGplayer has no picture; was built into the app (lib/data/extra-pictures.json) until 30 Nov 2026"
+  },
+  {
+   "game": "shardbugs",
+   "set": "Pre-KickStarter",
+   "name": "Pre-Kickstarter Sample Pack",
+   "file": "own/shardbugs-pre-kickstarter-sample-pack.jpg",
+   "why": "Shard Bugs Pre-Kickstarter Sample Pack: built-in product list (no price-list number); was built into the app (lib/data/indie-sealed.json) until 30 Nov 2026"
+  },
+  {
+   "game": "shardbugs",
+   "set": "KickStarter",
+   "name": "Kickstarter Exclusive Promos (set of 3)",
+   "file": "own/shardbugs-kickstarter-exclusive-promos.jpg",
+   "why": "Shard Bugs Kickstarter Exclusive Promos (set of 3): built-in product list (no price-list number); was built into the app (lib/data/indie-sealed.json) until 30 Nov 2026"
+  },
+  {
+   "game": "cataclysm",
+   "set": "Demo 2026",
+   "name": "Demo Booster 2026 (15-card pack)",
+   "file": "own/cataclysm-demo-booster-2026.jpg",
+   "why": "Cataclysm Arcade Demo Booster 2026: built-in product list (no price-list number), no picture yet; his photo (1 Dec 2026), trimmed on white"
+  },
+  {
+   "game": "cataclysm",
+   "set": "Early Bird (EB1)",
+   "name": "Early Bird Limited Edition Booster Pack",
+   "file": "own/cataclysm-early-bird-booster.jpg",
+   "why": "Cataclysm Arcade Early Bird Booster: built-in product list (no price-list number), no picture yet; his photo (1 Dec 2026), trimmed on white"
+  },
+  {
+   "game": "cataclysm",
+   "set": "GAMA Expo 2026",
+   "name": "Demo Tape, GAMA Edition",
+   "file": "own/own-cataclysm-demo-tape-gama-front-2.jpg",
+   "why": "Cataclysm Arcade Demo Tape, GAMA Edition: his picture of 3 Dec 2026 (\"it looks so much better than what we have\") replaces his 1 Dec photo – the QR side in its cello wrapper; the tokens side is the back (backs.json).",
+   "rev": 2
+  },
+  {
+   "game": "cataclysm",
+   "set": "Crawling from the Wreckage",
+   "name": "Crawling from the Wreckage Booster Display (24 packs)",
+   "file": "own/cataclysm-cftw-booster-display.jpg",
+   "why": "Cataclysm Arcade Crawling from the Wreckage booster display: built-in product list, no picture yet; the maker's pre-release picture as shown by the Game Nerdz shop (his OK, 1 Dec 2026), 'Final Artwork May Vary' line removed, centred on white – replace with a photo of the real box once it ships"
+  },
+  {
+   "game": "cataclysm",
+   "set": "Crawling from the Wreckage",
+   "name": "Crawling from the Wreckage Booster Pack",
+   "file": "own/cataclysm-cftw-booster-pack.jpg",
+   "why": "Cataclysm Arcade Crawling from the Wreckage booster pack: built-in product list, no picture yet; the maker's pre-release picture as shown by the Game Nerdz shop (his OK, 1 Dec 2026), 'Final Artwork May Vary' line removed, centred on white – replace with a photo of the real pack once it ships"
+  }
+ ]
+}
