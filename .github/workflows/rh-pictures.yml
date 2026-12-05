@@ -1,0 +1,148 @@
+name: Reverse holo pictures
+# His order 4 Dec 2026 ("Things have to be accurate"): TCGplayer has one picture per card – the plain print – so a Reverse
+# Holofoil copy showed the plain card. The list (rh-pictures.json: [address, file name] pairs – PriceCharting's
+# "[Reverse Holo]" scan of each card, matched to its TCGplayer card by set, number and name) waits on a temporary branch.
+# Every run starts from the pictures already kept (bundles + manifest on release rh-1) and downloads only new or changed
+# ones: each is checked to be a whole picture of card shape, trimmed to the card, made WEBP. At most 45 minutes of
+# downloads per run; the next run starts itself. The pictures are published on their own Cloudflare Pages project
+# (minty-rh) – the main one (minty-data) is near Cloudflare's 20,000-file limit.
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: 'Temporary branch holding rh-pictures.json'
+        required: true
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: rhpictures
+  cancel-in-progress: false
+jobs:
+  pictures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.branch }}
+          path: list
+      - name: Pictures already kept
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p out have
+          gh release view rh-1 -R "${{ github.repository }}" > /dev/null 2>&1 || gh release create rh-1 -R "${{ github.repository }}" -t "Reverse holo pictures" -n "Bundles of reverse holo pictures (workflow rh-pictures.yml)"
+          gh release download rh-1 -R "${{ github.repository }}" -p 'rh-pictures-*.tar' -p 'rh-pictures-manifest.json' -D have || true
+          for f in have/rh-pictures-*.tar; do [ -f "$f" ] && tar -xf "$f" -C out; done
+          python3 - <<'PY'
+          import json, os
+          pairs = dict((n, u) for u, n in json.load(open('list/rh-pictures.json')))
+          man = json.load(open('have/rh-pictures-manifest.json')) if os.path.exists('have/rh-pictures-manifest.json') else {}
+          kept = 0
+          for n in os.listdir('out'):
+              if pairs.get(n) and man.get(n) == pairs[n]: kept += 1
+              else: os.remove('out/' + n)
+          print('already have', kept, 'of', len(pairs))
+          PY
+          rm -rf have
+      - name: Download, check and trim
+        run: |
+          pip install -q pillow numpy
+          python3 - <<'PY'
+          import json, os, time, urllib.request, io
+          import concurrent.futures as cf
+          import numpy as np
+          from PIL import Image
+          pairs = json.load(open('list/rh-pictures.json'))
+          T0 = time.time()
+          def trim(im):
+              # cut away a scanner background around the card: rows/columns that match the corners' colour
+              a = np.asarray(im.convert('RGB')).astype(int); h, w, _ = a.shape
+              bg = np.median(np.array([a[0, 0], a[0, -1], a[-1, 0], a[-1, -1]]), axis=0)
+              d = np.abs(a - bg).sum(axis=2) > 60
+              rows = np.where(d.mean(axis=1) > 0.5)[0]; cols = np.where(d.mean(axis=0) > 0.5)[0]
+              if not len(rows) or not len(cols): return im
+              t, b, l, r = rows[0], rows[-1] + 1, cols[0], cols[-1] + 1
+              if (b - t) < h * 0.8 or (r - l) < w * 0.8: return im  # not a plain border – keep the picture as it is
+              ratio = (r - l) / (b - t)
+              return im.crop((l, t, r, b)) if 0.66 < ratio < 0.76 else im
+          def one(pair):
+              url, name = pair
+              if os.path.exists('out/' + name): return None
+              if time.time() - T0 > 45 * 60: return 'later'
+              data = None
+              for t in range(3):
+                  try:
+                      data = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=20).read(); break
+                  except Exception:
+                      time.sleep(1 + t * 2)
+              try:
+                  im = Image.open(io.BytesIO(data)); im.load(); im = trim(im); w, h = im.size
+                  if min(w, h) >= 240 and 0.66 < min(w, h) / max(w, h) < 0.78:
+                      if max(w, h) > 840: s = 840 / max(w, h); im = im.resize((round(w * s), round(h * s)), Image.LANCZOS)
+                      im.convert('RGB').save('out/' + name, 'WEBP', quality=88, method=6); return None
+              except Exception:
+                  pass
+              return [url, name, len(data or b'')]
+          todo = [p for p in pairs if not os.path.exists('out/' + p[1])]
+          print('to download', len(todo))
+          with cf.ThreadPoolExecutor(12) as ex:
+              res = list(ex.map(one, todo))
+          later = sum(1 for b in res if b == 'later'); bad = [b for b in res if b and b != 'later']
+          open('later.txt', 'w').write(str(later))
+          names = set(os.listdir('out'))
+          json.dump({n: u for u, n in pairs if n in names}, open('rh-pictures-manifest.json', 'w'))
+          print('kept', len(names), 'of', len(pairs), '- not kept', len(bad), '- left for the next run', later)
+          for b in bad[:80]: print('not kept', *b)
+          PY
+      - name: Bundles to rh-1
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          cd out
+          python3 - <<'PY'
+          import os, tarfile
+          files = sorted(os.listdir('.')); part, size, tf = 1, 0, None
+          for f in files:
+              s = os.path.getsize(f)
+              if tf is None or size + s > 20 * 1048576:
+                  if tf: tf.close()
+                  tf = tarfile.open('../rh-pictures-%d.tar' % part, 'w', format=tarfile.USTAR_FORMAT); part += 1; size = 0
+              tf.add(f, arcname=f); size += s + 1024
+          if tf: tf.close()
+          print(len(files), 'pictures in', part - 1, 'bundles')
+          PY
+          cd ..
+          old=$(gh release view rh-1 -R "${{ github.repository }}" --json assets --jq '.assets[].name' | grep -E '^rh-pictures-[0-9]+\.tar$' || true)
+          for f in rh-pictures-*.tar rh-pictures-manifest.json; do [ -f "$f" ] && gh release upload rh-1 "$f" --clobber -R "${{ github.repository }}"; done
+          for o in $old; do [ -f "$o" ] || gh release delete-asset rh-1 "$o" -y -R "${{ github.repository }}"; done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Publish on Cloudflare (minty-rh)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -e
+          export CLOUDFLARE_API_TOKEN=$(echo "$CLOUDFLARE_API_TOKEN" | sed -E 's/^.*Bearer[[:space:]]+//' | tr -d '[:space:]')
+          export CLOUDFLARE_ACCOUNT_ID=$(echo "$CLOUDFLARE_ACCOUNT_ID" | tr -d '[:space:]')
+          mkdir -p site/rh && cp out/* site/rh/
+          printf 'Not found' > site/404.html
+          printf '/*\n  Cache-Control: public, max-age=86400\n  Access-Control-Allow-Origin: *\n' > site/_headers
+          npx -y wrangler@3 pages project list 2>/dev/null | grep -q ' minty-rh ' || npx -y wrangler@3 pages project create minty-rh --production-branch=main
+          npx -y wrangler@3 pages deploy site --project-name=minty-rh --branch=main --commit-dirty=true
+          curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/minty-rh" | python3 -c "import json,sys; print('ADDRESS https://' + json.load(sys.stdin)['result']['subdomain'] + '/rh/')"
+      - name: Next run, or remove the temporary branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "$(cat later.txt 2>/dev/null || echo 0)" != "0" ] && [ "${{ job.status }}" = "success" ]; then
+            gh workflow run rh-pictures.yml -R "${{ github.repository }}" -f branch="${{ github.event.inputs.branch }}"
+            echo "pictures left - the next run is started"
+          else
+            gh api -X DELETE "repos/${{ github.repository }}/git/refs/heads/${{ github.event.inputs.branch }}" || true
+          fi
