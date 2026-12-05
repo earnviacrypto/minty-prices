@@ -21,6 +21,27 @@ jobs:
         with:
           ref: ${{ github.event.inputs.branch }}
           path: list
+      - name: Pictures already on the server
+        # (4 Dec 2026) every run starts from the pictures already in the bundles; the manifest says which address each came
+        # from, so only new or changed pictures are downloaded again
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p out have
+          gh release download cards-7 -R "${{ github.repository }}" -p 'cn-pictures-*.tar' -p 'cn-pictures-manifest.json' -D have || true
+          for f in have/cn-pictures-*.tar; do [ -f "$f" ] && tar -xf "$f" -C out; done
+          python3 - <<'PY'
+          import json, os
+          pairs = dict((n, u) for u, n in json.load(open('list/cn-pictures.json')))
+          man = json.load(open('have/cn-pictures-manifest.json')) if os.path.exists('have/cn-pictures-manifest.json') else {}
+          kept = 0
+          for n in os.listdir('out'):
+              # no manifest yet (bundles from before it existed): a file name names one address, so the name decides
+              if pairs.get(n) and (man.get(n) == pairs[n] if man else True): kept += 1
+              else: os.remove('out/' + n)
+          print('already have', kept, 'of', len(pairs))
+          PY
+          rm -rf have
       - name: Download and check
         run: |
           pip install -q pillow
@@ -52,8 +73,12 @@ jobs:
                   except Exception:
                       pass
               return [url, name, len(data or b'')]
+          todo = [p for p in pairs if not os.path.exists('out/' + p[1])]
+          print('to download', len(todo))
           with cf.ThreadPoolExecutor(8) as ex:
-              bad = [b for b in ex.map(one, pairs) if b]
+              bad = [b for b in ex.map(one, todo) if b]
+          names = set(os.listdir('out'))
+          json.dump({n: u for u, n in pairs if n in names}, open('cn-pictures-manifest.json', 'w'))
           print('kept', len(os.listdir('out')), 'of', len(pairs), '- not kept', len(bad))
           for b in bad[:50]: print('not kept', *b)
           PY
@@ -79,7 +104,7 @@ jobs:
           PY
           cd ..
           old=$(gh release view cards-7 -R "${{ github.repository }}" --json assets --jq '.assets[].name' | grep -E '^cn-pictures-[0-9]+\.tar$' || true)
-          for f in cn-pictures-*.tar; do gh release upload cards-7 "$f" --clobber -R "${{ github.repository }}"; done
+          for f in cn-pictures-*.tar cn-pictures-manifest.json; do gh release upload cards-7 "$f" --clobber -R "${{ github.repository }}"; done
           # a bundle left from a bigger earlier list goes
           for o in $old; do [ -f "$o" ] || gh release delete-asset cards-7 "$o" -y -R "${{ github.repository }}"; done
           ls -la cn-pictures-*.tar
