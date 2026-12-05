@@ -52,7 +52,7 @@ jobs:
                   except Exception:
                       pass
               return [url, name, len(data or b'')]
-          with cf.ThreadPoolExecutor(16) as ex:
+          with cf.ThreadPoolExecutor(8) as ex:
               bad = [b for b in ex.map(one, pairs) if b]
           print('kept', len(os.listdir('out')), 'of', len(pairs), '- not kept', len(bad))
           for b in bad[:50]: print('not kept', *b)
