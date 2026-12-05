@@ -3,7 +3,8 @@ name: Reverse holo pictures
 # Holofoil copy showed the plain card. The list (rh-pictures.json: [address, file name] pairs – PriceCharting's
 # "[Reverse Holo]" scan of each card, matched to its TCGplayer card by set, number and name) waits on a temporary branch.
 # Every run starts from the pictures already kept (bundles + manifest on release rh-1) and downloads only new or changed
-# ones: each is checked to be a whole picture of card shape, trimmed to the card, made WEBP. At most 45 minutes of
+# ones: each must be a flat, straight scan of the whole card (one background colour at the four corners, an upright
+# rectangle of card shape that the card fills) – hand-held, tilted or cut-off photos are left out – cut to the card, made WEBP. At most 45 minutes of
 # downloads per run; the next run starts itself. The pictures are published on their own Cloudflare Pages project
 # (minty-rh) – the main one (minty-data) is near Cloudflare's 20,000-file limit.
 on:
@@ -56,17 +57,32 @@ jobs:
           from PIL import Image
           pairs = json.load(open('list/rh-pictures.json'))
           T0 = time.time()
-          def trim(im):
-              # cut away a scanner background around the card: rows/columns that match the corners' colour
+          def judge(im):
+              """Return (picture, reason). A flat picture of the whole card: background around it (or none) of one colour at all
+              four corners, the card found as an upright rectangle of card shape that it fills."""
               a = np.asarray(im.convert('RGB')).astype(int); h, w, _ = a.shape
-              bg = np.median(np.array([a[0, 0], a[0, -1], a[-1, 0], a[-1, -1]]), axis=0)
-              d = np.abs(a - bg).sum(axis=2) > 60
-              rows = np.where(d.mean(axis=1) > 0.5)[0]; cols = np.where(d.mean(axis=0) > 0.5)[0]
-              if not len(rows) or not len(cols): return im
+              k = max(3, min(h, w) // 60)
+              cs = [a[:k, :k], a[:k, -k:], a[-k:, :k], a[-k:, -k:]]
+              cm = np.array([c.reshape(-1, 3).mean(0) for c in cs]); csd = max(c.reshape(-1, 3).std(0).max() for c in cs)
+              spread = max(np.abs(cm[i] - cm[j]).sum() for i in range(4) for j in range(4))
+              if spread > 90 or csd > 40: return None, 'corners differ (photo, hand, cut off)'
+              bg = cm.mean(0)
+              d = np.abs(a - bg).sum(axis=2) > 70
+              rows = np.where(d.mean(axis=1) > 0.3)[0]; cols = np.where(d.mean(axis=0) > 0.3)[0]
+              if not len(rows) or not len(cols): return None, 'no card found'
               t, b, l, r = rows[0], rows[-1] + 1, cols[0], cols[-1] + 1
-              if (b - t) < h * 0.8 or (r - l) < w * 0.8: return im  # not a plain border – keep the picture as it is
-              ratio = (r - l) / (b - t)
-              return im.crop((l, t, r, b)) if 0.66 < ratio < 0.76 else im
+              bh, bw = b - t, r - l
+              if bh * bw < 0.3 * h * w: return None, 'card too small in the picture'
+              ratio = bw / bh
+              if not (0.68 < ratio < 0.76): return None, 'not card shaped (%.2f)' % ratio
+              inner = d[t + bh // 20:b - bh // 20, l + bw // 20:r - bw // 20].mean()
+              if inner < 0.85: return None, 'card not filling its outline (tilted?)'
+              # straight edges: the card's left and right edge columns line up from top to bottom
+              lefts = [np.argmax(d[y, :]) for y in range(t + bh // 10, b - bh // 10, max(1, bh // 20))]
+              rights = [w - 1 - np.argmax(d[y, ::-1]) for y in range(t + bh // 10, b - bh // 10, max(1, bh // 20))]
+              if (max(lefts) - min(lefts)) > 0.02 * w + 3 or (max(rights) - min(rights)) > 0.02 * w + 3: return None, 'edges not straight (tilted photo)'
+              pad = 0
+              return im.crop((max(0, l - pad), max(0, t - pad), min(w, r + pad), min(h, b + pad))), 'ok'
           def one(pair):
               url, name = pair
               if os.path.exists('out/' + name): return None
@@ -78,14 +94,24 @@ jobs:
                   except Exception:
                       time.sleep(1 + t * 2)
               try:
-                  im = Image.open(io.BytesIO(data)); im.load(); im = trim(im); w, h = im.size
-                  if min(w, h) >= 240 and 0.66 < min(w, h) / max(w, h) < 0.78:
+                  im = Image.open(io.BytesIO(data)); im.load(); im, why = judge(im)
+                  if im is None: return [url, name, why]
+                  w, h = im.size
+                  if min(w, h) >= 240:
                       if max(w, h) > 840: s = 840 / max(w, h); im = im.resize((round(w * s), round(h * s)), Image.LANCZOS)
                       im.convert('RGB').save('out/' + name, 'WEBP', quality=88, method=6); return None
               except Exception:
                   pass
               return [url, name, len(data or b'')]
-          todo = [p for p in pairs if not os.path.exists('out/' + p[1])]
+          # every kept picture passes the same check (4 Dec 2026: the first check let hand-held and cut-off photos through)
+          for n in list(os.listdir('out')):
+              try:
+                  if judge(Image.open('out/' + n))[0] is None: os.remove('out/' + n); open('rejected.txt', 'a').write(n + '\n')
+              except Exception:
+                  os.remove('out/' + n)
+          rejected = set(open('rejected.txt').read().split()) if os.path.exists('rejected.txt') else set()
+          print('kept pictures left out by the check', len(rejected))
+          todo = [p for p in pairs if not os.path.exists('out/' + p[1]) and p[1] not in rejected]
           print('to download', len(todo))
           with cf.ThreadPoolExecutor(12) as ex:
               res = list(ex.map(one, todo))
