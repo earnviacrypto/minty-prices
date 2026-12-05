@@ -32,7 +32,8 @@ async function main() {
     const dir = /^cards(-\d+)?$/.test(tag) ? 'cards' : tag; // every picture release lands in the one /cards/ folder
     fs.mkdirSync(path.join(out, dir), { recursive: true });
     const list = (await gh.assets(tag)).filter(a => !a.name.endsWith('.new') && a.size <= 25 * 1048576);
-    for (let a of list) {
+    // 8 downloads at once (4 Dec 2026: one at a time took 19 of the run's 24 minutes)
+    const one = async a => {
       // the Prices job may be replacing this very file, or GitHub may answer 500 once: read its size again and download again (3 tries) – 29 Nov 2026
       let buf = null;
       for (let t = 0; t < 3; t++) {
@@ -45,7 +46,7 @@ async function main() {
       // a bundle of card pictures (4 Dec 2026, Chinese card pictures: one upload of many pictures instead of thousands –
       // GitHub limits how many files can be added in a minute): its pictures are unpacked into /cards/ under their own names
       if (dir === 'cards' && /\.tar$/.test(a.name)) {
-        const tmp = path.resolve('cfdata-tar'); fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp);
+        const tmp = path.resolve('cfdata-tar-' + a.name.replace(/[^a-z0-9]/gi, '_')); fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp);
         fs.writeFileSync(path.join(tmp, a.name), buf);
         const names = execFileSync('tar', ['-tf', path.join(tmp, a.name)]).toString().split('\n').filter(Boolean);
         if (!names.length || names.some(n => !/^[a-z0-9][a-z0-9._-]*\.(webp|jpg|png)$/.test(n))) throw new Error(tag + '/' + a.name + ': a bundle with an unexpected file name – nothing deployed');
@@ -53,10 +54,12 @@ async function main() {
         for (const n of names) files.push([dir + '/' + n, sha(fs.readFileSync(path.join(out, dir, n)))]);
         fs.rmSync(tmp, { recursive: true, force: true });
         log(tag + '/' + a.name + ':', names.length, 'pictures');
-        continue;
+        return;
       }
       fs.writeFileSync(path.join(out, dir, a.name), buf); files.push([dir + '/' + a.name, sha(buf)]);
-    }
+    };
+    let next = 0;
+    await Promise.all(Array.from({ length: 8 }, async () => { while (next < list.length) await one(list[next++]); }));
     log(tag + ':', list.length, 'files');
   }
   if (files.length < 500) throw new Error('only ' + files.length + ' files – nothing deployed');
