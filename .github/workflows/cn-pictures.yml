@@ -12,6 +12,7 @@ on:
         required: true
 permissions:
   contents: write
+  actions: write
 jobs:
   pictures:
     runs-on: ubuntu-latest
@@ -51,9 +52,11 @@ jobs:
           import concurrent.futures as cf
           pairs = json.load(open('list/cn-pictures.json'))
           os.makedirs('out', exist_ok=True)
+          T0 = time.time()
           def one(pair):
               url, name = pair
               if os.path.exists('out/' + name): return None
+              if time.time() - T0 > 45 * 60: return 'later'  # the rest in the next run (it starts itself)
               data = None
               for t in range(3):
                   try:
@@ -76,7 +79,9 @@ jobs:
           todo = [p for p in pairs if not os.path.exists('out/' + p[1])]
           print('to download', len(todo))
           with cf.ThreadPoolExecutor(8) as ex:
-              bad = [b for b in ex.map(one, todo) if b]
+              res = list(ex.map(one, todo))
+          later = sum(1 for b in res if b == 'later'); bad = [b for b in res if b and b != 'later']
+          open('later.txt', 'w').write(str(later)); print('left for the next run', later)
           names = set(os.listdir('out'))
           json.dump({n: u for u, n in pairs if n in names}, open('cn-pictures-manifest.json', 'w'))
           print('kept', len(os.listdir('out')), 'of', len(pairs), '- not kept', len(bad))
@@ -118,8 +123,14 @@ jobs:
           gh api "repos/${{ github.repository }}/releases/$id/assets?per_page=100" --paginate --jq '.[] | select(.name | test("^cn-.*\\.webp$")) | .id' > loose.txt
           echo "$(wc -l < loose.txt) single pictures to remove"
           while read a; do gh api -X DELETE "repos/${{ github.repository }}/releases/assets/$a" || sleep 30; sleep 1; done < loose.txt
-      - name: Remove the temporary branch
+      - name: Next run, or remove the temporary branch
         if: always()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh api -X DELETE "repos/${{ github.repository }}/git/refs/heads/${{ github.event.inputs.branch }}" || true
+        run: |
+          if [ "$(cat later.txt 2>/dev/null || echo 0)" != "0" ] && [ "${{ job.status }}" = "success" ]; then
+            gh workflow run cn-pictures.yml -R "${{ github.repository }}" -f branch="${{ github.event.inputs.branch }}"
+            echo "pictures left - the next run is started"
+          else
+            gh api -X DELETE "repos/${{ github.repository }}/git/refs/heads/${{ github.event.inputs.branch }}" || true
+          fi
