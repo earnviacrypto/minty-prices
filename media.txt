@@ -3,3 +3,15 @@ card-lugia-neo.jpg https://tcgplayer-cdn.tcgplayer.com/product/86903_in_1000x100
 card-charmander-base.jpg https://tcgplayer-cdn.tcgplayer.com/product/42389_in_1000x1000.jpg
 card-blastoise-base.jpg https://tcgplayer-cdn.tcgplayer.com/product/42360_in_1000x1000.jpg
 card-pikachu-base.jpg https://tcgplayer-cdn.tcgplayer.com/product/42402_in_1000x1000.jpg
+src-mtg-wc2002.webp https://i.ebayimg.com/images/g/XzMAAeSw49RrDbqh/s-l1600.webp
+src-dbfw-marker.webp https://i.ebayimg.com/images/g/C~YAAeSw8VZpsss2/s-l1600.webp
+src-pkm-jumbo-nfp.webp https://i.ebayimg.com/images/g/IZUAAeSwVJpn5aep/s-l1600.webp
+src-ygo-skill-kaiba.png https://img.yugipedia.com/5/53/SetoKaiba-SkillCard-EN-Back.png
+src-ygo-skill-joey.png https://img.yugipedia.com/5/5a/JoeyWheeler-SkillCard-EN-Back.png
+src-ygo-skill-mai.png https://img.yugipedia.com/7/7e/MaiValentine-SkillCard-EN-Back-2.png
+src-ygo-skill-bonz.png https://img.yugipedia.com/2/20/Bonz-SkillCard-EN-Back-2.png
+src-ygo-skill-keith.png https://img.yugipedia.com/a/a3/BanditKeith-SkillCard-EN-Back.png
+src-ygo-skill-pegasus.png https://img.yugipedia.com/5/57/MaximillionPegasus-SkillCard-EN-Back.png
+src-ca-bleargh-bs.jpg https://www.hiveinteractive.net/images/skuphotos/295fc7f162d64532d50a0e2b1507e19b.jpg
+src-ca-charlotte-metal.jpg https://www.hiveinteractive.net/images/skuphotos/91092cbbee0bea81c09d6b776f1bc15f.jpg
+src-ca-blades-metal.jpg https://www.hiveinteractive.net/images/skuphotos/c65b1ae4968f86e625660dc416a371f1.jpg
