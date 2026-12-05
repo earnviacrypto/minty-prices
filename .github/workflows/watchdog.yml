@@ -1,0 +1,38 @@
+name: Watchdog
+# His order 5 Dec 2026 ("we need a mechanism reporting issues like this"): twice a day this job checks everything behind
+# Minty – every job (switched off, a scheduled run GitHub never started – that run is started now – or a failed last
+# run), the Cloudflare sites against their 20,000-file limit and the last copy, the sync service, the releases against
+# their 1,000-file limit, how old the prices are and the picture check – and writes one report, checks/watchdog.json.
+# Minty Support shows it at the top of its Overview ("Needs attention") and on "How Minty runs". Code: build/watchdog.js
+# in the private job code.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7 3,15 * * *'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: watchdog
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Job code (private project)
+        uses: actions/checkout@v4
+        with:
+          repository: earnviacrypto/minty-jobs
+          token: ${{ secrets.JOBS_TOKEN }}
+          path: jobs
+      - name: Use the job code for this run only
+        run: cp -r jobs/build jobs/config.json jobs/package.json . && rm -rf jobs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Watchdog
+        run: node build/watchdog.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
