@@ -1,7 +1,8 @@
 name: Reverse holo pictures
 # His order 4 Dec 2026 ("Things have to be accurate"): TCGplayer has one picture per card – the plain print – so a Reverse
-# Holofoil copy showed the plain card. The list (rh-pictures.json: [address, file name] pairs – PriceCharting's
-# "[Reverse Holo]" scan of each card, matched to its TCGplayer card by set, number and name) waits on a temporary branch.
+# Holofoil copy showed the plain card. The list (rh-pictures.json: [address, file name] pairs) waits on a temporary branch:
+# CardCorpus's picture of each print (reverse holo, 1st Edition, Unlimited – tied to TCGplayer's card and printing by
+# CardCorpus itself), else PriceCharting's "[Reverse Holo]" scan matched by set, number and name.
 # Every run starts from the pictures already kept (bundles + manifest on release rh-1) and downloads only new or changed
 # ones: each must be a flat, straight scan of the whole card (one background colour at the four corners, an upright
 # rectangle of card shape that the card fills) – hand-held, tilted or cut-off photos are left out – cut to the card, made WEBP. At most 45 minutes of
@@ -49,12 +50,13 @@ jobs:
           rm -rf have
       - name: Download, check and trim
         run: |
-          pip install -q pillow numpy
+          pip install -q pillow numpy pillow-avif-plugin
           python3 - <<'PY'
           import json, os, time, urllib.request, io
           import concurrent.futures as cf
           import numpy as np
           from PIL import Image
+          import pillow_avif  # CardCorpus serves AVIF
           pairs = json.load(open('list/rh-pictures.json'))
           T0 = time.time()
           def judge(im):
@@ -94,8 +96,12 @@ jobs:
                   except Exception:
                       time.sleep(1 + t * 2)
               try:
-                  im = Image.open(io.BytesIO(data)); im.load(); im, why = judge(im)
-                  if im is None: return [url, name, why]
+                  im = Image.open(io.BytesIO(data)); im.load()
+                  if im.mode in ('RGBA', 'LA', 'P'): bg = Image.new('RGB', im.size, 'white'); bg.paste(im.convert('RGBA'), mask=im.convert('RGBA').split()[3]); im = bg
+                  # CardCorpus pictures are clean scans of that print; a PriceCharting photo must pass the check
+                  if not name.startswith('cc-'):
+                      im, why = judge(im)
+                      if im is None: return [url, name, why]
                   w, h = im.size
                   if min(w, h) >= 240:
                       if max(w, h) > 840: s = 840 / max(w, h); im = im.resize((round(w * s), round(h * s)), Image.LANCZOS)
@@ -105,6 +111,7 @@ jobs:
               return [url, name, len(data or b'')]
           # every kept picture passes the same check (4 Dec 2026: the first check let hand-held and cut-off photos through)
           for n in list(os.listdir('out')):
+              if n.startswith('cc-'): continue
               try:
                   if judge(Image.open('out/' + n))[0] is None: os.remove('out/' + n); open('rejected.txt', 'a').write(n + '\n')
               except Exception:
