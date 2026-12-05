@@ -30,7 +30,7 @@ jobs:
         with:
           node-version: 22
       - name: Data to Cloudflare
-        run: node build/cfdata.js
+        run: node build/cfdata-test.js && node build/cfdata.js
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
