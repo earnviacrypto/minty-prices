@@ -45,10 +45,11 @@ jobs:
           rm -rf have
       - name: Download and check
         run: |
-          pip install -q pillow
+          pip install -q pillow pillow-avif-plugin
           python3 - <<'PY'
           import json, os, time, urllib.request, io
           from PIL import Image
+          import pillow_avif  # CardCorpus serves AVIF
           import concurrent.futures as cf
           pairs = json.load(open('list/cn-pictures.json'))
           os.makedirs('out', exist_ok=True)
@@ -63,11 +64,12 @@ jobs:
                       data = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0', 'Referer': 'https://' + url.split('/')[2] + '/'}), timeout=20).read(); break
                   except Exception:
                       time.sleep(1 + t * 2)
-              if data and len(data) > 3000 and (data[:4] == b'RIFF' and data[8:12] == b'WEBP' or data[:3] == b'\xff\xd8\xff' or data[:8] == b'\x89PNG\r\n\x1a\n'):
+              if data and len(data) > 3000 and (data[:4] == b'RIFF' and data[8:12] == b'WEBP' or data[:3] == b'\xff\xd8\xff' or data[:8] == b'\x89PNG\r\n\x1a\n' or data[4:12] in (b'ftypavif', b'ftypavis')):
                   try:
                       im = Image.open(io.BytesIO(data)); im.load(); w, h = im.size
                       if min(w, h) >= 200 and 0.6 < min(w, h) / max(w, h) < 0.85:  # stadium cards lie sideways
-                          if data[:4] != b'RIFF':
+                          if im.mode in ('RGBA', 'LA', 'P'): bg = Image.new('RGB', im.size, 'white'); bg.paste(im.convert('RGBA'), mask=im.convert('RGBA').split()[3]); im = bg
+                          if True:  # every picture made WEBP, at most 840 px (CardCorpus sends AVIF)
                               # the official Taiwan site's PNG pictures: made WEBP, at most 600 wide, as the others
                               im = im.convert('RGBA') if im.mode in ('P', 'LA') else im
                               if max(w, h) > 840: s = 840 / max(w, h); im = im.resize((round(w * s), round(h * s)), Image.LANCZOS)
