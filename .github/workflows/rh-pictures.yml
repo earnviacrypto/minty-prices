@@ -127,8 +127,10 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           set -e
-          export CLOUDFLARE_API_TOKEN=$(echo "$CLOUDFLARE_API_TOKEN" | sed -E 's/^.*Bearer[[:space:]]+//' | tr -d '[:space:]')
-          export CLOUDFLARE_ACCOUNT_ID=$(echo "$CLOUDFLARE_ACCOUNT_ID" | tr -d '[:space:]')
+          # the keys are read exactly as the main copy (build/cfdata.js keyOf) reads them
+          key() { node -e "const t=String(process.argv[1]||''),m=t.match(/Bearer\\s+([A-Za-z0-9_.-]+)/);process.stdout.write(m?m[1]:t.replace(/\\s+/g,''))" "$1"; }
+          export CLOUDFLARE_API_TOKEN="$(key "$CLOUDFLARE_API_TOKEN")"
+          export CLOUDFLARE_ACCOUNT_ID="$(key "$CLOUDFLARE_ACCOUNT_ID")"
           mkdir -p site/rh && cp out/* site/rh/
           printf 'Not found' > site/404.html
           printf '/*\n  Cache-Control: public, max-age=86400\n  Access-Control-Allow-Origin: *\n' > site/_headers
