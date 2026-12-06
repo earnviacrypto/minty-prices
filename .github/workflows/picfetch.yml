@@ -1,0 +1,29 @@
+name: Picture fetch
+# Downloads candidate card pictures (6 Dec 2026): reads gpt/urls.txt on the branch picproblems ("<file name> <address>" per
+# line), saves each to gpt/raw/<file name>.<ext> on the same branch, so they can be checked and cut before replacing a
+# flagged picture. Changes nothing in the storage.
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: picproblems
+      - name: Fetch
+        run: |
+          mkdir -p gpt/raw
+          while read -r f u; do
+            [ -z "$f" ] && continue
+            ext="${u##*.}"; ext="${ext%%\?*}"; case "$ext" in jpg|jpeg|png|webp) ;; *) ext=img ;; esac
+            curl -fsSL -A "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0" --max-time 60 "$u" -o "gpt/raw/${f%.*}.$ext" || echo "FAILED $f $u"
+          done < gpt/urls.txt
+          ls -la gpt/raw
+      - name: Save on the branch
+        run: |
+          git add gpt/raw
+          git -c user.name=minty-bot -c user.email=bot@martytcg.com commit -qm "fetched candidate pictures" || exit 0
+          git push -q origin picproblems
