@@ -110,7 +110,6 @@ https://files.martytcg.com/media/ygo-back-skill-kaiba.webp
 https://files.martytcg.com/media/ygo-back-skill-keith.webp
 https://files.martytcg.com/media/ygo-back-skill-mai.webp
 https://files.martytcg.com/media/ygo-back-skill-pegasus.webp
-https://files.martytcg.com/pictures
 https://files.martytcg.com/pictures/gem-pack-7-booster-box.jpg
 https://files.martytcg.com/prices/sold.json
 https://files.martytcg.com/status.json
