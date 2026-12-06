@@ -1,7 +1,8 @@
 name: Picture fixes upload
 # Puts fixed card pictures into Marty's storage (6 Dec 2026). The pictures come from the folder fixed/ on the branch
 # picproblems, each under the same file name the app already uses, so no list changes. Written through build/gh.js,
-# so the storage's own index stays right. Only names already in the folder cards/ are replaced – never a new name.
+# so the storage's own index stays right. Only names already in a card picture release (cards … cards-15, all in the folder cards/) are replaced, each through its
+# own release's index – never a new name.
 on: workflow_dispatch
 permissions:
   contents: read
@@ -33,11 +34,12 @@ jobs:
           const fs = require('fs'), { GitHub } = require('./build/gh');
           (async () => {
             const gh = new GitHub({ repo: process.env.GITHUB_REPOSITORY, token: process.env.GITHUB_TOKEN, fetch, log: console.log });
-            const have = new Set((await gh.assets('cards')).map(a => a.name));
+            const { TAGS } = require('./build/capictures'), home = {};
+            for (const t of TAGS) for (const a of await gh.assets(t)) if (!home[a.name]) home[a.name] = t; // each picture's own release
             const files = fs.readdirSync('../pp/fixed'); let n = 0, skip = [];
             for (const f of files) {
-              if (!have.has(f)) { skip.push(f); continue; }
-              await gh.put('cards', f, fs.readFileSync('../pp/fixed/' + f)); n++;
+              if (!home[f]) { skip.push(f); continue; }
+              await gh.put(home[f], f, fs.readFileSync('../pp/fixed/' + f)); n++;
             }
             console.log('replaced', n, 'of', files.length, skip.length ? 'not in cards/: ' + skip.join(', ') : '');
             if (skip.length) process.exit(1);
