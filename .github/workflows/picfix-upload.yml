@@ -1,7 +1,7 @@
 name: Picture fixes upload
 # Puts fixed card pictures into Marty's storage (6 Dec 2026). The pictures come from the folder fixed/ on the branch
 # picproblems, each under the same file name the app already uses, so no list changes. Written through build/gh.js,
-# so the storage's own index stays right. Only names already in a card picture release (cards … cards-15, all in the folder cards/) are replaced, each through its
+# so the storage's own index stays right. Card lists in lists/ (list-<name>.json) go to prices/ the same way. Only names already in a card picture release (cards … cards-15, all in the folder cards/) are replaced, each through its
 # own release's index – never a new name.
 on: workflow_dispatch
 permissions:
@@ -42,5 +42,8 @@ jobs:
               await gh.put(home[f], f, fs.readFileSync('../pp/fixed/' + f)); n++;
             }
             console.log('replaced', n, 'of', files.length, skip.length ? 'not in cards/: ' + skip.join(', ') : '');
+            // the card lists whose picture version went up with these pictures (prices/list-<name>, read by the app)
+            const lists = fs.existsSync('../pp/lists') ? fs.readdirSync('../pp/lists').filter(f => /^list-[\w-]+\.json$/.test(f)) : [];
+            for (const f of lists) { const b = fs.readFileSync('../pp/lists/' + f); JSON.parse(b); await gh.put('prices', f, b); console.log('list', f, b.length); }
             if (skip.length) process.exit(1);
           })().catch(e => { console.error(e); process.exit(1); });"
