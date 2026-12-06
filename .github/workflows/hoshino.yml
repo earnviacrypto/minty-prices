@@ -1,0 +1,44 @@
+name: Graded prices (Hoshino)
+# Once a day (6 Dec 2026, his order "use all the new sources to the maximum"): Hoshino's free public price API (no key,
+# 3,000 a day) → prices/hoshino.json in Marty's storage. Slabs copies of Marty can't price first, then the dearest cards of
+# the app's games, each at most once a week (build/hoshino.js in the private job code). Credit: "Data by Hoshino".
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Cards to ask this run (normally 2400)'
+        default: '2400'
+  schedule:
+    - cron: '37 6 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: hoshino
+  cancel-in-progress: false
+jobs:
+  hoshino:
+    runs-on: ubuntu-latest
+    env:
+      # Marty's storage (files.martytcg.com): build/gh.js keeps every data file there
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Job code (private project)
+        uses: actions/checkout@v4
+        with:
+          repository: earnviacrypto/minty-jobs
+          token: ${{ secrets.JOBS_TOKEN }}
+          path: jobs
+      - name: Use the job code for this run only
+        run: cp -r jobs/build jobs/config.json jobs/package.json . && rm -rf jobs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Graded prices from Hoshino
+        run: node build/hoshino-test.js && node build/hoshino.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HOSHINO_PER_RUN: ${{ github.event.inputs.limit || '2400' }}
+          HOSHINO_GAP_MS: '600'
