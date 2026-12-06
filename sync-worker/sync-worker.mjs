@@ -40,6 +40,24 @@ const MAX_BLOB = 1500000;          // ~1.5 MB of locked data per group – a lar
 const PAIR_MINUTES = 10, TRIES_PER_HOUR = 5, ENDED_DAYS = 60;
 const ID = /^[A-Za-z0-9_-]{16,64}$/;
 const SLAB_MAX = 300, SLAB_ROWS = 20000, SLAB_DAYS = 60, SLAB_KEEP = 120;
+// The price book (6 Dec 2026, his order: "everything else can be pulled from the server"): each copy of Marty sends the
+// items it wants prices for – only what identifies the card or product (game, name, set, number, version, rarity,
+// condition, the sources' own ids, grading company and grade); never costs, notes, photos, quantities or certificate
+// numbers – and the price-book job prices them all with the app's own code and publishes prices/book.json.
+//   POST   /v1/want   {items: [{key, item}]}   up to 1000 a call, refreshed each time they are sent
+//   GET    /v1/want                           {items: [{k, ...item}]} seen in the last 30 days
+const WANT_MAX = 1000, WANT_ROWS = 50000, WANT_DAYS = 30, WANT_KEEP = 60;
+const WANT_FIELDS = ['gameId', 'kind', 'name', 'set', 'number', 'printing', 'rarity', 'year', 'condition', 'source', 'sourceId', 'primary', 'setAka', 'opLink', 'factorySealed', 'stamped', 'language'];
+function wantItem(x) {
+  if (!x || typeof x.key !== 'string' || x.key.length > 600 || !x.item || typeof x.item !== 'object') return null;
+  const s = v => typeof v === 'string' ? v.slice(0, 300) : (typeof v === 'boolean' || typeof v === 'number') ? v : undefined;
+  const it = {};
+  for (const f of WANT_FIELDS) { const v = s(x.item[f]); if (v !== undefined && v !== '') it[f] = v; }
+  if (!it.gameId || !it.name) return null;
+  if (x.item.grade && typeof x.item.grade === 'object') { const g = x.item.grade; it.grade = { company: s(g.company) || '', value: s(String(g.value || '')) || '', label: s(g.label || '') || '' }; } // never the certificate
+  if (x.item.refs && typeof x.item.refs === 'object') { const r = JSON.stringify(x.item.refs); if (r.length <= 3000) it.refs = x.item.refs; }
+  return { key: x.key, item: it };
+}
 // One slab as sent: plain short text only.
 function slabCard(c) {
   const f = (v, n) => typeof v === 'string' ? v.replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n) : '';
@@ -115,6 +133,28 @@ export default {
         if (!await env.DB.prepare('SELECT id FROM groups WHERE id = ?').bind(b.group).first()) return err(404, 'no such group');
         await env.DB.prepare('INSERT OR REPLACE INTO members (grp, dev, auth, ended, at) VALUES (?, ?, ?, NULL, ?)').bind(b.group, b.dev, await sha256(b.auth), nowIso()).run();
         return json({ ok: true });
+      }
+      if (p === '/v1/want' && (m === 'POST' || m === 'GET')) {
+        await env.DB.prepare('CREATE TABLE IF NOT EXISTS want (k TEXT PRIMARY KEY, item TEXT NOT NULL, seen INTEGER NOT NULL)').run();
+        const now = Date.now();
+        if (m === 'GET') {
+          const r = await env.DB.prepare('SELECT k, item FROM want WHERE seen > ? ORDER BY seen DESC LIMIT ?').bind(now - WANT_DAYS * 864e5, WANT_ROWS).all();
+          return json({ items: ((r && r.results) || []).map(x => { try { return Object.assign(JSON.parse(x.item), { k: x.k }); } catch (_) { return null; } }).filter(Boolean) });
+        }
+        const b = await req.json().catch(() => ({}));
+        const items = (Array.isArray(b.items) ? b.items : []).slice(0, WANT_MAX).map(wantItem).filter(Boolean);
+        if (!items.length) return err(400, 'no items');
+        const c = await env.DB.prepare('SELECT COUNT(*) AS n FROM want').first();
+        const room = Math.max(0, WANT_ROWS - ((c && c.n) || 0));
+        const st = [env.DB.prepare('DELETE FROM want WHERE seen < ?').bind(now - WANT_KEEP * 864e5)];
+        for (const it of items) {
+          const k = await sha256(it.key), body = JSON.stringify(it.item);
+          st.push(room > 0
+            ? env.DB.prepare('INSERT INTO want (k, item, seen) VALUES (?, ?, ?) ON CONFLICT(k) DO UPDATE SET item = excluded.item, seen = excluded.seen').bind(k, body, now)
+            : env.DB.prepare('UPDATE want SET item = ?, seen = ? WHERE k = ?').bind(body, now, k)); // full: known items still refresh, new ones wait
+        }
+        for (let i = 0; i < st.length; i += 100) await env.DB.batch(st.slice(i, i + 100));
+        return json({ ok: true, items: items.length });
       }
       if (p === '/v1/slabs' && (m === 'POST' || m === 'GET')) {
         await env.DB.prepare('CREATE TABLE IF NOT EXISTS slabs (k TEXT PRIMARY KEY, card TEXT NOT NULL, seen INTEGER NOT NULL)').run();
