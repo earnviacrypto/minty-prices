@@ -133,7 +133,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Start the other daily jobs when due
         # GitHub skips scheduled start times on busy days, so this hourly job (which keeps itself going) also starts:
-        # the Cloudflare copy every 3 hours, the picture job once a day after 3:43 AM ET, the R2 price history once a day
+        # the storage check every 3 hours, the picture job once a day after 3:43 AM ET, the R2 price history once a day
         # after 12:13 PM ET – each only when it has not run in that window and is not already running.
         if: always()
         env:
@@ -145,8 +145,8 @@ jobs:
           last() { gh run list -w "$1" -L 1 --json createdAt -q '.[0].createdAt // ""'; }
           etday() { [ -n "$1" ] && TZ=America/New_York date -d "$1" +%F || echo none; }
           etmin() { [ -n "$1" ] && TZ=America/New_York date -d "$1" +%H%M || echo 0000; }
-          l=$(last "Data to Cloudflare")
-          if [ "$(busy 'Data to Cloudflare')" = "0" ] && { [ -z "$l" ] || [ $(( now - $(date -d "$l" +%s) )) -ge 10500 ]; }; then gh workflow run cfdata.yml --ref main && echo "Cloudflare copy started"; fi
+          l=$(last "Storage check")
+          if [ "$(busy 'Storage check')" = "0" ] && { [ -z "$l" ] || [ $(( now - $(date -d "$l" +%s) )) -ge 10500 ]; }; then gh workflow run storecheck.yml --ref main && echo "storage check started"; fi
           l=$(last "CardTrader pictures")
           if [ "$hm" -ge 0343 ] && [ "$(busy 'CardTrader pictures')" = "0" ] && [ "$(etday "$l")" != "$today" ]; then gh workflow run pictures-ct.yml --ref main && echo "picture job started"; fi
           l=$(last "Price history to R2")
