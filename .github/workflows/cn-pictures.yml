@@ -26,14 +26,25 @@ jobs:
         with:
           ref: ${{ github.event.inputs.branch }}
           path: list
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Job code (private project)
+        uses: actions/checkout@v4
+        with:
+          repository: earnviacrypto/minty-jobs
+          token: ${{ secrets.JOBS_TOKEN }}
+          path: jobs
+      - name: Use the job code for this run only
+        run: cp -r jobs/build jobs/config.json jobs/package.json . && rm -rf jobs
       - name: Pictures already on the server
         # (4 Dec 2026) every run starts from the pictures already in the bundles; the manifest says which address each came
         # from, so only new or changed pictures are downloaded again
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p out have
-          gh release download cards-7 -R "${{ github.repository }}" -p 'cn-pictures-*.tar' -p 'cn-pictures-manifest.json' -D have || true
+          node build/bundles.js get cards-7 have '^cn-pictures-([0-9]+\.tar|manifest\.json)$'   # the bundles live in Marty's storage (6 Dec 2026)
           for f in have/cn-pictures-*.tar; do [ -f "$f" ] && tar -xf "$f" -C out; done
           python3 - <<'PY'
           import json, os
@@ -93,12 +104,12 @@ jobs:
           print('kept', len(os.listdir('out')), 'of', len(pairs), '- not kept', len(bad))
           for b in bad[:50]: print('not kept', *b)
           PY
-      - name: Upload to the cards releases
+      - name: Bundles to the storage (cards-7)
         # GitHub allows only so many new files a minute (4 Dec 2026: thousands of single uploads were refused), so the
-        # pictures go up as a few bundles of ~20 MB (cn-pictures-N.tar); the Cloudflare copy (build/cfdata.js) unpacks
-        # them into /cards/ under each picture's own name.
+        # pictures go up as a few bundles of ~20 MB (cn-pictures-N.tar), kept in Marty's storage (cards-7/, 6 Dec 2026); the
+        # next step unpacks them into cards/ under each picture's own name.
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
           cd out
@@ -114,36 +125,12 @@ jobs:
           tf.close(); print(n, 'pictures in', part - 1, 'bundles')
           PY
           cd ..
-          old=$(gh release view cards-7 -R "${{ github.repository }}" --json assets --jq '.assets[].name' | grep -E '^cn-pictures-[0-9]+\.tar$' || true)
-          for f in cn-pictures-*.tar cn-pictures-manifest.json; do gh release upload cards-7 "$f" --clobber -R "${{ github.repository }}"; done
-          # a bundle left from a bigger earlier list goes
-          for o in $old; do [ -f "$o" ] || gh release delete-asset cards-7 "$o" -y -R "${{ github.repository }}"; done
+          node build/bundles.js put cards-7 '^cn-pictures-[0-9]+\.tar$' cn-pictures-*.tar cn-pictures-manifest.json   # into Marty's storage, a bundle left from a bigger list removed
           ls -la cn-pictures-*.tar
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Job code (private project)
-        uses: actions/checkout@v4
-        with:
-          repository: earnviacrypto/minty-jobs
-          token: ${{ secrets.JOBS_TOKEN }}
-          path: jobs
-      - name: Use the job code for this run only
-        run: cp -r jobs/build jobs/config.json jobs/package.json . && rm -rf jobs
       - name: Pictures into Marty's storage (cards/, only new or changed ones)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node build/storebundles.js cn
-      - name: Remove single pictures left on cards-7
-        # the bundles hold every picture; single cn-… files left by the first, refused upload (4 Dec 2026) – one of them
-        # only half there – are removed, slowly enough for GitHub's limits
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          id=$(gh api "repos/${{ github.repository }}/releases/tags/cards-7" --jq .id)
-          gh api "repos/${{ github.repository }}/releases/$id/assets?per_page=100" --paginate --jq '.[] | select(.name | test("^cn-.*\\.webp$")) | .id' > loose.txt
-          echo "$(wc -l < loose.txt) single pictures to remove"
-          while read a; do gh api -X DELETE "repos/${{ github.repository }}/releases/assets/$a" || sleep 30; sleep 1; done < loose.txt
       - name: Next run, or remove the temporary branch
         if: always()
         env:

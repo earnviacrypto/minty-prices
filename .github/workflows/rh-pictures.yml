@@ -33,13 +33,23 @@ jobs:
         with:
           ref: ${{ github.event.inputs.branch }}
           path: list
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Job code (private project)
+        uses: actions/checkout@v4
+        with:
+          repository: earnviacrypto/minty-jobs
+          token: ${{ secrets.JOBS_TOKEN }}
+          path: jobs
+      - name: Use the job code for this run only
+        run: cp -r jobs/build jobs/config.json jobs/package.json . && rm -rf jobs
       - name: Pictures already kept
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           mkdir -p out have
-          gh release view rh-1 -R "${{ github.repository }}" > /dev/null 2>&1 || gh release create rh-1 -R "${{ github.repository }}" -t "Reverse holo pictures" -n "Bundles of reverse holo pictures (workflow rh-pictures.yml)"
-          gh release download rh-1 -R "${{ github.repository }}" -p 'rh-pictures-*.tar' -p 'rh-pictures-manifest.json' -D have || true
+          node build/bundles.js get rh-1 have '^rh-pictures-([0-9]+\.tar|manifest\.json)$'   # the bundles live in Marty's storage (6 Dec 2026)
           for f in have/rh-pictures-*.tar; do [ -f "$f" ] && tar -xf "$f" -C out; done
           python3 - <<'PY'
           import json, os
@@ -133,9 +143,9 @@ jobs:
           print('kept', len(names), 'of', len(pairs), '- not kept', len(bad), '- left for the next run', later)
           for b in bad[:80]: print('not kept', *b)
           PY
-      - name: Bundles to rh-1
+      - name: Bundles to the storage (rh-1)
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
           cd out
@@ -152,20 +162,7 @@ jobs:
           print(len(files), 'pictures in', part - 1, 'bundles')
           PY
           cd ..
-          old=$(gh release view rh-1 -R "${{ github.repository }}" --json assets --jq '.assets[].name' | grep -E '^rh-pictures-[0-9]+\.tar$' || true)
-          for f in rh-pictures-*.tar rh-pictures-manifest.json; do [ -f "$f" ] && gh release upload rh-1 "$f" --clobber -R "${{ github.repository }}"; done
-          for o in $old; do [ -f "$o" ] || gh release delete-asset rh-1 "$o" -y -R "${{ github.repository }}"; done
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Job code (private project)
-        uses: actions/checkout@v4
-        with:
-          repository: earnviacrypto/minty-jobs
-          token: ${{ secrets.JOBS_TOKEN }}
-          path: jobs
-      - name: Use the job code for this run only
-        run: cp -r jobs/build jobs/config.json jobs/package.json . && rm -rf jobs
+          node build/bundles.js put rh-1 '^rh-pictures-[0-9]+\.tar$' rh-pictures-*.tar rh-pictures-manifest.json   # into Marty's storage, a bundle left from a bigger list removed
       - name: Pictures into Marty's storage (rh/, only new or changed ones)
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
