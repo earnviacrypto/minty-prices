@@ -1,0 +1,790 @@
+{"rev":"2026-12-01T11:50",
+"about": "World Championship deck cards the TCGplayer list gives without a usable number: the regular printing each one reprints, as [set, number] from each deck's card list (Bulbapedia deck pages). Keyed by the TCGplayer product id of the Worlds card. Used only to pick the regular card's picture. 637456 and 637457 are listed under Vance Kelley but are not in his deck list; their printed details (rarity, artist, text) match Gabriel Fernandez's copies, so they take the same printings.",
+"checked": "2026-11-21",
+"cards": {
+"477617": [
+"EX Holon Phantoms",
+"106"
+],
+"477980": [
+"EX Holon Phantoms",
+"107"
+],
+"479797": [
+"Secret Wonders",
+"130"
+],
+"479812": [
+"Great Encounters",
+"102"
+],
+"479813": [
+"Great Encounters",
+"102"
+],
+"479839": [
+"EX Holon Phantoms",
+"107"
+],
+"479897": [
+"Diamond & Pearl",
+"128"
+],
+"479940": [
+"Platinum",
+"114"
+],
+"479944": [
+"Diamond & Pearl",
+"127"
+],
+"479946": [
+"Great Encounters",
+"102"
+],
+"479947": [
+"Great Encounters",
+"102"
+],
+"479984": [
+"Diamond & Pearl",
+"125"
+],
+"479998": [
+"Supreme Victors",
+"89"
+],
+"480030": [
+"Supreme Victors",
+"56"
+],
+"480047": [
+"Supreme Victors",
+"145"
+],
+"480127": [
+"Supreme Victors",
+"140"
+],
+"480394": [
+"Black & White",
+"110"
+],
+"480399": [
+"Black & White",
+"106"
+],
+"480400": [
+"Black & White",
+"106"
+],
+"480401": [
+"Black & White",
+"106"
+],
+"480417": [
+"Black & White",
+"108"
+],
+"480418": [
+"Black & White",
+"108"
+],
+"480500": [
+"Unleashed",
+"94"
+],
+"480677": [
+"Black & White",
+"111"
+],
+"480692": [
+"Black & White",
+"106"
+],
+"480708": [
+"Black & White",
+"108"
+],
+"480757": [
+"Noble Victories",
+"38"
+],
+"480765": [
+"Black & White",
+"107"
+],
+"480856": [
+"Legendary Treasures",
+"112"
+],
+"481008": [
+"Flashfire",
+"99"
+],
+"481009": [
+"Flashfire",
+"99"
+],
+"481010": [
+"Flashfire",
+"99"
+],
+"481177": [
+"XY",
+"137"
+],
+"481178": [
+"XY",
+"137"
+],
+"481216": [
+"XY",
+"135"
+],
+"481263": [
+"Roaring Skies",
+"91"
+],
+"481276": [
+"XY",
+"134"
+],
+"481737": [
+"Generations",
+"81"
+],
+"481778": [
+"Generations",
+"82"
+],
+"481785": [
+"Generations",
+"68"
+],
+"481818": [
+"Generations",
+"77"
+],
+"481893": [
+"Generations",
+"68"
+],
+"481920": [
+"Sun & Moon",
+"135"
+],
+"481921": [
+"Sun & Moon",
+"135"
+],
+"481922": [
+"Sun & Moon",
+"135"
+],
+"481923": [
+"Sun & Moon",
+"135"
+],
+"484986": [
+"Astral Radiance",
+"147"
+],
+"484987": [
+"Battle Styles",
+"123"
+],
+"484990": [
+"Sword & Shield",
+"169"
+],
+"484991": [
+"Astral Radiance",
+"150"
+],
+"484996": [
+"Battle Styles",
+"129"
+],
+"484997": [
+"Sword & Shield",
+"161"
+],
+"484999": [
+"Fusion Strike",
+"237"
+],
+"485000": [
+"Battle Styles",
+"125"
+],
+"485003": [
+"Sword & Shield",
+"172"
+],
+"485004": [
+"Evolving Skies",
+"154"
+],
+"485006": [
+"Brilliant Stars",
+"150"
+],
+"485022": [
+"Astral Radiance",
+"147"
+],
+"485023": [
+"Brilliant Stars",
+"132"
+],
+"485024": [
+"Chilling Reign",
+"146"
+],
+"485025": [
+"Vivid Voltage",
+"154"
+],
+"485026": [
+"Sword & Shield",
+"169"
+],
+"485027": [
+"Brilliant Stars",
+"147"
+],
+"485028": [
+"Astral Radiance",
+"150"
+],
+"485032": [
+"Battle Styles",
+"129"
+],
+"485033": [
+"Fusion Strike",
+"237"
+],
+"485040": [
+"Battle Styles",
+"125"
+],
+"485041": [
+"Sword & Shield",
+"172"
+],
+"485042": [
+"Sword & Shield",
+"180"
+],
+"485043": [
+"Brilliant Stars",
+"150"
+],
+"485046": [
+"Celebrations",
+"7"
+],
+"485047": [
+"Celebrations",
+"6"
+],
+"485058": [
+"Brilliant Stars",
+"132"
+],
+"485059": [
+"Sword & Shield",
+"169"
+],
+"485060": [
+"Brilliant Stars",
+"147"
+],
+"485061": [
+"Evolving Skies",
+"152"
+],
+"485063": [
+"Fusion Strike",
+"237"
+],
+"485064": [
+"Brilliant Stars",
+"150"
+],
+"485074": [
+"Brilliant Stars",
+"132"
+],
+"485075": [
+"Fusion Strike",
+"233"
+],
+"485080": [
+"Fusion Strike",
+"237"
+],
+"485082": [
+"Brilliant Stars",
+"150"
+],
+"485084": [
+"Battle Styles",
+"125"
+],
+"541787": [
+"Scarlet & Violet",
+"190"
+],
+"541790": [
+"SWSH Promo",
+"167"
+],
+"541816": [
+"Paldea Evolved",
+"172"
+],
+"541817": [
+"Fusion Strike",
+"233"
+],
+"542051": [
+"Celebrations",
+"11"
+],
+"542057": [
+"Paldea Evolved",
+"172"
+],
+"542058": [
+"Scarlet & Violet",
+"189"
+],
+"542062": [
+"Battle Styles",
+"129"
+],
+"542063": [
+"Scarlet & Violet",
+"191"
+],
+"542074": [
+"Celebrations",
+"3"
+],
+"637565": [
+"Scarlet & Violet",
+"190"
+],
+"637571": [
+"Scarlet & Violet",
+"190"
+],
+"641172": [
+"Scarlet & Violet",
+"190"
+],
+"689015": [
+"Scarlet & Violet",
+"86"
+],
+"689016": [
+"Scarlet & Violet",
+"85"
+],
+"689017": [
+"Scarlet & Violet",
+"84"
+],
+"689018": [
+"Twilight Masquerade",
+"95"
+],
+"689019": [
+"Shrouded Fable",
+"38"
+],
+"689020": [
+"Temporal Forces",
+"78"
+],
+"689021": [
+"151",
+"151"
+],
+"689022": [
+"Paradox Rift",
+"86"
+],
+"689023": [
+"Journey Together",
+"56"
+],
+"689024": [
+"Paldea Evolved",
+"185"
+],
+"689025": [
+"Scarlet & Violet",
+"189"
+],
+"689026": [
+"Scarlet & Violet",
+"166"
+],
+"689027": [
+"Paldea Evolved",
+"171"
+],
+"689028": [
+"Scarlet & Violet",
+"196"
+],
+"689029": [
+"Paradox Rift",
+"163"
+],
+"689033": [
+"Paradox Rift",
+"160"
+],
+"689034": [
+"Scarlet & Violet",
+"181"
+],
+"689035": [
+"Shrouded Fable",
+"61"
+],
+"689036": [
+"Scarlet & Violet",
+"191"
+],
+"689112": [
+"Twilight Masquerade",
+"163"
+],
+"689113": [
+"Paldea Evolved",
+"188"
+],
+"689114": [
+"Paradox Rift",
+"178"
+],
+"689125": [
+"Paldea Evolved",
+"173"
+],
+"689128": [
+"Paradox Rift",
+"177"
+],
+"689136": [
+"Paradox Rift",
+"139"
+],
+"689146": [
+"Surging Sparks",
+"97"
+],
+"689147": [
+"Paradox Rift",
+"70"
+],
+"689618": [
+"Black Bolt",
+"67"
+],
+"689620": [
+"Stellar Crown",
+"50"
+],
+"689621": [
+"Scarlet & Violet",
+"81"
+],
+"690251": [
+"Surging Sparks",
+"57"
+],
+"690263": [
+"Shrouded Fable",
+"38"
+],
+"690264": [
+"Surging Sparks",
+"76"
+],
+"690265": [
+"Scarlet & Violet",
+"166"
+],
+"690266": [
+"Paldea Evolved",
+"172"
+],
+"690268": [
+"Journey Together",
+"146"
+],
+"690270": [
+"Paradox Rift",
+"171"
+],
+"690271": [
+"Destined Rivals",
+"176"
+],
+"690272": [
+"Journey Together",
+"150"
+],
+"690273": [
+"Scarlet & Violet",
+"181"
+],
+"690274": [
+"Paldea Evolved",
+"189"
+],
+"690275": [
+"Temporal Forces",
+"144"
+],
+"690276": [
+"Paradox Rift",
+"163"
+],
+"690277": [
+"Black Bolt",
+"84"
+],
+"690278": [
+"Temporal Forces",
+"157"
+],
+"690279": [
+"Black Bolt",
+"79"
+],
+"690280": [
+"Paldea Evolved",
+"173"
+],
+"690281": [
+"Temporal Forces",
+"123"
+],
+"690282": [
+"Twilight Masquerade",
+"25"
+],
+"690283": [
+"Stellar Crown",
+"115"
+],
+"690284": [
+"Stellar Crown",
+"114"
+],
+"690285": [
+"Stellar Crown",
+"118"
+],
+"690286": [
+"Surging Sparks",
+"116"
+],
+"690287": [
+"Stellar Crown",
+"111"
+],
+"690288": [
+"Shrouded Fable",
+"38"
+],
+"690289": [
+"Surging Sparks",
+"76"
+],
+"690462": [
+"151",
+"132"
+],
+"690463": [
+"Paldea Evolved",
+"169"
+],
+"690464": [
+"Paradox Rift",
+"170"
+],
+"690465": [
+"Paldea Evolved",
+"172"
+],
+"690466": [
+"Stellar Crown",
+"133"
+],
+"690467": [
+"Paldea Evolved",
+"185"
+],
+"690468": [
+"Paradox Rift",
+"171"
+],
+"690469": [
+"Stellar Crown",
+"131"
+],
+"690472": [
+"Twilight Masquerade",
+"153"
+],
+"690474": [
+"Scarlet & Violet",
+"181"
+],
+"690475": [
+"Scarlet & Violet",
+"196"
+],
+"690476": [
+"Paradox Rift",
+"163"
+],
+"690477": [
+"Shrouded Fable",
+"61"
+],
+"690478": [
+"Scarlet & Violet",
+"173"
+],
+"690479": [
+"Temporal Forces",
+"157"
+],
+"690480": [
+"Twilight Masquerade",
+"130"
+],
+"690481": [
+"Twilight Masquerade",
+"129"
+],
+"690483": [
+"Twilight Masquerade",
+"128"
+],
+"690484": [
+"Shrouded Fable",
+"20"
+],
+"690486": [
+"Shrouded Fable",
+"19"
+],
+"690487": [
+"Shrouded Fable",
+"18"
+],
+"690488": [
+"Prismatic Evolutions",
+"4"
+],
+"690489": [
+"Shrouded Fable",
+"38"
+],
+"690491": [
+"Shrouded Fable",
+"40"
+],
+"690492": [
+"Scarlet & Violet",
+"118"
+],
+"690493": [
+"Twilight Masquerade",
+"95"
+],
+"690495": [
+"Paldea Evolved",
+"185"
+],
+"690496": [
+"Black Bolt",
+"85"
+],
+"690497": [
+"Scarlet & Violet",
+"166"
+],
+"690498": [
+"Paldea Evolved",
+"172"
+],
+"690499": [
+"Journey Together",
+"146"
+],
+"690501": [
+"White Flare",
+"84"
+],
+"690502": [
+"Twilight Masquerade",
+"153"
+],
+"690503": [
+"Temporal Forces",
+"144"
+],
+"690505": [
+"Scarlet & Violet",
+"196"
+],
+"690507": [
+"Paradox Rift",
+"160"
+],
+"690508": [
+"Shrouded Fable",
+"61"
+],
+"690509": [
+"Scarlet & Violet",
+"191"
+],
+"690510": [
+"Black Bolt",
+"79"
+],
+"696764": [
+"Paldea Evolved",
+"191"
+],
+"696767": [
+"Temporal Forces",
+"162"
+],
+"714387": [
+"Black & White",
+"108"
+],
+"637456": [
+"Scarlet & Violet",
+"190"
+],
+"637457": [
+"SWSH Promo",
+"167"
+]
+}
+}

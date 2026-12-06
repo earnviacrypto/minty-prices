@@ -1,0 +1,11 @@
+{"rev":"2026-12-01T12:05",
+  "_about": "Cards TCGplayer files under 'League & Championship Cards' that were never League or tournament prizes: each came in a retail product. They are shown in the set they are printed in (g = that set's TCGplayer group) and are not League cards in Minty. His order 1 Dec 2026: 'find the other cards that do not belong in the league and championship cards … place them where they actually belong'. Checked card by card against Bulbapedia's set pages (1 Dec 2026); the other ~620 cards of the group are League, Championship, Player Rewards, Gym Challenge, e-League, store-event or Pokémon Club prizes and stay.",
+  "cards": {
+    "148431": { "g": 1919, "set": "SM - Guardians Rising", "from": "Team Skull Pin Collection", "src": "https://bulbapedia.bulbagarden.net/wiki/Guardians_Rising_(TCG)" },
+    "148432": { "g": 1919, "set": "SM - Guardians Rising", "from": "Team Skull Pin Collection", "src": "https://bulbapedia.bulbagarden.net/wiki/Guardians_Rising_(TCG)" },
+    "133825": { "g": 1863, "set": "SM Base Set", "from": "Incineroar-GX Premium Collection", "src": "https://bulbapedia.bulbagarden.net/wiki/Sun_%26_Moon_(TCG)" },
+    "153068": { "g": 1400, "set": "Black and White", "from": "Terrific Tepig Box", "src": "https://bulbapedia.bulbagarden.net/wiki/Black_%26_White_(TCG)" },
+    "177130": { "g": 1430, "set": "Diamond and Pearl", "from": "2007 Spring Collector's Tins, Special Edition Blisters and Classic Trio Boxes", "src": "https://bulbapedia.bulbagarden.net/wiki/Diamond_%26_Pearl_(TCG)" },
+    "153265": { "g": 1399, "set": "Unleashed", "from": "Pokémon Evolutions Box and Pack", "src": "https://bulbapedia.bulbagarden.net/wiki/Unleashed_(TCG)" }
+  }
+}

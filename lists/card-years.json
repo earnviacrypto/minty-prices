@@ -1,0 +1,9 @@
+{"rev":"2026-12-01T11:50",
+  "_about": "Years for cards that sit in catch-all promo lists (TCGplayer's 'Miscellaneous' / 'Promo' sets, whose set dates say nothing about the card). Key = card name exactly as TCGplayer lists it, lower case. Only add a year checked in two sources.",
+  "pokemon": {
+    "ancient mew": 2000,
+    "ancient mew (the power of one movie pamphlet)": 1999,
+    "ancient mew (nintedo error print)": 1999,
+    "ancient mew (mewtwo strikes back-evolution movie pamphlet)": 2019
+  }
+}

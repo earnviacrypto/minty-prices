@@ -1,0 +1,693 @@
+{"rev": "2026-12-05T18:00",
+ "note": "Sealed products of games no free source lists yet. Names and sets from the makers' own sites and Kickstarter pages; pictures from the makers' sites, their Kickstarter pages and the Game-O-Storus shop (gameostorus.com). No prices. Pokémon Chinese: products PokeInvest does not list yet, named as PokeInvest names them (set 'Chinese Gem Pack 7', 'Booster Box') so Minty links them to PokeInvest's price by itself once it lists them; pictures are the owner's own photos, kept on Minty's site (minty-tcg.pages.dev/pictures, list in pictures.json) – not in the app. Cataclysm Arcade (his order, 28 Nov 2026): products as Mothership Games, distributors and the Kickstarter name them; no pictures yet; priced from the shared copy's weekly eBay sales (prices/watch.json). Korean Pokémon (28 Nov 2026, his rule: Pokémon of every country is Pokémon): booster boxes of the Korean releases, named by their sets as Korean shops list them (Terastal Festival ex, Battle Partners, Heat Wave Arena, The Glory of Team Rocket, Black Bolt, White Flare, Mega Brave, Mega Symphonia, Inferno X); priced weekly from eBay sales (prices/watch.json, game pokemon). Topps Pokémon sealed (29 Nov 2026): packs, boxes and the Squirtle tin from PriceCharting's lists (pictures from its picture store), three packs from Bulbapedia (Johto Series 1, Johto Series 3 Europe, Advanced Challenge); pictures on Minty's server. Topps products with no picture yet (placeholder): the other Series 1 tins and the five Series 2 tins (Elite Fourum's Topps Collecting Guide; Series 2 tins named by who is on them), Chrome Series 2 box, Johto Series 3 box, Advanced pack, Advanced Challenge box, Johto League Champions pack. More Topps (29 Nov 2026): small boxes and the Rainbow vs Silver foil boxes and packs (Elite Fourum's guide: the collectors logo marks Rainbow foil, price-tag packs are Silver), Johto League Champions box and pack, Advanced pack, Advanced Challenge box and Bonus Box, Chrome Series 2 box and blister pack, the Series 2 Ash/Misty/Brock tin; pictures from the guide, a shop page each for the Chrome Series 2 box and the tin. Pictures with a shop's watermark are not used. The Johto Series 3 box was taken out: no source shows one.",
+ "products": [
+  {
+   "game": "shardbugs",
+   "name": "The Bug-inning Booster Box (1st Edition)",
+   "set": "The Bug-inning: 1st Edition",
+   "image": "https://i.kickstarter.com/assets/048/594/271/499c5e43eb6782ca10822d3d27d59c33_original.png?fit=scale-down&origin=ugc&q=80&v=1742453481&width=600&sig=gmbmc3YMJa14sQAY6JT2pm2RpMVl8bmVoJOpWHB%2F2xQ%3D"
+  },
+  {
+   "game": "shardbugs",
+   "name": "The Bug-inning Booster Box (Standard Edition)",
+   "set": "The Bug-inning: Standard Edition",
+   "image": "https://cdn.shopify.com/s/files/1/0836/1931/6002/files/SBGSBB003.jpg"
+  },
+  {
+   "game": "shardbugs",
+   "name": "The Bug-inning Booster Pack (1st Edition)",
+   "set": "The Bug-inning: 1st Edition",
+   "image": ""
+  },
+  {
+   "game": "shardbugs",
+   "name": "The Bug-inning Booster Pack (Standard Edition)",
+   "set": "The Bug-inning: Standard Edition",
+   "image": ""
+  },
+  {
+   "game": "shardbugs",
+   "name": "Bug-Inner Splat Box (1st Edition)",
+   "set": "The Bug-inning: 1st Edition",
+   "image": "https://cdn.shopify.com/s/files/1/0836/1931/6002/files/splatbox-1_45bb8f37-01ce-4812-adc0-aa662cad14ce.png"
+  },
+  {
+   "game": "shardbugs",
+   "name": "The Bug-inning Splat Box (Standard Edition)",
+   "set": "The Bug-inning: Standard Edition",
+   "image": "https://i.kickstarter.com/assets/048/604/482/448a4744adb8f54f9f85c72be840faae_original.png?fit=scale-down&origin=ugc&q=80&v=1742514996&width=600&sig=XLcfXJfWhrlXqZeRuUlWh4rw0kPYXtpbXo0R1ERdSDs%3D"
+  },
+  {
+   "game": "shardbugs",
+   "name": "Pre-Kickstarter Sample Pack",
+   "set": "Pre-KickStarter",
+   "image": ""
+  },
+  {
+   "game": "shardbugs",
+   "name": "Kickstarter Exclusive Promos (set of 3)",
+   "set": "KickStarter",
+   "image": ""
+  },
+  {
+   "game": "shardbugs",
+   "name": "First Bounty Booster Box (1st Edition)",
+   "set": "First Bounty - 1st Edition",
+   "image": "https://cdn.shopify.com/s/files/1/0836/1931/6002/files/set2-booster-display.png"
+  },
+  {
+   "game": "shardbugs",
+   "name": "First Bounty Booster Box (Standard Edition)",
+   "set": "First Bounty - Standard Edition",
+   "image": "https://cdn.shopify.com/s/files/1/0836/1931/6002/files/shared-bugs-tcg-first-bounty-booster-box-standard-edition-view.webp"
+  },
+  {
+   "game": "shardbugs",
+   "name": "Infestation Booster Box",
+   "set": "Infestation",
+   "image": "https://cdn.shopify.com/s/files/1/0836/1931/6002/files/SBGSBB005_bb9c0372-7eec-4a56-b85e-1aa86030d2f8.jpg"
+  },
+  {
+   "game": "shardbugs",
+   "name": "Infestation Booster Pack",
+   "set": "Infestation",
+   "image": "https://cdn.shopify.com/s/files/1/0836/1931/6002/files/ca748ea6-31c2-403a-b7c1-60f4a05b79d5.png"
+  },
+  {
+   "game": "shardbugs",
+   "name": "Infestation Battle Bundle",
+   "set": "Infestation",
+   "image": "https://cdn.shopify.com/s/files/1/0836/1931/6002/files/SBGPDG003.jpg"
+  },
+  {
+   "game": "shardbugs",
+   "name": "Terraform Booster Box",
+   "set": "Terraform",
+   "image": "https://cdn.shopify.com/s/files/1/0836/1931/6002/files/SBGSBB006.jpg"
+  },
+  {
+   "game": "shardbugs",
+   "name": "Terraform Booster Pack",
+   "set": "Terraform",
+   "image": ""
+  },
+  {
+   "game": "shardbugs",
+   "name": "Terraform Pre-Con Deck",
+   "set": "Terraform",
+   "image": "https://cdn.shopify.com/s/files/1/0836/1931/6002/files/SBGPDG004_bc819b2f-116a-4f30-98dd-dd033ee8e64a.jpg"
+  },
+  {
+   "game": "shardbugs",
+   "name": "Terraform Premium Deck",
+   "set": "Terraform",
+   "image": ""
+  },
+  {
+   "game": "shardbugs",
+   "name": "Terraform Quad Chaos Splat Box",
+   "set": "Terraform",
+   "image": "https://cdn.shopify.com/s/files/1/0836/1931/6002/files/SBGSPL004.jpg"
+  },
+  {
+   "game": "deadworld",
+   "name": "Demo Edition Booster Pack",
+   "set": "Demo Edition",
+   "image": ""
+  },
+  {
+   "game": "deadworld",
+   "name": "Kickstarter Booster Box (36 packs)",
+   "set": "Kickstarter Edition",
+   "image": "https://i.kickstarter.com/assets/049/134/845/8339ac187214eec1bb516223530f8840_original.jpg?fit=scale-down&origin=ugc&q=80&v=1746223965&width=600&sig=Wtd51lvVL2Gq0pz1dkfL4dnV2eHt72ubujqxlQnbGRE%3D"
+  },
+  {
+   "game": "deadworld",
+   "name": "Light Energy Starter Deck (Kickstarter)",
+   "set": "Kickstarter Edition",
+   "image": "https://i.kickstarter.com/assets/048/907/890/a30dc6b969507a6b70edb37f6efbd7c5_original.jpg?fit=scale-down&origin=ugc&q=80&v=1744676942&width=600&sig=pdbdviDb5%2FkM0CwlE0SIkQ5GSPHnn7U%2BBZwCnK6LDbk%3D"
+  },
+  {
+   "game": "deadworld",
+   "name": "Dark Energy Starter Deck (Kickstarter)",
+   "set": "Kickstarter Edition",
+   "image": "https://i.kickstarter.com/assets/048/907/891/129922aa69e931a1a71294edb09fadad_original.jpg?fit=scale-down&origin=ugc&q=80&v=1744676951&width=600&sig=jbxMqCzCi%2F%2BPTOm0QuS%2B%2F%2BvAFMp8m%2Ftz3mL4pryenN4%3D"
+  },
+  {
+   "game": "deadworld",
+   "name": "1st Edition Booster Box",
+   "set": "1st Edition",
+   "image": ""
+  },
+  {
+   "game": "deadworld",
+   "name": "1st Edition Booster Pack",
+   "set": "1st Edition",
+   "image": ""
+  },
+  {
+   "game": "deadworld",
+   "name": "Dead World Rising Blister",
+   "set": "Dead World Rising",
+   "image": ""
+  },
+  {
+   "game": "deadworld",
+   "name": "Afterlife Limited Edition Pre-Release Booster Box (All Hallows' Eve)",
+   "set": "Afterlife",
+   "image": "https://deadworldtcg.com/assets/af-box.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Gem Pack 7 Booster Box",
+   "set": "Chinese Gem Pack 7",
+   "aka": "CBB7C Vol. 7 VOL.7 Volume 7 Simplified Chinese Psyduck",
+   "image": "https://minty-tcg.pages.dev/pictures/gem-pack-7-booster-box.jpg"
+  },
+  {
+   "game": "cataclysm",
+   "name": "Demo Booster 2026 (15-card pack)",
+   "set": "Demo 2026",
+   "image": ""
+  },
+  {
+   "game": "cataclysm",
+   "name": "Demo Tape, GAMA Edition",
+   "set": "GAMA Expo 2026",
+   "image": ""
+  },
+  {
+   "game": "cataclysm",
+   "name": "Early Bird Limited Edition Booster Pack",
+   "set": "Early Bird (EB1)",
+   "image": ""
+  },
+  {
+   "game": "cataclysm",
+   "name": "Crawling from the Wreckage Founders' Edition Booster Pack",
+   "set": "Crawling from the Wreckage: Founders' Edition",
+   "image": ""
+  },
+  {
+   "game": "cataclysm",
+   "name": "Crawling from the Wreckage Founders' Edition Booster Display (24 packs)",
+   "set": "Crawling from the Wreckage: Founders' Edition",
+   "image": ""
+  },
+  {
+   "game": "cataclysm",
+   "name": "Crawling from the Wreckage Booster Pack",
+   "set": "Crawling from the Wreckage",
+   "image": ""
+  },
+  {
+   "game": "cataclysm",
+   "name": "Crawling from the Wreckage Booster Display (24 packs)",
+   "set": "Crawling from the Wreckage",
+   "image": ""
+  },
+  {
+   "game": "cataclysm",
+   "name": "Crawling from the Wreckage Founders' Edition Booster Display Case (6 displays)",
+   "set": "Crawling from the Wreckage: Founders' Edition",
+   "image": "",
+   "aka": "MSCA001C"
+  },
+  {
+   "game": "cataclysm",
+   "name": "Crawling from the Wreckage Founders' Edition Pack Master Set",
+   "set": "Crawling from the Wreckage: Founders' Edition",
+   "image": "",
+   "aka": "MSCA001PM Packmaster"
+  },
+  {
+   "game": "cataclysm",
+   "name": "Founders' Edition Prize Pack (Kickstarter Exclusive)",
+   "set": "Crawling from the Wreckage: Founders' Edition",
+   "image": ""
+  },
+  {
+   "game": "cataclysm",
+   "name": "Founder's Edition Retailer Bundle",
+   "set": "Crawling from the Wreckage: Founders' Edition",
+   "image": ""
+  },
+  {
+   "game": "cataclysm",
+   "name": "Founder's Edition Organized Play Kit",
+   "set": "Crawling from the Wreckage: Founders' Edition",
+   "image": "",
+   "aka": "OP kit"
+  },
+  {
+   "game": "cataclysm",
+   "name": "Kickstarter Promo Pack: Scrapper Backer",
+   "set": "Crawling from the Wreckage: Founders' Edition",
+   "image": "",
+   "aka": "MSCA001CMP2"
+  },
+  {
+   "game": "cataclysm",
+   "name": "Kickstarter Promo Pack: Rising Star Backer",
+   "set": "Crawling from the Wreckage: Founders' Edition",
+   "image": "",
+   "aka": "MSCA001CMP3"
+  },
+  {
+   "game": "cataclysm",
+   "name": "Apex Edition Bosses Early Access Pack",
+   "set": "Crawling from the Wreckage",
+   "image": "",
+   "aka": "MSCA002CMP1 Apex Boss Pack"
+  },
+  {
+   "game": "cataclysm",
+   "name": "Apex Faction 4 Card Preview Pack",
+   "set": "Crawling from the Wreckage",
+   "image": ""
+  },
+  {
+   "game": "cataclysm",
+   "name": "Prize Pack 2026",
+   "set": "Crawling from the Wreckage",
+   "image": ""
+  },
+  {
+   "game": "pokemon",
+   "name": "Terastal Festival ex Booster Box (Korean)",
+   "set": "Korean Terastal Festival ex",
+   "aka": "SV8a KOR",
+   "image": ""
+  },
+  {
+   "game": "pokemon",
+   "name": "Battle Partners Booster Box (Korean)",
+   "set": "Korean Battle Partners",
+   "aka": "KOR",
+   "image": ""
+  },
+  {
+   "game": "pokemon",
+   "name": "Heat Wave Arena Booster Box (Korean)",
+   "set": "Korean Heat Wave Arena",
+   "aka": "KOR",
+   "image": ""
+  },
+  {
+   "game": "pokemon",
+   "name": "The Glory of Team Rocket Booster Box (Korean)",
+   "set": "Korean The Glory of Team Rocket",
+   "aka": "SV10 KOR",
+   "image": ""
+  },
+  {
+   "game": "pokemon",
+   "name": "Black Bolt Booster Box (Korean)",
+   "set": "Korean Black Bolt",
+   "aka": "SV11B KOR",
+   "image": ""
+  },
+  {
+   "game": "pokemon",
+   "name": "White Flare Booster Box (Korean)",
+   "set": "Korean White Flare",
+   "aka": "SV11W KOR",
+   "image": ""
+  },
+  {
+   "game": "pokemon",
+   "name": "Mega Brave Booster Box (Korean)",
+   "set": "Korean Mega Brave",
+   "aka": "KOR",
+   "image": ""
+  },
+  {
+   "game": "pokemon",
+   "name": "Mega Symphonia Booster Box (Korean)",
+   "set": "Korean Mega Symphonia",
+   "aka": "KOR",
+   "image": ""
+  },
+  {
+   "game": "pokemon",
+   "name": "Inferno X Booster Box (Korean)",
+   "set": "Korean Inferno X",
+   "aka": "M2 KOR",
+   "image": ""
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps TV Animation Series 2 Booster Pack",
+   "set": "Topps TV Animation Series 2",
+   "image": "https://minty-data.pages.dev/media/tp-fx-pc7750396.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps TV Animation Series 1 Squirtle Tin",
+   "set": "Topps TV Animation Series 1",
+   "image": "https://minty-data.pages.dev/media/tp-fx-pc13943488.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps TV Animation Series 1 Booster Pack (Blue Logo)",
+   "set": "Topps TV Animation Series 1",
+   "image": "https://minty-data.pages.dev/media/tp-fx-pc9271217.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps TV Animation Series 1 Booster Box",
+   "set": "Topps TV Animation Series 1",
+   "image": "https://minty-data.pages.dev/media/tp-fc-tv1-box.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps Pokémon the First Movie Booster Box",
+   "set": "Topps Pokémon the First Movie",
+   "image": "https://minty-data.pages.dev/media/tp-fx-pc6869856.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps Pokémon the First Movie Booster Pack",
+   "set": "Topps Pokémon the First Movie",
+   "image": "https://minty-data.pages.dev/media/tp-bb2-mv1-pack-black.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps Pokémon the First Movie Booster Box (Black Logo)",
+   "set": "Topps Pokémon the First Movie",
+   "image": "https://minty-data.pages.dev/media/tp-bb2-mv1-box-black.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps TV Animation Series 3 Booster Pack",
+   "set": "Topps TV Animation Series 3",
+   "image": "https://minty-data.pages.dev/media/tp-own-tv3-pack.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps TV Animation Series 2 Booster Box",
+   "set": "Topps TV Animation Series 2",
+   "image": "https://minty-data.pages.dev/media/tp-fx-pc8059457.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps TV Animation Series 3 Booster Box",
+   "set": "Topps TV Animation Series 3",
+   "image": "https://minty-data.pages.dev/media/tp-gd-tv3-box.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps Pokémon the Movie 2000 Booster Pack",
+   "set": "Topps Pokémon the Movie 2000",
+   "image": "https://minty-data.pages.dev/media/tp-bb2-mv2-pack.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps Pokémon the Movie 2000 Booster Box",
+   "set": "Topps Pokémon the Movie 2000",
+   "image": "https://minty-data.pages.dev/media/tp-bb2-mv2-box.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps Johto Series 1 Booster Box",
+   "set": "Topps Johto Series 1",
+   "image": "https://minty-data.pages.dev/media/tp-fx-pc11282671.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps Advanced Booster Box",
+   "set": "Topps Advanced",
+   "image": "https://minty-data.pages.dev/media/tp-bb2-adv-box.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps Johto Series 1 Booster Pack",
+   "set": "Topps Johto Series 1",
+   "image": "https://minty-data.pages.dev/media/tp-fx-bp-johto1-pack.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps Johto Series 3 Booster Pack (Europe)",
+   "set": "Topps Johto Series 3",
+   "image": "https://minty-data.pages.dev/media/tp-fx-bp-johto3-pack.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps Advanced Challenge Booster Pack",
+   "set": "Topps Advanced Challenge",
+   "image": "https://minty-cards.pages.dev/cards/tp-bp-advch-pack.png"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps Chrome Series 1 Booster Box",
+   "set": "Topps Chrome Series 1",
+   "image": "https://minty-data.pages.dev/media/tp-fx-pc10332476.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps Chrome Series 1 Booster Pack",
+   "set": "Topps Chrome Series 1",
+   "image": "https://minty-data.pages.dev/media/tp-fx-pc7907443.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps Chrome Series 2 Booster Pack",
+   "set": "Topps Chrome Series 2",
+   "image": "https://minty-data.pages.dev/media/tp-fx-pc9745134.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps TV Animation Series 1 Pikachu Tin",
+   "set": "Topps TV Animation Series 1",
+   "image": "https://minty-data.pages.dev/media/tp-gd-tv1-tin-pikachu.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps TV Animation Series 1 Bulbasaur Tin",
+   "set": "Topps TV Animation Series 1",
+   "image": "https://minty-data.pages.dev/media/tp-gd-tv1-tin-bulbasaur.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps TV Animation Series 1 Charmander Tin",
+   "set": "Topps TV Animation Series 1",
+   "image": "https://minty-data.pages.dev/media/tp-nk-tv1-tin-charmander.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps TV Animation Series 1 Meowth Tin",
+   "set": "Topps TV Animation Series 1",
+   "image": "https://minty-data.pages.dev/media/tp-gd-tv1-tin-meowth.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps TV Animation Series 2 Tin (Pokémon group)",
+   "set": "Topps TV Animation Series 2",
+   "image": "https://minty-data.pages.dev/media/tp-own-tv2-tin-group.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps TV Animation Series 2 Tin (Ash, Misty and Brock)",
+   "set": "Topps TV Animation Series 2",
+   "image": "https://minty-data.pages.dev/media/tp-ho-tv2-tin-ash.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps TV Animation Series 2 Tin (Team Rocket)",
+   "set": "Topps TV Animation Series 2",
+   "image": "https://minty-data.pages.dev/media/tp-own-tv2-tin-rocket.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps TV Animation Series 2 Tin (Flying Pikachu)",
+   "set": "Topps TV Animation Series 2",
+   "image": "https://minty-data.pages.dev/media/tp-own-tv2-tin-pikachu.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps TV Animation Series 2 Tin (Charizard)",
+   "set": "Topps TV Animation Series 2",
+   "image": "https://minty-data.pages.dev/media/tp-ho-tv2-tin-charizard.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps Chrome Series 2 Booster Box",
+   "set": "Topps Chrome Series 2",
+   "image": "https://minty-data.pages.dev/media/tp-gd-tc2-box.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps Advanced Booster Pack",
+   "set": "Topps Advanced",
+   "image": "https://minty-data.pages.dev/media/tp-lp-adv-pack.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps Advanced Challenge Booster Box",
+   "set": "Topps Advanced Challenge",
+   "image": "https://minty-data.pages.dev/media/tp-lp-adc-box.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps Johto League Champions Booster Pack",
+   "set": "Topps Johto League Champions",
+   "image": "https://minty-data.pages.dev/media/tp-kis-jlc-pack.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps TV Animation Series 1 Small Box (Bonus 1 Extra Pack)",
+   "set": "Topps TV Animation Series 1",
+   "image": "https://minty-data.pages.dev/media/tp-fc-tv1-smallbox.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps TV Animation Series 2 Booster Box (Rainbow Foil)",
+   "set": "Topps TV Animation Series 2",
+   "image": "https://minty-data.pages.dev/media/tp-gd-tv2-box-rainbow.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps TV Animation Series 2 Booster Box (Silver Foil)",
+   "set": "Topps TV Animation Series 2",
+   "image": "https://minty-data.pages.dev/media/tp-pc-tv2-box-silver.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps TV Animation Series 2 Booster Pack (Rainbow Foil)",
+   "set": "Topps TV Animation Series 2",
+   "image": "https://minty-data.pages.dev/media/tp-fx-ef-tv2-pack-rainbow.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps TV Animation Series 2 Booster Pack (Silver Foil)",
+   "set": "Topps TV Animation Series 2",
+   "image": "https://minty-data.pages.dev/media/tp-fx-ef-tv2-pack-silver.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps TV Animation Series 2 Small Box (Bonus 1 Extra Pack)",
+   "set": "Topps TV Animation Series 2",
+   "image": "https://minty-data.pages.dev/media/tp-fc-tv2-smallbox.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps TV Animation Series 3 Booster Box (Rainbow Foil)",
+   "set": "Topps TV Animation Series 3",
+   "image": "https://minty-data.pages.dev/media/tp-fx-ef-tv3-box-rainbow.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps TV Animation Series 3 Booster Box (Silver Foil)",
+   "set": "Topps TV Animation Series 3",
+   "image": "https://minty-data.pages.dev/media/tp-ml-tv3-box-silver.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps TV Animation Series 3 Booster Pack (Rainbow Foil)",
+   "set": "Topps TV Animation Series 3",
+   "image": "https://minty-data.pages.dev/media/tp-ef-tv3-pack-rainbow.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps TV Animation Series 3 Booster Pack (Silver Foil)",
+   "set": "Topps TV Animation Series 3",
+   "image": "https://minty-data.pages.dev/media/tp-own-tv3-pack-silver.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps TV Animation Series 3 Small Box (Bonus 1 Extra Pack)",
+   "set": "Topps TV Animation Series 3",
+   "image": "https://minty-data.pages.dev/media/tp-fx-ef-tv3-smallbox.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps Pokémon the First Movie Small Box (Bonus 1 Extra Pack)",
+   "set": "Topps Pokémon the First Movie",
+   "image": "https://minty-data.pages.dev/media/tp-fx-ef-mv1-smallbox.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps Pokémon the Movie 2000 Booster Box (Silver Foil)",
+   "set": "Topps Pokémon the Movie 2000",
+   "image": "https://minty-data.pages.dev/media/tp-da-mv2-box-silver.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps Pokémon the Movie 2000 Booster Box (Rainbow Foil)",
+   "set": "Topps Pokémon the Movie 2000",
+   "image": "https://minty-data.pages.dev/media/tp-bb-mv2-box-rainbow.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps Pokémon the Movie 2000 Booster Pack (Rainbow Foil)",
+   "set": "Topps Pokémon the Movie 2000",
+   "image": "https://minty-data.pages.dev/media/tp-fc-mv2-pack-rainbow.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps Pokémon the Movie 2000 Booster Pack (Silver Foil)",
+   "set": "Topps Pokémon the Movie 2000",
+   "image": "https://minty-data.pages.dev/media/tp-fc-mv2-pack-silver-h.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps Chrome Series 2 Blister Pack",
+   "set": "Topps Chrome Series 2",
+   "image": "https://minty-data.pages.dev/media/tp-sc-tc2-blister.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps Johto League Champions Booster Box",
+   "set": "Topps Johto League Champions",
+   "image": "https://minty-data.pages.dev/media/tp-gd-jlc-box.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps Advanced Challenge Bonus Box (1 Extra Pack)",
+   "set": "Topps Advanced Challenge",
+   "image": "https://minty-data.pages.dev/media/tp-fx-ef-adc-bonusbox.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps TV Animation Series 1 Booster Box (Canadian)",
+   "set": "Topps TV Animation Series 1",
+   "image": "https://minty-data.pages.dev/media/tp-ca-tv1-box.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps TV Animation Series 1 Booster Pack (Canadian)",
+   "set": "Topps TV Animation Series 1",
+   "image": "https://minty-data.pages.dev/media/tp-ef-ca-tv1-pack.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps TV Animation Series 2 Booster Box (Canadian)",
+   "set": "Topps TV Animation Series 2",
+   "image": "https://minty-data.pages.dev/media/tp-ca-tv2-box.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps Pokémon the First Movie Booster Box (Canadian)",
+   "set": "Topps Pokémon the First Movie",
+   "image": "https://minty-data.pages.dev/media/tp-ca-mv1-box.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps Pokémon the First Movie Booster Pack (Canadian)",
+   "set": "Topps Pokémon the First Movie",
+   "image": "https://minty-data.pages.dev/media/tp-mj-ca-mv1-pack.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps Pokémon the Movie 2000 Booster Box (Canadian)",
+   "set": "Topps Pokémon the Movie 2000",
+   "image": "https://minty-data.pages.dev/media/tp-da-ca-mv2-box.webp"
+  },
+  {
+   "game": "pokemon",
+   "name": "Topps Pokémon the Movie 2000 Booster Pack (Canadian)",
+   "set": "Topps Pokémon the Movie 2000",
+   "image": "https://minty-data.pages.dev/media/tp-ca-mv2-pack.webp"
+  }
+ ]
+}
