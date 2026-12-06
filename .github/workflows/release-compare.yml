@@ -1,7 +1,7 @@
 name: Releases against the storage
 # Before the old data releases are deleted (his order 6 Dec 2026): every file of every release that is not kept on GitHub
-# (rh-1, cards-7, tpb-src, tpb-src-2) must be in Marty's storage with the same size. A file missing or different is copied
-# from the release into the storage first. Writes the result to the run's log; deletes nothing.
+# (rh-1, cards-7, tpb-src, tpb-src-2) must be in Marty's storage. A file the storage lacks is copied from the release
+# first; a file the storage has is never overwritten (the storage's copy is the newer one since the move). Writes the result to the run's log; deletes nothing.
 on: workflow_dispatch
 permissions:
   contents: read
@@ -30,7 +30,7 @@ jobs:
           (async () => {
             const gh = new GitHub({ repo: process.env.GITHUB_REPOSITORY, token: process.env.GITHUB_TOKEN, fetch, log: console.log });
             const rels = []; for (let p = 1; ; p++) { const r = await gh.api('GET', '/repos/' + gh.repo + '/releases?per_page=100&page=' + p); if (!r || !r.length) break; rels.push(...r); }
-            let total = 0, same = 0, copied = 0, failed = 0;
+            let total = 0, same = 0, newer = 0, copied = 0, failed = 0;
             for (const r of rels) {
               if (GH_ONLY.has(r.tag_name)) continue;
               const assets = []; for (let p = 1; ; p++) { const a = await gh.api('GET', '/repos/' + gh.repo + '/releases/' + r.id + '/assets?per_page=100&page=' + p); if (!a || !a.length) break; assets.push(...a); }
@@ -39,7 +39,7 @@ jobs:
               for (const a of assets) {
                 total++;
                 const e = ix[a.name];
-                if (e && e.s === a.size) { same++; continue; }
+                if (e) { same++; if (e.s !== a.size) newer++; continue; } // in the storage – a different size is the storage's newer copy (jobs and fixes write there now): kept
                 tm++;
                 try {
                   const res = await fetch(a.browser_download_url, { headers: { 'user-agent': 'minty-prices' } }); if (!res.ok) throw new Error('download ' + res.status);
@@ -50,6 +50,6 @@ jobs:
               }
               console.log('release', r.tag_name, 'files', assets.length, 'missing or different', tm, 'copied', tc);
             }
-            console.log('RESULT files', total, 'already in the storage', same, 'copied now', copied, 'failed', failed);
+            console.log('RESULT files', total, 'already in the storage', same, '(of which newer in the storage', newer + ')', 'copied now', copied, 'failed', failed);
             if (failed) process.exit(1);
           })().catch(e => { console.error(e); process.exit(1); });"
