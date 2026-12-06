@@ -23,6 +23,10 @@ concurrency:
 jobs:
   pictures:
     runs-on: ubuntu-latest
+    env:
+      # Marty's storage (files.martytcg.com): build/gh.js keeps every data file there (5 Dec 2026)
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
@@ -154,22 +158,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Publish on Cloudflare (minty-rh)
+      - name: Job code (private project)
+        uses: actions/checkout@v4
+        with:
+          repository: earnviacrypto/minty-jobs
+          token: ${{ secrets.JOBS_TOKEN }}
+          path: jobs
+      - name: Use the job code for this run only
+        run: cp -r jobs/build jobs/config.json jobs/package.json . && rm -rf jobs
+      - name: Pictures into Marty's storage (rh/, only new or changed ones)
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          set -e
-          # the keys are read exactly as the main copy (build/cfdata.js keyOf) reads them
-          key() { node -e "const t=String(process.argv[1]||''),m=t.match(/Bearer\\s+([A-Za-z0-9_.-]+)/);process.stdout.write(m?m[1]:t.replace(/\\s+/g,''))" "$1"; }
-          export CLOUDFLARE_API_TOKEN="$(key "$CLOUDFLARE_API_TOKEN")"
-          export CLOUDFLARE_ACCOUNT_ID="$(key "$CLOUDFLARE_ACCOUNT_ID")"
-          mkdir -p site/rh && cp out/* site/rh/
-          printf 'Not found' > site/404.html
-          printf '/*\n  Cache-Control: public, max-age=86400\n  Access-Control-Allow-Origin: *\n' > site/_headers
-          npx -y wrangler@3 pages project list 2>/dev/null | grep -q ' minty-rh ' || npx -y wrangler@3 pages project create minty-rh --production-branch=main
-          npx -y wrangler@3 pages deploy site --project-name=minty-rh --branch=main --commit-dirty=true
-          curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/minty-rh" | python3 -c "import json,sys; print('ADDRESS https://' + json.load(sys.stdin)['result']['subdomain'] + '/rh/')"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node build/storebundles.js rh
       - name: Next run, or remove the temporary branch
         if: always()
         env:

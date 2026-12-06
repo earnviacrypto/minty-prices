@@ -1,5 +1,6 @@
 name: Pictures to a release
-# Puts pictures made outside GitHub (30 Nov 2026: the Topps backs cleaned by hand-checked cutting) on a cards-N release.
+# Puts pictures made outside GitHub (30 Nov 2026: the Topps backs cleaned by hand-checked cutting) into a data folder of
+# Marty's storage (cards-N → cards/, 5 Dec 2026).
 # The pictures wait on a temporary branch; this run uploads every file on it to the release and then deletes the branch,
 # so no picture stays in the code history.
 on:
@@ -16,19 +17,33 @@ permissions:
 jobs:
   upload:
     runs-on: ubuntu-latest
+    env:
+      # Marty's storage (files.martytcg.com): build/gh.js keeps every data file there (5 Dec 2026)
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.inputs.branch }}
           path: pics
-      - name: Upload
+      - name: Job code (private project)
+        uses: actions/checkout@v4
+        with:
+          repository: earnviacrypto/minty-jobs
+          token: ${{ secrets.JOBS_TOKEN }}
+          path: jobs
+      - name: Use the job code for this run only
+        run: cp -r jobs/build jobs/config.json jobs/package.json . && rm -rf jobs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Upload (Marty's storage; only new or changed files)
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cd pics
-          files=$(git ls-files)
-          gh release upload "${{ github.event.inputs.release }}" $files --clobber -R "${{ github.repository }}"
+          files=$(cd pics && git ls-files | sed 's#^#pics/#')
+          node build/storeput.js "${{ github.event.inputs.release }}" $files
           echo "uploaded $(echo "$files" | wc -l) files"
       - name: Remove the temporary branch
         env:

@@ -9,6 +9,10 @@ permissions:
 jobs:
   media:
     runs-on: ubuntu-latest
+    env:
+      # Marty's storage (files.martytcg.com): build/gh.js keeps every data file there (5 Dec 2026)
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v4
       - name: Fetch card pictures for the Grading page
@@ -19,9 +23,18 @@ jobs:
             curl -sfL -m 60 -o "out/$name" "$url" || echo "failed $name"
           done < media.txt
           ls -la out
-      - name: Publish
+      - name: Job code (private project)
+        uses: actions/checkout@v4
+        with:
+          repository: earnviacrypto/minty-jobs
+          token: ${{ secrets.JOBS_TOKEN }}
+          path: jobs
+      - name: Use the job code for this run only
+        run: cp -r jobs/build jobs/config.json jobs/package.json . && rm -rf jobs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Publish (Marty's storage; only changed pictures are uploaded)
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh release view media >/dev/null 2>&1 || gh release create media --title media --notes "Pictures used by the app"
-          gh release upload media out/* --clobber
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node build/storeput.js media out/*
