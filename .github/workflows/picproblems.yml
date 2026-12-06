@@ -1,0 +1,24 @@
+# Bundles the pictures the daily picture check flagged (prices/piccheck.json) into one download, so they can be
+# looked at and fixed together (6 Dec 2026). Reads only; changes nothing in the storage.
+name: Picture problems bundle
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Fetch the flagged pictures
+        run: |
+          mkdir -p out/pics
+          curl -fsSL https://files.martytcg.com/prices/piccheck.json -o out/piccheck.json
+          jq -r '.problems[].file' out/piccheck.json | sort -u > out/files.txt
+          wc -l out/files.txt
+          while read -r f; do curl -fsSL "https://files.martytcg.com/cards/$f" -o "out/pics/$f" || echo "MISSING $f"; done < out/files.txt
+          ls out/pics | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: picproblems
+          path: out
+          retention-days: 7
