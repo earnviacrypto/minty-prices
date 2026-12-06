@@ -44,6 +44,7 @@ const SLAB_MAX = 300, SLAB_ROWS = 20000, SLAB_DAYS = 60, SLAB_KEEP = 120;
 function slabCard(c) {
   const f = (v, n) => typeof v === 'string' ? v.replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n) : '';
   const o = { g: f(c && c.g, 40), n: f(c && c.n, 120), s: f(c && c.s, 120), no: f(c && c.no, 40), pr: f(c && c.pr, 60), ra: f(c && c.ra, 40), co: f(c && c.co, 12).toUpperCase(), gr: f(c && c.gr, 20) };
+  const id = String((c && c.id) || '').replace(/\D/g, '').slice(0, 12); if (id) o.id = id; // TCGplayer number (6 Dec 2026): graded prices asked by it
   return /^[a-z0-9]{2,40}$/.test(o.g) && o.n && /^[A-Z]{2,12}$/.test(o.co) && o.gr ? o : null;
 }
 
@@ -130,7 +131,7 @@ export default {
         let added = 0;
         for (const card of cards) {
           const k = await sha256([card.g, card.n, card.s, card.no, card.pr, card.ra, card.co, card.gr].join('|').toLowerCase());
-          const r = await env.DB.prepare('UPDATE slabs SET seen = ? WHERE k = ?').bind(now, k).run();
+          const r = await env.DB.prepare('UPDATE slabs SET seen = ?, card = ? WHERE k = ?').bind(now, JSON.stringify(card), k).run(); // the card's newest words (its TCGplayer number too)
           if (r.meta && r.meta.changes) continue;
           if (c && c.n + added >= SLAB_ROWS) continue; // full: known slabs still refresh, new ones wait
           await env.DB.prepare('INSERT OR IGNORE INTO slabs (k, card, seen) VALUES (?, ?, ?)').bind(k, JSON.stringify(card), now).run(); added++;
