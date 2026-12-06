@@ -18,7 +18,8 @@ jobs:
           export CLOUDFLARE_API_TOKEN="$(key "$CF_T")" CLOUDFLARE_ACCOUNT_ID="$(key "$CF_A")"
           npx --yes wrangler@4 deploy
         env:
-          CF_T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          # its own key (6 Dec 2026): the storage key cannot put a service live; this one may edit Workers and D1 only
+          CF_T: ${{ secrets.CLOUDFLARE_DEPLOY_TOKEN }}
           CF_A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       - name: Check
         run: |
