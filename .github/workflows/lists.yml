@@ -1,0 +1,48 @@
+name: Card lists to the storage
+# The app's card lists (lib/data/<name>.json in the app's code, copied into lists/ here by tools/publish-lists.sh) go to
+# Marty's storage as prices/list-<name> as soon as they change (6 Dec 2026, his order "be smarter and more expedient").
+# A list is put only when its "rev" is newer than the copy already in the storage, so a list a job writes itself
+# (promo origins) is never overwritten by an older copy.
+on:
+  push:
+    branches: [main]
+    paths: ['lists/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lists
+jobs:
+  put:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Job code (private project)
+        uses: actions/checkout@v4
+        with:
+          repository: earnviacrypto/minty-jobs
+          token: ${{ secrets.JOBS_TOKEN }}
+          path: jobs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Put the newer lists
+        run: |
+          cd jobs && node -e "
+          const fs = require('fs'), { GitHub } = require('./build/gh');
+          (async () => {
+            const gh = new GitHub({ repo: process.env.GITHUB_REPOSITORY, token: process.env.GITHUB_TOKEN, fetch, log: console.log });
+            let put = 0, kept = 0;
+            for (const f of fs.readdirSync('../lists').filter(f => /^[\w-]+\.json$/.test(f))) {
+              const b = fs.readFileSync('../lists/' + f), mine = JSON.parse(b);
+              let srv = null; try { const s = await gh.download('prices', 'list-' + f); srv = s ? JSON.parse(s) : null; } catch (_) {}
+              if (srv && String(srv.rev || '') >= String(mine.rev || '')) { kept++; continue; }
+              await gh.put('prices', 'list-' + f, b); put++; console.log('put list-' + f, 'rev', mine.rev || '(none)', 'was', srv ? srv.rev || '(none)' : 'missing');
+            }
+            console.log('lists put:', put, 'already current:', kept);
+          })().catch(e => { console.error(e); process.exit(1); });"
