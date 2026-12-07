@@ -36,6 +36,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Picture detail check tool (Pillow)
+        run: python3 -m pip install --quiet --break-system-packages pillow || python3 -m pip install --quiet pillow
       - name: Pictures
         run: node build/picmirror-test.js && node build/picmirror.js
         env:
