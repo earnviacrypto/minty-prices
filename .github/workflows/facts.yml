@@ -1,0 +1,37 @@
+name: Price facts archive
+# Once a day (his order 6 Dec 2026: prices are facts, keep a record of them): every free whole-file price source, kept as
+# it came in Marty's storage, facts/<source>-<day>.<ext>.gz (build/facts.js in the private job code).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 9 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: facts
+  cancel-in-progress: false
+jobs:
+  facts:
+    runs-on: ubuntu-latest
+    env:
+      # Marty's storage (files.martytcg.com): build/gh.js keeps every data file there
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Job code (private project)
+        uses: actions/checkout@v4
+        with:
+          repository: earnviacrypto/minty-jobs
+          token: ${{ secrets.JOBS_TOKEN }}
+          path: jobs
+      - name: Use the job code for this run only
+        run: cp -r jobs/build jobs/config.json jobs/package.json . && rm -rf jobs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Price facts
+        run: node build/facts-test.js && node build/facts.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
