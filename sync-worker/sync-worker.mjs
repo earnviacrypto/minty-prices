@@ -45,6 +45,7 @@ const SLAB_MAX = 300, SLAB_ROWS = 20000, SLAB_DAYS = 60, SLAB_KEEP = 120;
 // condition, the sources' own ids, grading company and grade); never costs, notes, photos, quantities or certificate
 // numbers – and the price-book job prices them all with the app's own code and publishes prices/book.json.
 //   POST   /v1/ids    {tcg: [numbers], sets: [numbers]}  {ids: {number: [Marty ID, code, picture type or '']}, sets: {number: [set Marty ID, code]}}, up to 500 each
+//   POST   /v1/ids-back {mt: [...]}  {tcg: {MT: number}} – only for the price book job (GitHub's signed job token)
 //   POST   /v1/picwant {urls: [...]} / GET {urls}  other sites' pictures the app needs copied (up to 200 a call)
 //   POST   /v1/want   {items: [{key, item}]}   up to 1000 a call, refreshed each time they are sent
 //   GET    /v1/want                           {items: [{k, ...item}]} seen in the last 30 days
@@ -99,6 +100,23 @@ async function purge(env) {
   await env.DB.prepare('DELETE FROM pairs WHERE expires < ?').bind(Date.now()).run();
 }
 
+// GitHub's signed job token (OIDC): RS256 signature by one of GitHub's published keys, issuer, audience, expiry, and the
+// repository it was issued to.
+let GH_KEYS = null, GH_KEYS_AT = 0;
+async function githubJob(tok, repo) {
+  try {
+    const [h, p, sig] = tok.split('.'); if (!sig) return false;
+    const dec = x => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((x.length + 3) % 4)), c => c.charCodeAt(0))));
+    const head = dec(h), body = dec(p);
+    if (head.alg !== 'RS256' || body.iss !== 'https://token.actions.githubusercontent.com' || body.aud !== 'marty-sync' || body.repository !== repo || !(body.exp * 1000 > Date.now())) return false;
+    if (!GH_KEYS || Date.now() - GH_KEYS_AT > 3600e3) { GH_KEYS = (await (await fetch('https://token.actions.githubusercontent.com/.well-known/jwks')).json()).keys || []; GH_KEYS_AT = Date.now(); }
+    const jwk = GH_KEYS.find(k => k.kid === head.kid); if (!jwk) return false;
+    const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
+    const raw = Uint8Array.from(atob(sig.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((sig.length + 3) % 4)), c => c.charCodeAt(0));
+    return await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, raw, new TextEncoder().encode(h + '.' + p));
+  } catch (_) { return false; }
+}
+
 export default {
   async fetch(req, env) {
     const url = new URL(req.url), p = url.pathname, m = req.method;
@@ -130,6 +148,20 @@ export default {
         const urls = [...new Set((Array.isArray(b.urls) ? b.urls : []).filter(u => typeof u === 'string' && /^https?:\/\/[^\s]+$/.test(u) && u.length < 600))].slice(0, 200);
         if (urls.length) await env.DB.batch(urls.map(u => env.DB.prepare('INSERT INTO picwant (u, seen) VALUES (?, ?) ON CONFLICT(u) DO UPDATE SET seen = excluded.seen').bind(u, Date.now())));
         return json({ ok: true, n: urls.length });
+      }
+      // The way back, Marty ID → TCGplayer number (7 Dec 2026): only for Marty's own price book job, never for the app.
+      // The caller proves who it is with GitHub's signed job token (OpenID Connect, audience "marty-sync"): the signature is
+      // checked against GitHub's published keys, and the token must come from earnviacrypto/marty-app.
+      if (p === '/v1/ids-back' && m === 'POST') {
+        const tok = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
+        if (!(await githubJob(tok, 'earnviacrypto/marty-app'))) return err(403, 'not the price book job');
+        const b = await req.json().catch(() => ({}));
+        const want = [...new Set((Array.isArray(b.mt) ? b.mt : []).filter(x => /^MT-[0-9A-Z]{6}$/.test(x)))].slice(0, 2000);
+        const slots = new Map();
+        for (const mid of want) { const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(mid)))].map(x => x.toString(16).padStart(2, '0')).join(''); const sl = parseInt(h.slice(0, 6), 16) % 1000; (slots.get(sl) || slots.set(sl, []).get(sl)).push(mid); }
+        const out = {};
+        await Promise.all([...slots].map(async ([sl, mids]) => { const o = await env.PRIV.get('ids/shard/back/' + sl + '.json'); if (!o) return; const t = await o.json(); for (const mid of mids) if (t[mid]) out[mid] = t[mid]; }));
+        return json({ tcg: out });
       }
       if (p === '/v1/group' && m === 'POST') {
         const b = await req.json().catch(() => ({}));
