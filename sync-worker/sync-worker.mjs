@@ -45,6 +45,7 @@ const SLAB_MAX = 300, SLAB_ROWS = 20000, SLAB_DAYS = 60, SLAB_KEEP = 120;
 // condition, the sources' own ids, grading company and grade); never costs, notes, photos, quantities or certificate
 // numbers – and the price-book job prices them all with the app's own code and publishes prices/book.json.
 //   POST   /v1/ids    {tcg: [numbers]}         {ids: {number: [Marty ID, code, picture type or '']}}, up to 500
+//   POST   /v1/picwant {urls: [...]} / GET {urls}  other sites' pictures the app needs copied (up to 200 a call)
 //   POST   /v1/want   {items: [{key, item}]}   up to 1000 a call, refreshed each time they are sent
 //   GET    /v1/want                           {items: [{k, ...item}]} seen in the last 30 days
 const WANT_MAX = 1000, WANT_ROWS = 50000, WANT_DAYS = 30, WANT_KEEP = 60;
@@ -116,6 +117,16 @@ export default {
           const t = await o.json(); for (const id of ids) if (t[id]) out[id] = t[id];
         }));
         return json({ ids: out });
+      }
+      // Pictures the app needs from other sites (6 Dec 2026, his rule: every picture from our own server): the app reports
+      // the addresses it has no copy of; build/picwant.js reads them every hour and copies them to files.martytcg.com/pics/.
+      if (p === '/v1/picwant' && (m === 'POST' || m === 'GET')) {
+        await env.DB.prepare('CREATE TABLE IF NOT EXISTS picwant (u TEXT PRIMARY KEY, seen INTEGER NOT NULL)').run();
+        if (m === 'GET') { const r = await env.DB.prepare('SELECT u FROM picwant WHERE seen > ? ORDER BY seen DESC LIMIT 20000').bind(Date.now() - 30 * 864e5).all(); return json({ urls: (r.results || []).map(x => x.u) }); }
+        const b = await req.json().catch(() => ({}));
+        const urls = [...new Set((Array.isArray(b.urls) ? b.urls : []).filter(u => typeof u === 'string' && /^https?:\/\/[^\s]+$/.test(u) && u.length < 600))].slice(0, 200);
+        if (urls.length) await env.DB.batch(urls.map(u => env.DB.prepare('INSERT INTO picwant (u, seen) VALUES (?, ?) ON CONFLICT(u) DO UPDATE SET seen = excluded.seen').bind(u, Date.now())));
+        return json({ ok: true, n: urls.length });
       }
       if (p === '/v1/group' && m === 'POST') {
         const b = await req.json().catch(() => ({}));
