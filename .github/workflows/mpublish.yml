@@ -1,0 +1,37 @@
+name: Marty-numbered data files
+# Every hour (his order 6 Dec 2026: our own numbering): copies of the files the app downloads, with Marty IDs in place of
+# TCGplayer numbers, to files.martytcg.com/m/ (build/mpublish.js).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '52 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: mpublish
+  cancel-in-progress: false
+jobs:
+  mpublish:
+    runs-on: ubuntu-latest
+    env:
+      # Marty's storage (files.martytcg.com): build/gh.js keeps every data file there
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Job code (private project)
+        uses: actions/checkout@v4
+        with:
+          repository: earnviacrypto/minty-jobs
+          token: ${{ secrets.JOBS_TOKEN }}
+          path: jobs
+      - name: Use the job code for this run only
+        run: cp -r jobs/build jobs/config.json jobs/package.json . && rm -rf jobs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Write the Marty-numbered copies
+        run: node build/mpublish-test.js && node build/mpublish.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
