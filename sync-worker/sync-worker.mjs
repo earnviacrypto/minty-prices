@@ -75,6 +75,50 @@ function slabCard(c) {
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, POST, PUT, DELETE, OPTIONS', 'access-control-allow-headers': 'content-type, authorization, x-group, x-device', 'access-control-max-age': '86400' };
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: Object.assign({ 'content-type': 'application/json', 'cache-control': 'no-store' }, CORS) });
 const err = (status, message) => json({ error: message }, status);
+// Pictures from other sites, kept at files.martytcg.com/pics/x-<sha1 of the address> (same as minty-jobs build/picwant.js):
+// a real picture at least 400 px on the short side. A refused address is tried again after 14 days.
+function picSize(b) {
+  const a = (i, n) => String.fromCharCode(...b.subarray(i, i + n)), v = new DataView(b.buffer, b.byteOffset, b.byteLength);
+  if (b.length > 30 && a(0, 4) === 'RIFF' && a(8, 4) === 'WEBP') {
+    const k = a(12, 4);
+    if (k === 'VP8X') return { type: 'image/webp', w: 1 + (b[24] | b[25] << 8 | b[26] << 16), h: 1 + (b[27] | b[28] << 8 | b[29] << 16) };
+    if (k === 'VP8L') { const x = v.getUint32(21, true); return { type: 'image/webp', w: 1 + (x & 0x3fff), h: 1 + ((x >> 14) & 0x3fff) }; }
+    if (k === 'VP8 ') return { type: 'image/webp', w: v.getUint16(26, true) & 0x3fff, h: v.getUint16(28, true) & 0x3fff };
+  }
+  if (b.length > 32 && a(4, 4) === 'ftyp' && /avif|avis/.test(a(8, 24))) {
+    for (let i = 0; i + 16 <= b.length && i < 4096; i++) if (b[i] === 0x69 && a(i, 4) === 'ispe') return { type: 'image/avif', w: v.getUint32(i + 8), h: v.getUint32(i + 12) };
+  }
+  if (b.length > 24 && b[0] === 0x89 && a(1, 3) === 'PNG') return { type: 'image/png', w: v.getUint32(16), h: v.getUint32(20) };
+  if (b.length > 4 && b[0] === 0xff && b[1] === 0xd8) {
+    let i = 2;
+    while (i + 9 < b.length) {
+      if (b[i] !== 0xff) { i++; continue; }
+      const m = b[i + 1];
+      if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return { type: 'image/jpeg', h: v.getUint16(i + 5), w: v.getUint16(i + 7) };
+      if (m === 0xd8 || m === 0x01 || (m >= 0xd0 && m <= 0xd7)) { i += 2; continue; }
+      i += 2 + v.getUint16(i + 2);
+    }
+  }
+  return null;
+}
+async function copyPics(env, urls) {
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS picdone (u TEXT PRIMARY KEY, ok INTEGER NOT NULL, at INTEGER NOT NULL)').run();
+  for (const u of urls.slice(0, 25)) {
+    const d = await env.DB.prepare('SELECT ok, at FROM picdone WHERE u = ?').bind(u).first();
+    if (d && (d.ok || Date.now() - d.at < 14 * 864e5)) continue;
+    const key = 'pics/x-' + [...new Uint8Array(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(u)))].map(x => x.toString(16).padStart(2, '0')).join('');
+    let ok = 0;
+    try {
+      if (await env.FILES.head(key)) ok = 1;
+      else {
+        const r = await fetch(u, { headers: { 'user-agent': 'MartyTCG/1.0 (+https://martytcg.com)' } });
+        const b = r.ok ? new Uint8Array(await r.arrayBuffer()) : null, s = b && b.length < 25e6 ? picSize(b) : null;
+        if (s && Math.min(s.w, s.h) >= 400) { await env.FILES.put(key, b, { httpMetadata: { contentType: s.type } }); ok = 1; }
+      }
+    } catch (_) {}
+    await env.DB.prepare('INSERT OR REPLACE INTO picdone (u, ok, at) VALUES (?, ?, ?)').bind(u, ok, Date.now()).run();
+  }
+}
 // The outside sources the app reads (7 Dec 2026, his order: the app talks to our server only – "they just get fed to our
 // server first"). Only these hosts, https only; GET answers are kept a short while so one read serves every copy of Marty.
 // The list must match SRC_HOSTS in lib/sources2.js (test/gateway.js checks both).
@@ -173,6 +217,9 @@ export default {
         const b = await req.json().catch(() => ({}));
         const urls = [...new Set((Array.isArray(b.urls) ? b.urls : []).filter(u => typeof u === 'string' && /^https?:\/\/[^\s]+$/.test(u) && u.length < 600))].slice(0, 200);
         if (urls.length) await env.DB.batch(urls.map(u => env.DB.prepare('INSERT INTO picwant (u, seen) VALUES (?, ?) ON CONFLICT(u) DO UPDATE SET seen = excluded.seen').bind(u, Date.now())));
+        // copied right away (7 Dec 2026: the hourly GitHub job ran once in five hours, so a new card's picture waited
+        // all afternoon); the hourly job stays as the second pass and keeps its index.
+        if (urls.length && env.FILES) ctx.waitUntil(copyPics(env, urls).catch(() => {}));
         return json({ ok: true, n: urls.length });
       }
       // The way back, Marty ID → TCGplayer number (7 Dec 2026): only for Marty's own price book job, never for the app.

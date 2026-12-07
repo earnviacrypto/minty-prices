@@ -13,3 +13,8 @@ database_id = "e45169ad-14e7-4b59-8641-a6fc4acd9838"
 [[r2_buckets]]
 binding = "PRIV"
 bucket_name = "marty-private"
+
+# Marty's public storage (7 Dec 2026): /v1/picwant copies other sites' pictures to pics/x-… right away
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "marty-files"
