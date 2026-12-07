@@ -5,6 +5,11 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '52 * * * *'
+  # right after the price job (7 Dec 2026: GitHub ran the hourly slot once in five hours, so the app's Marty-numbered
+  # price files stayed a day old and Price lookup kept reading them again – his "it just keeps on rotating")
+  workflow_run:
+    workflows: ['Prices']
+    types: [completed]
 permissions:
   contents: read
 concurrency:
