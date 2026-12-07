@@ -8,3 +8,8 @@ workers_dev = true
 binding = "DB"
 database_name = "minty-sync"
 database_id = "e45169ad-14e7-4b59-8641-a6fc4acd9838"
+
+# Marty's private storage space (6 Dec 2026): the Marty ID look-up files, read by /v1/ids
+[[r2_buckets]]
+binding = "PRIV"
+bucket_name = "marty-private"

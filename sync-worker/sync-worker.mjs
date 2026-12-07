@@ -44,6 +44,7 @@ const SLAB_MAX = 300, SLAB_ROWS = 20000, SLAB_DAYS = 60, SLAB_KEEP = 120;
 // items it wants prices for – only what identifies the card or product (game, name, set, number, version, rarity,
 // condition, the sources' own ids, grading company and grade); never costs, notes, photos, quantities or certificate
 // numbers – and the price-book job prices them all with the app's own code and publishes prices/book.json.
+//   POST   /v1/ids    {tcg: [numbers]}         {ids: {number: [Marty ID, code, picture type or '']}}, up to 500
 //   POST   /v1/want   {items: [{key, item}]}   up to 1000 a call, refreshed each time they are sent
 //   GET    /v1/want                           {items: [{k, ...item}]} seen in the last 30 days
 const WANT_MAX = 1000, WANT_ROWS = 50000, WANT_DAYS = 30, WANT_KEEP = 60;
@@ -102,6 +103,20 @@ export default {
     const url = new URL(req.url), p = url.pathname, m = req.method;
     if (m === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
     try {
+      // Marty IDs (6 Dec 2026): the app sends the TCGplayer numbers of items it shows (up to 500) and gets back each one's
+      // Marty ID, readable code and whether its picture is on Marty's server. The matching table stays in the private
+      // storage space (PRIV: marty-private, ids/shard/<n>.json); only the numbers asked for are answered.
+      if (p === '/v1/ids' && m === 'POST') {
+        const b = await req.json().catch(() => ({}));
+        const want = [...new Set((Array.isArray(b.tcg) ? b.tcg : []).map(x => parseInt(x, 10)).filter(x => x > 0))].slice(0, 500);
+        const shards = new Map(); for (const id of want) { const s = id % 1000; (shards.get(s) || shards.set(s, []).get(s)).push(id); }
+        const out = {};
+        await Promise.all([...shards].map(async ([s, ids]) => {
+          const o = await env.PRIV.get('ids/shard/' + s + '.json'); if (!o) return;
+          const t = await o.json(); for (const id of ids) if (t[id]) out[id] = t[id];
+        }));
+        return json({ ids: out });
+      }
       if (p === '/v1/group' && m === 'POST') {
         const b = await req.json().catch(() => ({}));
         if (!ID.test(b.group || '') || !ID.test(b.dev || '') || typeof b.auth !== 'string' || b.auth.length < 32) return err(400, 'bad group');
