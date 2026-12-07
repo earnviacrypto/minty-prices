@@ -1,0 +1,23 @@
+name: Picture detail check
+# On demand: scores how much real detail pictures have (build/picsharp.py) – used to set the blur limit for found pictures.
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: 'Picture addresses, separated by spaces'
+        required: true
+permissions:
+  contents: read
+jobs:
+  sharp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: earnviacrypto/minty-jobs
+          token: ${{ secrets.JOBS_TOKEN }}
+      - run: python3 -m pip install --quiet --break-system-packages pillow || python3 -m pip install --quiet pillow
+      - env:
+          URLS: ${{ github.event.inputs.urls }}
+        run: python3 build/picsharp.py --urls $URLS
