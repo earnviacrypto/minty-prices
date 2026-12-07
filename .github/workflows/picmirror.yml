@@ -3,6 +3,11 @@ name: Pictures on our server
 # each item's picture copied once to files.martytcg.com/pics/<Marty ID>-front.jpg, checked (build/picmirror.js).
 on:
   workflow_dispatch:
+    inputs:
+      list:
+        description: 'Games whose missing pictures are listed in the log (TCGplayer game numbers, e.g. 16)'
+        required: false
+        default: ''
   schedule:
     - cron: '23 */6 * * *'
 permissions:
@@ -35,3 +40,4 @@ jobs:
         run: node build/picmirror-test.js && node build/picmirror.js
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PICS_LIST: ${{ github.event.inputs.list }}
