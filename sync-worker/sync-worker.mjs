@@ -44,7 +44,7 @@ const SLAB_MAX = 300, SLAB_ROWS = 20000, SLAB_DAYS = 60, SLAB_KEEP = 120;
 // items it wants prices for – only what identifies the card or product (game, name, set, number, version, rarity,
 // condition, the sources' own ids, grading company and grade); never costs, notes, photos, quantities or certificate
 // numbers – and the price-book job prices them all with the app's own code and publishes prices/book.json.
-//   POST   /v1/ids    {tcg: [numbers]}         {ids: {number: [Marty ID, code, picture type or '']}}, up to 500
+//   POST   /v1/ids    {tcg: [numbers], sets: [numbers]}  {ids: {number: [Marty ID, code, picture type or '']}, sets: {number: [set Marty ID, code]}}, up to 500 each
 //   POST   /v1/picwant {urls: [...]} / GET {urls}  other sites' pictures the app needs copied (up to 200 a call)
 //   POST   /v1/want   {items: [{key, item}]}   up to 1000 a call, refreshed each time they are sent
 //   GET    /v1/want                           {items: [{k, ...item}]} seen in the last 30 days
@@ -116,7 +116,10 @@ export default {
           const o = await env.PRIV.get('ids/shard/' + s + '.json'); if (!o) return;
           const t = await o.json(); for (const id of ids) if (t[id]) out[id] = t[id];
         }));
-        return json({ ids: out });
+        // sets too (TCGplayer set number → [set Marty ID, code]), for moving a PC's saved items once
+        const setsOut = {}, wantSets = [...new Set((Array.isArray(b.sets) ? b.sets : []).map(x => parseInt(x, 10)).filter(x => x > 0))].slice(0, 500);
+        if (wantSets.length) { const o = await env.PRIV.get('ids/shard/sets.json'); if (o) { const t = await o.json(); for (const g of wantSets) if (t[g]) setsOut[g] = t[g]; } }
+        return json({ ids: out, sets: setsOut });
       }
       // Pictures the app needs from other sites (6 Dec 2026, his rule: every picture from our own server): the app reports
       // the addresses it has no copy of; build/picwant.js reads them every hour and copies them to files.martytcg.com/pics/.
