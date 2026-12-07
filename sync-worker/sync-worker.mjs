@@ -16,6 +16,8 @@
 //   POST   /v1/join               {group, invite, dev, auth}     (no member headers) the new device joins with the invite
 //   DELETE /v1/member/<dev>       {note}                         remove another device: it is refused from then on and
 //                                                                gets the locked note (who removed it) for ENDED_DAYS
+//   GET|POST /v1/src?u=<address>                                 (no member headers) the outside price and card sources,
+//                                                                read by our server for the app (see SRC_HOSTS)
 //   DELETE /v1/member/me                                         this device leaves; when the last one leaves, the group
 //                                                                and its copy are deleted
 //
@@ -73,6 +75,29 @@ function slabCard(c) {
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, POST, PUT, DELETE, OPTIONS', 'access-control-allow-headers': 'content-type, authorization, x-group, x-device', 'access-control-max-age': '86400' };
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: Object.assign({ 'content-type': 'application/json', 'cache-control': 'no-store' }, CORS) });
 const err = (status, message) => json({ error: message }, status);
+// The outside sources the app reads (7 Dec 2026, his order: the app talks to our server only – "they just get fed to our
+// server first"). Only these hosts, https only; GET answers are kept a short while so one read serves every copy of Marty.
+// The list must match SRC_HOSTS in lib/sources2.js (test/gateway.js checks both).
+const SRC_HOSTS = new Set(['api.carddex.dev', 'api.dotgg.gg', 'api.lorcast.com', 'api.renaissos.com', 'api.rifthunt.com', 'api.scryfall.com', 'api.swu-db.com', 'api.tcgdex.net', 'cardzmarketcap.com', 'db.ygoprodeck.com', 'manapool.com', 'raw.githubusercontent.com', 'shop.deadworldtcg.com', 'timely-mandazi-e828a3.netlify.app', 'tcgcsv.com', 'worththerip.com', 'www.pokeinvest.io', 'www.shardbugstcg.com', 'www.metazootcg.com', 'gcgapi.com', 'index.renaissos.com', 'hoshino.com', 'www.gundamvalues.com', 'vaultedmarket.com', 'nominatim.openstreetmap.org']);
+const SRC_BIG = /^(raw\.githubusercontent\.com|worththerip\.com|api\.rifthunt\.com|api\.dotgg\.gg|www\.shardbugstcg\.com)$/; // whole lists: kept an hour
+async function source(req, url, ctx) {
+  let t; try { t = new URL(url.searchParams.get('u') || ''); } catch (_) { return err(400, 'bad address'); }
+  if (t.protocol !== 'https:' || !SRC_HOSTS.has(t.host)) return err(403, 'not one of Marty\'s sources');
+  const m = req.method, get = m === 'GET';
+  if (!get && m !== 'POST') return err(405, 'GET or POST');
+  const key = new Request('https://marty-src.cache/' + encodeURIComponent(t.href));
+  if (get) { const hit = await caches.default.match(key); if (hit) return hit; }
+  const h = { 'user-agent': req.headers.get('user-agent') || 'Marty TCG Portfolio Tracker', accept: req.headers.get('accept') || 'application/json' };
+  if (!get) h['content-type'] = req.headers.get('content-type') || 'application/json';
+  let r; try { r = await fetch(t.href, { method: m, headers: h, body: get ? undefined : await req.arrayBuffer(), redirect: 'follow' }); }
+  catch (_) { return err(502, 'could not reach ' + t.host); }
+  const out = new Headers(CORS);
+  for (const k of ['content-type', 'retry-after']) if (r.headers.get(k)) out.set(k, r.headers.get(k));
+  out.set('cache-control', get && r.ok ? 'public, max-age=' + (SRC_BIG.test(t.host) ? 3600 : 600) : 'no-store');
+  const res = new Response(r.body, { status: r.status, headers: out });
+  if (get && r.ok) ctx.waitUntil(caches.default.put(key, res.clone()));
+  return res;
+}
 const nowIso = () => new Date().toISOString();
 
 async function sha256(s) {
@@ -118,10 +143,11 @@ async function githubJob(tok, repo) {
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url), p = url.pathname, m = req.method;
     if (m === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
     try {
+      if (p === '/v1/src') return await source(req, url, ctx);
       // Marty IDs (6 Dec 2026): the app sends the TCGplayer numbers of items it shows (up to 500) and gets back each one's
       // Marty ID, readable code and whether its picture is on Marty's server. The matching table stays in the private
       // storage space (PRIV: marty-private, ids/shard/<n>.json); only the numbers asked for are answered.
