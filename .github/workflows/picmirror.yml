@@ -39,7 +39,7 @@ jobs:
       - name: Picture detail check tool (Pillow)
         run: python3 -m pip install --quiet --break-system-packages pillow || python3 -m pip install --quiet pillow
       - name: Pictures
-        run: node build/picmirror-test.js && node build/picmirror.js
+        run: node build/picmirror-test.js && node build/yugipedia-test.js && node build/picmirror.js
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PICS_LIST: ${{ github.event.inputs.list }}
