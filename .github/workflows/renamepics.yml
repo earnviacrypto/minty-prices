@@ -1,0 +1,37 @@
+name: Pictures named by Marty ID
+# Daily (docs/MARTY-IDS.md step 3): reverse-holo and filled-in pictures whose names carry TCGplayer numbers get copies
+# named by Marty ID (build/renamepics.js); the Marty-numbered lists point at the copies.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '27 11 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: renamepics
+  cancel-in-progress: false
+jobs:
+  renamepics:
+    runs-on: ubuntu-latest
+    env:
+      # Marty's storage (files.martytcg.com): build/gh.js keeps every data file there
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Job code (private project)
+        uses: actions/checkout@v4
+        with:
+          repository: earnviacrypto/minty-jobs
+          token: ${{ secrets.JOBS_TOKEN }}
+          path: jobs
+      - name: Use the job code for this run only
+        run: cp -r jobs/build jobs/config.json jobs/package.json . && rm -rf jobs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Copy pictures under Marty IDs
+        run: node build/renamepics.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
