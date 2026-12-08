@@ -8,6 +8,9 @@ on:
       number: { description: 'Card number (e.g. 022/103)', required: false, default: '' }
       set: { description: 'Set name', required: false, default: '' }
       game: { description: 'Game id', required: false, default: 'pokemon' }
+      company: { description: 'Grading company for a slab (empty = raw)', required: false, default: '' }
+      grade: { description: 'Grade for a slab', required: false, default: '' }
+      printing: { description: 'Printing / rarity words', required: false, default: '' }
 permissions: { contents: read }
 jobs:
   check:
@@ -27,10 +30,13 @@ jobs:
           NO: ${{ inputs.number }}
           SET: ${{ inputs.set }}
           G: ${{ inputs.game }}
+          CO: ${{ inputs.company }}
+          GR: ${{ inputs.grade }}
+          PR: ${{ inputs.printing }}
         run: |
           cd jobs && node -e '
           const S = require("./build/slabs");
-          const c = { g: process.env.G, n: process.env.N, s: process.env.SET, no: process.env.NO, pr: "", ra: "", co: "RAW", gr: "NM" };
+          const c = { g: process.env.G, n: process.env.N, s: process.env.SET, no: process.env.NO, pr: process.env.PR || "", ra: "", co: (process.env.CO || "RAW").toUpperCase(), gr: process.env.CO ? process.env.GR : "NM" };
           const q = S.query(c), from = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10);
           console.log("search:", q);
           S.openwebninja(process.env.OPENWEBNINJA_API_KEY, q, fetch, from).then(r => {
