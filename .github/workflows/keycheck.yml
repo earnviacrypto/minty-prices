@@ -78,8 +78,22 @@ jobs:
           node -e 'const j=JSON.parse(require("fs").readFileSync("ap.json","utf8")); const r=Array.isArray(j)?j:[]; console.log("records:", r.length); r.slice(0,5).forEach(x=>console.log(JSON.stringify(x).slice(0,700))); if(!r.length) console.log(JSON.stringify(j).slice(0,600))' || head -c 800 ap.json
           curl -s -H "Authorization: Bearer $KEY" "https://api.apify.com/v2/acts/alextyt~ebay-sold-listings-scraper/runs/last" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const d=(JSON.parse(s).data)||{};console.log("last run:", d.status, "|", d.statusMessage, "| usage $", d.usageTotalUsd, "| id", d.id); require("fs").writeFileSync("runid", d.id||"")})'
           curl -s -H "Authorization: Bearer $KEY" "https://api.apify.com/v2/actor-runs/$(cat runid)/log" | tail -25 | cut -c1-300
-          echo "== second actor (yumitori) – 5 sales"
-          code=$(curl -s -o ap2.json -w '%{http_code}' -X POST -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" -d '{"keywords":["Charizard ex 199/165 PSA 10"],"maxItemsPerQuery":5}' "https://api.apify.com/v2/acts/yumitori~ebay-sold-items-scraper/run-sync-get-dataset-items?timeout=240")
-          echo "yumitori: HTTP $code"
-          node -e 'const j=JSON.parse(require("fs").readFileSync("ap2.json","utf8")); const r=Array.isArray(j)?j:[]; console.log("records:", r.length); r.slice(0,3).forEach(x=>console.log(JSON.stringify(x).slice(0,900))); if(!r.length) console.log(JSON.stringify(j).slice(0,600))' || head -c 800 ap2.json
+          cat > probe.js <<'JS'
+          const K = process.env.KEY, q = 'Charizard ex 199/165 PSA 10';
+          const tries = [
+            ['caffein.dev~ebay-sold-listings', { keywords: [q], count: 5, ebaySite: 'ebay.com', daysToScrape: 90 }],
+            ['yumitori~ebay-sold-scraper', { queries: [q], marketplace: 'US', maxComps: 5, days: '90', cardPriceGuide: false }],
+            ['tnodes~ebay-sold-scraper', { keywords: [q], keyword: q, count: 5, maxItems: 5 }],
+          ];
+          (async () => { for (const [a, input] of tries) {
+            const r = await fetch('https://api.apify.com/v2/acts/' + a + '/run-sync-get-dataset-items?timeout=240', { method: 'POST', headers: { authorization: 'Bearer ' + K, 'content-type': 'application/json' }, body: JSON.stringify(input) });
+            const t = await r.text(); let j; try { j = JSON.parse(t); } catch { j = t; }
+            console.log('== ' + a + ': HTTP ' + r.status + ' | records ' + (Array.isArray(j) ? j.length : '-'));
+            if (Array.isArray(j)) j.slice(0, 2).forEach(x => { const { image, imageUrl, thumbnail, url, ...o } = x; console.log(JSON.stringify(o).slice(0, 1000)); }); else console.log(String(t).slice(0, 400));
+            const l = await (await fetch('https://api.apify.com/v2/acts/' + a + '/runs/last', { headers: { authorization: 'Bearer ' + K } })).json().catch(() => ({}));
+            const d = l.data || {}; console.log('   run:', d.status, '| cost $', d.usageTotalUsd);
+            if (Array.isArray(j) && !j.length && d.id) { const lg = await (await fetch('https://api.apify.com/v2/actor-runs/' + d.id + '/log', { headers: { authorization: 'Bearer ' + K } })).text(); console.log(lg.split('\n').slice(-8).map(x => '   ' + x.slice(0, 250)).join('\n')); }
+          } })();
+          JS
+          node probe.js
           curl -s -H "Authorization: Bearer $KEY" https://api.apify.com/v2/users/me/limits | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const j=JSON.parse(s).data||{};console.log("used this month after the sample: $"+(j.current||{}).monthlyUsageUsd)})'
