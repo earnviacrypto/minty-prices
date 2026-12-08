@@ -1,0 +1,27 @@
+name: Source check
+# Every eBay-sales source asked the same three real cards (audit 8 Dec 2026): sales returned, how many are the card, the
+# middle price. Fails when a source returns nothing for all three. 3 searches of each source's monthly allowance.
+on:
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Job code (private project)
+        uses: actions/checkout@v4
+        with: { repository: earnviacrypto/minty-jobs, token: '${{ secrets.JOBS_TOKEN }}', path: jobs }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Every source, the same three cards
+        env:
+          SELLERCOMPS_API_KEY: ${{ secrets.SELLERCOMPS_API_KEY }}
+          EBAYSOLD_API_KEY: ${{ secrets.EBAYSOLD_API_KEY }}
+          TRAWL_API_KEY: ${{ secrets.TRAWL_API_KEY }}
+          COMPSNIPER_API_KEY: ${{ secrets.COMPSNIPER_API_KEY }}
+          COMPSAPI_API_KEY: ${{ secrets.COMPSAPI_API_KEY }}
+          SOLDCOMPS_API_KEY: ${{ secrets.SOLDCOMPS_API_KEY }}
+          OPENWEBNINJA_API_KEY: ${{ secrets.OPENWEBNINJA_API_KEY }}
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          CARDSIGHT_API_KEY: ${{ secrets.CARDSIGHT_API_KEY }}
+        run: cd jobs && node build/sourcecheck.js
