@@ -54,7 +54,7 @@ jobs:
         run: |
           code=$(curl -s -G -o own.json -w '%{http_code}' -H "x-api-key: $KEY" --data-urlencode "query=Charizard ex 199/165 PSA 10" --data-urlencode "domain=com" --data-urlencode "show_only=sold_items" --data-urlencode "sort_by=RECENTLY_SOLD" https://api.openwebninja.com/real-time-ebay-data/search)
           echo "OpenWeb Ninja: HTTP $code"
-          node -e 'const j=JSON.parse(require("fs").readFileSync("own.json","utf8")); const p=(j.data&&j.data.products)||[]; console.log("keys:", Object.keys(j).join(","), "| products:", p.length); p.slice(0,5).forEach(x=>console.log(JSON.stringify(x).slice(0,700)))' || head -c 800 own.json
+          node -e 'const j=JSON.parse(require("fs").readFileSync("own.json","utf8")); const p=(j.data&&j.data.products)||[]; console.log("keys:", Object.keys(j).join(","), "| products:", p.length); p.slice(0,5).forEach(x=>console.log(JSON.stringify(x).slice(0,700))); if(!p.length) console.log(JSON.stringify(j).slice(0,600))' || head -c 800 own.json
           test "$code" = "200"
       - name: eBay Sold Listings API answers (1 sample search – 1 of its 50 a month)
         if: always()
@@ -63,7 +63,7 @@ jobs:
         run: |
           code=$(curl -s -G -o es.json -w '%{http_code}' -H "Authorization: Bearer $KEY" --data-urlencode "keyword=Charizard ex 199/165 PSA 10" --data-urlencode "ebaySite=ebay.com" --data-urlencode "count=240" --data-urlencode "bestOfferPrice=true" https://api.ebaysoldlistingsapi.com/scrape)
           echo "eBay Sold Listings API: HTTP $code"
-          node -e 'const j=JSON.parse(require("fs").readFileSync("es.json","utf8")); const r=j.results||j.items||[]; console.log("keys:", Object.keys(j).join(","), "| results:", r.length); r.filter(x=>x.bestOfferAccepted).slice(0,2).concat(r.slice(0,3)).forEach(x=>console.log(JSON.stringify(x).slice(0,700)))' || head -c 800 es.json
+          node -e 'const j=JSON.parse(require("fs").readFileSync("es.json","utf8")); const r=j.results||j.items||[]; console.log("keys:", Object.keys(j).join(","), "| results:", r.length); const b=r.find(x=>x.bestOfferAccepted); if(b){const {thumbnailUrl,fullResThumbnailUrl,url,...o}=b; console.log("best offer sale:", JSON.stringify(o).slice(0,1500));} console.log("all fields:", Object.keys(r[0]||{}).join(","))' || head -c 800 es.json
           test "$code" = "200"
       - name: Apify answers (this month's use, and 1 small sample search of 5 sales)
         if: always()
@@ -76,4 +76,10 @@ jobs:
           code=$(curl -s -o ap.json -w '%{http_code}' -X POST -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" -d '{"keywords":["Charizard ex 199/165 PSA 10"],"marketplace":"ebay.com","maxResults":5,"daysBack":90,"withAnalytics":false}' "https://api.apify.com/v2/acts/alextyt~ebay-sold-listings-scraper/run-sync-get-dataset-items?timeout=240")
           echo "Apify sample search: HTTP $code"
           node -e 'const j=JSON.parse(require("fs").readFileSync("ap.json","utf8")); const r=Array.isArray(j)?j:[]; console.log("records:", r.length); r.slice(0,5).forEach(x=>console.log(JSON.stringify(x).slice(0,700))); if(!r.length) console.log(JSON.stringify(j).slice(0,600))' || head -c 800 ap.json
+          curl -s -H "Authorization: Bearer $KEY" "https://api.apify.com/v2/acts/alextyt~ebay-sold-listings-scraper/runs/last" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const d=(JSON.parse(s).data)||{};console.log("last run:", d.status, "|", d.statusMessage, "| usage $", d.usageTotalUsd, "| id", d.id); require("fs").writeFileSync("runid", d.id||"")})'
+          curl -s -H "Authorization: Bearer $KEY" "https://api.apify.com/v2/actor-runs/$(cat runid)/log" | tail -25 | cut -c1-300
+          echo "== second actor (yumitori) – 5 sales"
+          code=$(curl -s -o ap2.json -w '%{http_code}' -X POST -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" -d '{"keywords":["Charizard ex 199/165 PSA 10"],"maxItemsPerQuery":5}' "https://api.apify.com/v2/acts/yumitori~ebay-sold-items-scraper/run-sync-get-dataset-items?timeout=240")
+          echo "yumitori: HTTP $code"
+          node -e 'const j=JSON.parse(require("fs").readFileSync("ap2.json","utf8")); const r=Array.isArray(j)?j:[]; console.log("records:", r.length); r.slice(0,3).forEach(x=>console.log(JSON.stringify(x).slice(0,900))); if(!r.length) console.log(JSON.stringify(j).slice(0,600))' || head -c 800 ap2.json
           curl -s -H "Authorization: Bearer $KEY" https://api.apify.com/v2/users/me/limits | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const j=JSON.parse(s).data||{};console.log("used this month after the sample: $"+(j.current||{}).monthlyUsageUsd)})'
