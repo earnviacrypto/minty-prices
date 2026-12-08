@@ -1,0 +1,28 @@
+name: Korean cards
+# The Korean card list (minty-jobs build/kocards.js): type-null/PTCG-database's data_ko (MIT), matched to TCGplayer's
+# Pokémon Japan list for English names → prices/list-ko-cards.json. Weekly, started by our server's timer (sync-worker JOBS).
+on:
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: kocards }
+jobs:
+  kocards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Job code (private project)
+        uses: actions/checkout@v4
+        with: { repository: earnviacrypto/minty-jobs, token: '${{ secrets.JOBS_TOKEN }}', path: jobs }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Korean card data (data_ko only)
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse https://github.com/type-null/PTCG-database jobs/ptcg
+          cd jobs/ptcg && git sparse-checkout set data_ko && ls data_ko | wc -l
+      - name: Build the list
+        run: cd jobs && node build/kocards-test.js && KO_DIR=ptcg/data_ko node build/kocards.js
