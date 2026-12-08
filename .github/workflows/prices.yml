@@ -83,11 +83,12 @@ jobs:
           SOLDCOMPS_API_KEY: ${{ secrets.SOLDCOMPS_API_KEY }}
       - name: Slab prices from sales
         # Graded cards no price list covers (One Piece, Gundam …): the list copies of Minty send to the sync service, each
-        # item's recent eBay sales read once a week through the free keys in turn (Trawl, CompSniper, CompsAPI, SoldComps) → prices/slabs.json (figures only)
+        # item's recent eBay sales read once a week through the free keys in turn (SellerComps, Trawl, CompSniper, CompsAPI, SoldComps) → prices/slabs.json (figures only)
         if: always()
         run: node build/slabs-test.js && node build/slabs.js
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SELLERCOMPS_API_KEY: ${{ secrets.SELLERCOMPS_API_KEY }}
           TRAWL_API_KEY: ${{ secrets.TRAWL_API_KEY }}
           COMPSNIPER_API_KEY: ${{ secrets.COMPSNIPER_API_KEY }}
           COMPSAPI_API_KEY: ${{ secrets.COMPSAPI_API_KEY }}
