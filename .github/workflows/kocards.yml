@@ -24,5 +24,9 @@ jobs:
         run: |
           git clone -q --depth 1 --filter=blob:none --sparse https://github.com/type-null/PTCG-database jobs/ptcg
           cd jobs/ptcg && git sparse-checkout set data_ko && ls data_ko | wc -l
+      - name: CardCorpus Korean names (CC BY 4.0)
+        run: |
+          curl -sSfL -o cc.zip https://github.com/cardcorpus/pokemon-card-dataset/releases/latest/download/cardcorpus-dataset.zip
+          unzip -p cc.zip '*/v1/cards/korean.json' > jobs/ko-cc.json && ls -l jobs/ko-cc.json && rm cc.zip
       - name: Build the list
-        run: cd jobs && node build/kocards-test.js && KO_DIR=ptcg/data_ko node build/kocards.js
+        run: cd jobs && node build/kocards-test.js && KO_DIR=ptcg/data_ko KO_CC=ko-cc.json node build/kocards.js
