@@ -14,8 +14,9 @@ jobs:
           COMPSAPI: ${{ secrets.COMPSAPI_API_KEY }}
           SOLDCOMPS: ${{ secrets.SOLDCOMPS_API_KEY }}
           SELLERCOMPS: ${{ secrets.SELLERCOMPS_API_KEY }}
+          CARDSIGHT: ${{ secrets.CARDSIGHT_API_KEY }}
         run: |
-          for n in TRAWL COMPSNIPER COMPSAPI SOLDCOMPS SELLERCOMPS; do v="${!n}"; if [ -n "$v" ]; then echo "$n: saved (${#v} characters)"; else echo "$n: MISSING"; fi; done
+          for n in TRAWL COMPSNIPER COMPSAPI SOLDCOMPS SELLERCOMPS CARDSIGHT; do v="${!n}"; if [ -n "$v" ]; then echo "$n: saved (${#v} characters)"; else echo "$n: MISSING"; fi; done
       - name: SoldComps answers
         env:
           KEY: ${{ secrets.SOLDCOMPS_API_KEY }}
@@ -33,3 +34,13 @@ jobs:
           echo "SellerComps /account/usage: HTTP $code"
           cat sc.json; echo
           test "$code" = "200"
+      - name: CardSight answers (3 sample searches – 3 of its 750 a month)
+        if: always()
+        env:
+          KEY: ${{ secrets.CARDSIGHT_API_KEY }}
+        run: |
+          for q in "EX Base EXBP-007" "Charizard ex 199/165" "Victory Gundam GD04-003"; do
+            code=$(curl -s -G -o cs.json -w '%{http_code}' -H "X-API-Key: $KEY" --data-urlencode "q=$q" --data-urlencode "period=3m" --data-urlencode "limit=20" https://api.cardsight.ai/v1/pricing/search)
+            echo "== $q: HTTP $code"
+            node -e 'const j=JSON.parse(require("fs").readFileSync("cs.json","utf8")); const r=j.records||j.results||j.data||j.sales||[]; console.log("keys:", Object.keys(j).join(","), "| records:", Array.isArray(r)?r.length:typeof r, "| meta:", JSON.stringify(j.meta||{}).slice(0,300)); (Array.isArray(r)?r:[]).slice(0,6).forEach(x=>console.log(JSON.stringify(x).slice(0,400)))' || head -c 600 cs.json
+          done
