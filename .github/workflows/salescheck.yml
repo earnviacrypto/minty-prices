@@ -18,6 +18,8 @@ jobs:
         with: { repository: earnviacrypto/minty-jobs, token: '${{ secrets.JOBS_TOKEN }}', path: jobs }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - name: Photo reader (tesseract, Pillow)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr > /dev/null && (python3 -m pip install -q --break-system-packages pillow numpy || python3 -m pip install -q pillow numpy)
       - name: Sales, one by one
         env:
           OPENWEBNINJA_API_KEY: ${{ secrets.OPENWEBNINJA_API_KEY }}
@@ -33,7 +35,10 @@ jobs:
           console.log("search:", q);
           S.openwebninja(process.env.OPENWEBNINJA_API_KEY, q, fetch, from).then(r => {
             const rows = r.results.map(s => ({ ok: S.isSlab(c, s), paid: S.paid(s), s }));
-            for (const x of rows) console.log((x.ok ? "COUNTED " : "left out") + " | $" + x.paid.toFixed(2) + " (" + x.s.sale_price + " + " + x.s.shipping_price + ") | " + x.s.date_sold + " | " + x.s.title);
-            const v = rows.filter(x => x.ok).map(x => x.paid).sort((a, b) => a - b);
+            const { spawnSync } = require("child_process");
+            const inp = rows.map((x, i) => x.s.img ? JSON.stringify({ id: i, url: x.s.img }) : "").filter(Boolean).join("\n");
+            const pics = {}; for (const l of String(spawnSync("python3", ["build/slabpic.py"], { input: inp, timeout: 900000 }).stdout || "").split("\n")) { try { const j = JSON.parse(l); pics[j.id] = j; } catch (_) {} }
+            rows.forEach((x, i) => { const p = pics[i] || {}; console.log((x.ok ? "COUNTED " : "left out") + " | $" + Number(x.s.sale_price).toFixed(2) + " | photo: " + (p.slab === true ? "SLAB (" + p.why + ")" : p.slab === false ? "card" : "?") + " " + JSON.stringify(p.words || []) + " r=" + p.ratio + " | " + x.s.title); });
+            const v = rows.filter(x => x.ok).map(x => Number(x.s.sale_price)).sort((a, b) => a - b);
             console.log("counted", v.length, "of", rows.length, "| middle $" + (v.length ? v[v.length >> 1].toFixed(2) : "-"));
           }).catch(e => { console.error(e.message); process.exit(1); });'
