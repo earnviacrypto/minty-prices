@@ -1,0 +1,39 @@
+name: Sales check
+# One item's eBay sales, shown sale by sale: which ones the price job counts and at what delivered price (for checking a
+# price he questions). Uses 1 OpenWeb Ninja search (100 free a month). Run by hand with the item's name, number and set.
+on:
+  workflow_dispatch:
+    inputs:
+      name: { description: 'Card or product name', required: true }
+      number: { description: 'Card number (e.g. 022/103)', required: false, default: '' }
+      set: { description: 'Set name', required: false, default: '' }
+      game: { description: 'Game id', required: false, default: 'pokemon' }
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Job code (private project)
+        uses: actions/checkout@v4
+        with: { repository: earnviacrypto/minty-jobs, token: '${{ secrets.JOBS_TOKEN }}', path: jobs }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Sales, one by one
+        env:
+          OPENWEBNINJA_API_KEY: ${{ secrets.OPENWEBNINJA_API_KEY }}
+          N: ${{ inputs.name }}
+          NO: ${{ inputs.number }}
+          SET: ${{ inputs.set }}
+          G: ${{ inputs.game }}
+        run: |
+          cd jobs && node -e '
+          const S = require("./build/slabs");
+          const c = { g: process.env.G, n: process.env.N, s: process.env.SET, no: process.env.NO, pr: "", ra: "", co: "RAW", gr: "NM" };
+          const q = S.query(c), from = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10);
+          console.log("search:", q);
+          S.openwebninja(process.env.OPENWEBNINJA_API_KEY, q, fetch, from).then(r => {
+            const rows = r.results.map(s => ({ ok: S.isSlab(c, s), paid: S.paid(s), s }));
+            for (const x of rows) console.log((x.ok ? "COUNTED " : "left out") + " | $" + x.paid.toFixed(2) + " (" + x.s.sale_price + " + " + x.s.shipping_price + ") | " + x.s.date_sold + " | " + x.s.title);
+            const v = rows.filter(x => x.ok).map(x => x.paid).sort((a, b) => a - b);
+            console.log("counted", v.length, "of", rows.length, "| middle $" + (v.length ? v[v.length >> 1].toFixed(2) : "-"));
+          }).catch(e => { console.error(e.message); process.exit(1); });'
