@@ -186,12 +186,49 @@ async function githubJob(tok, repo) {
   } catch (_) { return false; }
 }
 
+
+// ---- Our own timer for the jobs (7 Dec 2026, his "let's do it"): GitHub runs scheduled jobs when it has room – hours
+// late or not at all – so this service starts them itself, on time, through GitHub's "run this workflow" call.
+// The key (GH_DISPATCH, a GitHub key allowed to start workflows of minty-prices and marty-app) is a secret of this
+// service, set in the Cloudflare dashboard. Every start is noted in D1 (table jobruns), readable at GET /v1/jobs.
+const JOBS = [
+  ['minty-prices', 'prices.yml', '17 * * * *'], ['minty-prices', 'mpublish.yml', '52 * * * *'], ['minty-prices', 'picwant.yml', '41 * * * *'],
+  ['minty-prices', 'picmirror.yml', '23 */6 * * *'], ['minty-prices', 'storecheck.yml', '41 */3 * * *'], ['minty-prices', 'valuesites.yml', '13 3,15 * * *'],
+  ['minty-prices', 'watchdog.yml', '7 3,15 * * *'], ['minty-prices', 'artists.yml', '17 5 * * *'], ['minty-prices', 'hoshino.yml', '37 6 * * *'],
+  ['minty-prices', 'vaulted.yml', '41 7 * * *'], ['minty-prices', 'pictures-ct.yml', '43 8 * * *'], ['minty-prices', 'facts.yml', '37 9 * * *'],
+  ['minty-prices', 'piccheck.yml', '41 9 * * *'], ['minty-prices', 'martyids.yml', '7 10 * * *'], ['minty-prices', 'pictures-fill.yml', '29 10 * * *'],
+  ['minty-prices', 'renamepics.yml', '27 11 * * *'], ['minty-prices', 'r2history.yml', '13 17 * * *'], ['marty-app', 'pricebook.yml', '17 */6 * * *']
+];
+// one cron field against a value: *, */n, a,b,c, a-b, n
+const cronField = (f, v) => f.split(',').some(p => { if (p === '*') return true; let m = p.match(/^\*\/(\d+)$/); if (m) return v % +m[1] === 0; m = p.match(/^(\d+)-(\d+)$/); if (m) return v >= +m[1] && v <= +m[2]; return +p === v; });
+const cronDue = (expr, d) => { const [mi, h, dom, mon, dow] = expr.split(/\s+/); return cronField(mi, d.getUTCMinutes()) && cronField(h, d.getUTCHours()) && cronField(dom, d.getUTCDate()) && cronField(mon, d.getUTCMonth() + 1) && cronField(dow, d.getUTCDay()); };
+async function startJob(env, repo, file) {
+  const r = await fetch(`https://api.github.com/repos/earnviacrypto/${repo}/actions/workflows/${file}/dispatches`, { method: 'POST',
+    headers: { authorization: 'Bearer ' + env.GH_DISPATCH, accept: 'application/vnd.github+json', 'user-agent': 'marty-sync', 'x-github-api-version': '2022-11-28', 'content-type': 'application/json' },
+    body: JSON.stringify({ ref: 'main' }) });
+  return r.status;
+}
+async function runTimer(env, when) {
+  if (!env.GH_DISPATCH) return;
+  const d = new Date(when); d.setUTCSeconds(0, 0);
+  const due = JOBS.filter(j => cronDue(j[2], d)); if (!due.length) return;
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS jobruns (job TEXT NOT NULL, at INTEGER NOT NULL, status INTEGER NOT NULL)').run();
+  for (const [repo, file] of due) { let st = 0; try { st = await startJob(env, repo, file); } catch (_) {} await env.DB.prepare('INSERT INTO jobruns (job, at, status) VALUES (?, ?, ?)').bind(repo + '/' + file, d.getTime(), st).run(); }
+  await env.DB.prepare('DELETE FROM jobruns WHERE at < ?').bind(Date.now() - 14 * 864e5).run();
+}
+
 export default {
+  async scheduled(event, env, ctx) { ctx.waitUntil(runTimer(env, event.scheduledTime)); },
   async fetch(req, env, ctx) {
     const url = new URL(req.url), p = url.pathname, m = req.method;
     if (m === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
     try {
       if (p === '/v1/src') return await source(req, url, ctx);
+      if (p === '/v1/jobs' && m === 'GET') { // the timer's last starts (204 = GitHub took it), and whether the key is set
+        await env.DB.prepare('CREATE TABLE IF NOT EXISTS jobruns (job TEXT NOT NULL, at INTEGER NOT NULL, status INTEGER NOT NULL)').run();
+        const r = await env.DB.prepare('SELECT job, at, status FROM jobruns ORDER BY at DESC LIMIT 60').all();
+        return json({ key: !!env.GH_DISPATCH, jobs: JOBS.map(j => j[0] + '/' + j[1] + ' ' + j[2]), runs: (r.results || []).map(x => [new Date(x.at).toISOString(), x.job, x.status]) });
+      }
       // Marty IDs (6 Dec 2026): the app sends the TCGplayer numbers of items it shows (up to 500) and gets back each one's
       // Marty ID, readable code and whether its picture is on Marty's server. The matching table stays in the private
       // storage space (PRIV: marty-private, ids/shard/<n>.json); only the numbers asked for are answered.

@@ -18,3 +18,7 @@ bucket_name = "marty-private"
 [[r2_buckets]]
 binding = "FILES"
 bucket_name = "marty-files"
+
+# our own timer for the jobs (7 Dec 2026): every minute the service starts the GitHub jobs that are due (JOBS in the code)
+[triggers]
+crons = ["* * * * *"]
