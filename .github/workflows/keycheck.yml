@@ -29,7 +29,7 @@ jobs:
         env:
           KEY: ${{ secrets.SELLERCOMPS_API_KEY }}
         run: |
-          code=$(curl -s -o sc.json -w '%{http_code}' -H "Authorization: Bearer $KEY" https://api.sellercomps.com/usage)
-          echo "SellerComps /usage: HTTP $code"
+          code=$(curl -s -o sc.json -w '%{http_code}' -H "Authorization: Bearer $KEY" https://api.sellercomps.com/account/usage)
+          echo "SellerComps /account/usage: HTTP $code"
           cat sc.json; echo
           test "$code" = "200"
