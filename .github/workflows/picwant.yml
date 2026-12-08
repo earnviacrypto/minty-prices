@@ -3,8 +3,7 @@ name: Other sites pictures to our server
 # sites are copied to files.martytcg.com/pics/x-<sha1 of the address> (build/picwant.js).
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '41 * * * *'
+  # started on time by our server's timer (sync-worker JOBS), not GitHub's schedule
 permissions:
   contents: read
 concurrency:

@@ -3,8 +3,7 @@ name: Price facts archive
 # it came in Marty's storage, facts/<source>-<day>.<ext>.gz (build/facts.js in the private job code).
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '37 9 * * *'
+  # started on time by our server's timer (sync-worker JOBS), not GitHub's schedule
 permissions:
   contents: read
 concurrency:

@@ -3,8 +3,7 @@ name: Pictures named by Marty ID
 # named by Marty ID (build/renamepics.js); the Marty-numbered lists point at the copies.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '27 11 * * *'
+  # started on time by our server's timer (sync-worker JOBS), not GitHub's schedule
 permissions:
   contents: read
 concurrency:

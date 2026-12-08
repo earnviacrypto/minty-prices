@@ -9,8 +9,7 @@ on:
       limit:
         description: 'Pages to read this run (normally 1500)'
         default: '1500'
-  schedule:
-    - cron: '13 3,15 * * *'
+  # started on time by our server's timer (sync-worker JOBS), not GitHub's schedule
 permissions:
   contents: read
 concurrency:

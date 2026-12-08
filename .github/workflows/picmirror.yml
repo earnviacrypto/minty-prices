@@ -8,8 +8,7 @@ on:
         description: 'Games whose missing pictures are listed in the log (TCGplayer game numbers, e.g. 16)'
         required: false
         default: ''
-  schedule:
-    - cron: '23 */6 * * *'
+  # started on time by our server's timer (sync-worker JOBS), not GitHub's schedule
 permissions:
   contents: read
 concurrency:

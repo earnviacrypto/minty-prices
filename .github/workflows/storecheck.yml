@@ -4,8 +4,7 @@ name: Storage check
 # job code). Red when anything is missing; the watchdog shows it in Marty Support.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '41 */3 * * *'
+  # started on time by our server's timer (sync-worker JOBS), not GitHub's schedule
 permissions:
   contents: read
 jobs:

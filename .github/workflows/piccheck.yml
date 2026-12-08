@@ -4,8 +4,7 @@ name: Picture check
 # a Cataclysm card printed with another set's code. Publishes prices/piccheck.json, shown in Minty Support (Checks tab).
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '41 9 * * *'
+  # started on time by our server's timer (sync-worker JOBS), not GitHub's schedule
 permissions:
   contents: write
 concurrency:

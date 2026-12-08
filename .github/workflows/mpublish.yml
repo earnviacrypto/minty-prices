@@ -3,8 +3,7 @@ name: Marty-numbered data files
 # TCGplayer numbers, to files.martytcg.com/m/ (build/mpublish.js).
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '52 * * * *'
+  # started on time by our server's timer (sync-worker JOBS), not GitHub's schedule
   # right after the price job (7 Dec 2026: GitHub ran the hourly slot once in five hours, so the app's Marty-numbered
   # price files stayed a day old and Price lookup kept reading them again – his "it just keeps on rotating")
   workflow_run:

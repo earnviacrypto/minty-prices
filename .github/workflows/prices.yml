@@ -1,9 +1,7 @@
 name: Prices
 # Every hour: does work only when TCGCSV has new prices (once a day) or archive days are still to be read.
 on:
-  schedule:
-    - cron: '17 * * * *'
-    - cron: '47 */3 * * *' # second slot in case GitHub skips the first
+  # started on time by our server's timer (sync-worker JOBS), not GitHub's schedule
   workflow_dispatch:
   push: # a change to the job runs it at once
     branches: [main]

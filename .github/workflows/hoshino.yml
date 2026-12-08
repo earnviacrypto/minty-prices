@@ -8,8 +8,7 @@ on:
       limit:
         description: 'Cards to ask this run (normally 2400)'
         default: '2400'
-  schedule:
-    - cron: '37 6 * * *'
+  # started on time by our server's timer (sync-worker JOBS), not GitHub's schedule
 permissions:
   contents: read
 concurrency:

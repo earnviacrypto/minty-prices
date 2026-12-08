@@ -11,8 +11,7 @@ on:
       reset:
         description: 'Remove packed files of an unfinished first run (1 = yes; refused once any day is folded)'
         default: '0'
-  schedule:
-    - cron: '13 17 * * *'
+  # started on time by our server's timer (sync-worker JOBS), not GitHub's schedule
 permissions:
   contents: write
 concurrency:

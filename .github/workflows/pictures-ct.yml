@@ -9,8 +9,7 @@ on:
       minutes:
         description: 'Minutes for this run (a short run still deploys his own pictures)'
         default: '40'
-  schedule:
-    - cron: '43 8 * * *'
+  # started on time by our server's timer (sync-worker JOBS), not GitHub's schedule
 permissions:
   contents: write
 concurrency:

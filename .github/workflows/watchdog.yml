@@ -7,8 +7,7 @@ name: Watchdog
 # in the private job code.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '7 3,15 * * *'
+  # started on time by our server's timer (sync-worker JOBS), not GitHub's schedule
 permissions:
   contents: write
   actions: write

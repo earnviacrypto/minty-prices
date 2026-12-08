@@ -14,8 +14,7 @@ on:
       review:
         description: 'Only read the kept pictures with the picture model (1 = yes)'
         default: '0'
-  schedule:
-    - cron: '29 10 * * *'
+  # started on time by our server's timer (sync-worker JOBS), not GitHub's schedule
 permissions:
   contents: write
 concurrency:

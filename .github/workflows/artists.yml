@@ -8,8 +8,7 @@ on:
         description: 'Read only these games (comma-separated); the rest keep the last file'
         required: false
         default: ''
-  schedule:
-    - cron: '17 5 * * *'
+  # started on time by our server's timer (sync-worker JOBS), not GitHub's schedule
 permissions:
   contents: write
 concurrency:
