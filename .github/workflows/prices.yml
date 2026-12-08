@@ -82,9 +82,12 @@ jobs:
           TRAWL_API_KEY: ${{ secrets.TRAWL_API_KEY }}
           SOLDCOMPS_API_KEY: ${{ secrets.SOLDCOMPS_API_KEY }}
           CARDSIGHT_API_KEY: ${{ secrets.CARDSIGHT_API_KEY }}
+      - name: Photo reader for the slab-photo check (tesseract, Pillow)
+        if: always()
+        run: (which tesseract || (sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr > /dev/null)) && (python3 -c 'import PIL, numpy' 2>/dev/null || python3 -m pip install -q --break-system-packages pillow numpy || python3 -m pip install -q pillow numpy)
       - name: Slab prices from sales
         # Graded cards no price list covers (One Piece, Gundam …): the list copies of Minty send to the sync service, each
-        # item's recent eBay sales read once a week through the free keys in turn (SellerComps, eBay Sold Listings API, Trawl, CompSniper,
+        # item's recent eBay sales (sale price only – shipping never added; a sale whose photo shows a slab is not a raw sale) read once a week through the free keys in turn (SellerComps, eBay Sold Listings API, Trawl, CompSniper,
         # CompsAPI, SoldComps, OpenWeb Ninja, Apify, CardSight) → prices/slabs.json (figures only)
         if: always()
         run: node build/slabs-test.js && node build/slabs.js
