@@ -15,8 +15,11 @@ jobs:
           SOLDCOMPS: ${{ secrets.SOLDCOMPS_API_KEY }}
           SELLERCOMPS: ${{ secrets.SELLERCOMPS_API_KEY }}
           CARDSIGHT: ${{ secrets.CARDSIGHT_API_KEY }}
+          OPENWEBNINJA: ${{ secrets.OPENWEBNINJA_API_KEY }}
+          EBAYSOLD: ${{ secrets.EBAYSOLD_API_KEY }}
+          APIFY: ${{ secrets.APIFY_TOKEN }}
         run: |
-          for n in TRAWL COMPSNIPER COMPSAPI SOLDCOMPS SELLERCOMPS CARDSIGHT; do v="${!n}"; if [ -n "$v" ]; then echo "$n: saved (${#v} characters)"; else echo "$n: MISSING"; fi; done
+          for n in TRAWL COMPSNIPER COMPSAPI SOLDCOMPS SELLERCOMPS CARDSIGHT OPENWEBNINJA EBAYSOLD APIFY; do v="${!n}"; if [ -n "$v" ]; then echo "$n: saved (${#v} characters)"; else echo "$n: MISSING"; fi; done
       - name: SoldComps answers
         env:
           KEY: ${{ secrets.SOLDCOMPS_API_KEY }}
@@ -44,3 +47,33 @@ jobs:
             echo "== $q: HTTP $code"
             node -e 'const j=JSON.parse(require("fs").readFileSync("cs.json","utf8")); const r=j.records||j.results||j.data||j.sales||[]; console.log("keys:", Object.keys(j).join(","), "| records:", Array.isArray(r)?r.length:typeof r, "| meta:", JSON.stringify(j.meta||{}).slice(0,300)); (Array.isArray(r)?r:[]).slice(0,6).forEach(x=>console.log(JSON.stringify(x).slice(0,400)))' || head -c 600 cs.json
           done
+      - name: OpenWeb Ninja answers (1 sample sold search – 1 of its 100 a month)
+        if: always()
+        env:
+          KEY: ${{ secrets.OPENWEBNINJA_API_KEY }}
+        run: |
+          code=$(curl -s -G -o own.json -w '%{http_code}' -H "x-api-key: $KEY" --data-urlencode "query=Charizard ex 199/165 PSA 10" --data-urlencode "domain=com" --data-urlencode "show_only=sold_items" --data-urlencode "sort_by=RECENTLY_SOLD" https://api.openwebninja.com/real-time-ebay-data/search)
+          echo "OpenWeb Ninja: HTTP $code"
+          node -e 'const j=JSON.parse(require("fs").readFileSync("own.json","utf8")); const p=(j.data&&j.data.products)||[]; console.log("keys:", Object.keys(j).join(","), "| products:", p.length); p.slice(0,5).forEach(x=>console.log(JSON.stringify(x).slice(0,700)))' || head -c 800 own.json
+          test "$code" = "200"
+      - name: eBay Sold Listings API answers (1 sample search – 1 of its 50 a month)
+        if: always()
+        env:
+          KEY: ${{ secrets.EBAYSOLD_API_KEY }}
+        run: |
+          code=$(curl -s -G -o es.json -w '%{http_code}' -H "Authorization: Bearer $KEY" --data-urlencode "keyword=Charizard ex 199/165 PSA 10" --data-urlencode "ebaySite=ebay.com" --data-urlencode "count=240" --data-urlencode "bestOfferPrice=true" https://api.ebaysoldlistingsapi.com/scrape)
+          echo "eBay Sold Listings API: HTTP $code"
+          node -e 'const j=JSON.parse(require("fs").readFileSync("es.json","utf8")); const r=j.results||j.items||[]; console.log("keys:", Object.keys(j).join(","), "| results:", r.length); r.filter(x=>x.bestOfferAccepted).slice(0,2).concat(r.slice(0,3)).forEach(x=>console.log(JSON.stringify(x).slice(0,700)))' || head -c 800 es.json
+          test "$code" = "200"
+      - name: Apify answers (this month's use, and 1 small sample search of 5 sales)
+        if: always()
+        env:
+          KEY: ${{ secrets.APIFY_TOKEN }}
+        run: |
+          code=$(curl -s -o lim.json -w '%{http_code}' -H "Authorization: Bearer $KEY" https://api.apify.com/v2/users/me/limits)
+          echo "Apify limits: HTTP $code"
+          node -e 'const j=JSON.parse(require("fs").readFileSync("lim.json","utf8")).data||{}; console.log("used this month: $" + (j.current||{}).monthlyUsageUsd, "| allowed: $" + (j.limits||{}).maxMonthlyUsageUsd, "| cycle:", JSON.stringify(j.monthlyUsageCycle||{}))' || head -c 600 lim.json
+          code=$(curl -s -o ap.json -w '%{http_code}' -X POST -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" -d '{"keywords":["Charizard ex 199/165 PSA 10"],"marketplace":"ebay.com","maxResults":5,"daysBack":90,"withAnalytics":false}' "https://api.apify.com/v2/acts/alextyt~ebay-sold-listings-scraper/run-sync-get-dataset-items?timeout=240")
+          echo "Apify sample search: HTTP $code"
+          node -e 'const j=JSON.parse(require("fs").readFileSync("ap.json","utf8")); const r=Array.isArray(j)?j:[]; console.log("records:", r.length); r.slice(0,5).forEach(x=>console.log(JSON.stringify(x).slice(0,700))); if(!r.length) console.log(JSON.stringify(j).slice(0,600))' || head -c 800 ap.json
+          curl -s -H "Authorization: Bearer $KEY" https://api.apify.com/v2/users/me/limits | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const j=JSON.parse(s).data||{};console.log("used this month after the sample: $"+(j.current||{}).monthlyUsageUsd)})'
