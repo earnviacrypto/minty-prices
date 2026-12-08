@@ -36,7 +36,7 @@ jobs:
       - name: 7-Zip
         run: which 7z || (sudo apt-get update -qq && sudo apt-get install -y -qq p7zip-full)
       - name: Check
-        run: node build/test.js
+        run: node build/test.js && node build/opprices-test.js
       - name: Read prices
         run: node build/run.js
         env:
