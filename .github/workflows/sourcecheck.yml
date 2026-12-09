@@ -6,6 +6,7 @@ on:
     inputs:
       probe: { description: 'Show the fields each source sends (1)', default: '' }
       probe_q: { description: 'Probe one search', default: '' }
+      probe_aspect: { description: 'Probe the Card Condition filter (1)', default: '' }
 permissions: { contents: read }
 jobs:
   check:
@@ -27,4 +28,4 @@ jobs:
           OPENWEBNINJA_API_KEY: ${{ secrets.OPENWEBNINJA_API_KEY }}
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           CARDSIGHT_API_KEY: ${{ secrets.CARDSIGHT_API_KEY }}
-        run: cd jobs && PROBE='${{ inputs.probe }}' PROBE_Q='${{ inputs.probe_q }}' node build/sourcecheck.js
+        run: cd jobs && PROBE='${{ inputs.probe }}' PROBE_Q='${{ inputs.probe_q }}' PROBE_ASPECT='${{ inputs.probe_aspect }}' node build/sourcecheck.js
