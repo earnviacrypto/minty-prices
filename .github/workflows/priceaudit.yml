@@ -32,4 +32,4 @@ jobs:
         env:
           SOLDCOMPS_API_KEY: ${{ secrets.SOLDCOMPS_API_KEY }}
           CARDS: ${{ inputs.titles }}
-        run: mkdir -p out && cd jobs && node build/priceaudit-titles.js > ../out/titles.txt; tail -5 ../out/titles.txt
+        run: cd jobs && node build/priceaudit-titles.js
