@@ -1,0 +1,36 @@
+name: Price audit
+# Wrong-price audit (his order 9 Dec 2026: "look for errors and mistakes in prices where prices do not match the card being
+# priced"). Step 1 (data=1): the published price files and the item lists, saved as a download for checking.
+# Step 2 (titles=<json list of cards>): each card's own eBay sales, title by title, counted or left out, through the price
+# job's own search and rules (SoldComps: about 5 searches a raw card, 1 a slab).
+on:
+  workflow_dispatch:
+    inputs:
+      data: { description: 'Save the price files (1)', default: '1' }
+      titles: { description: 'JSON list of cards {g,n,s,no,pr,ra,co,gr,l} to read sale by sale', default: '' }
+permissions: { contents: read }
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Job code (private project)
+        uses: actions/checkout@v4
+        with: { repository: earnviacrypto/minty-jobs, token: '${{ secrets.JOBS_TOKEN }}', path: jobs }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Price files and item lists
+        if: ${{ inputs.data == '1' }}
+        run: |
+          mkdir -p out && cd out
+          for f in book.json slabs.json sold.json graded.json.gz vaulted.json valuesites.json hoshino.json; do curl -sfL -o "$f" "https://files.martytcg.com/prices/$f" || echo "missing $f"; done
+          curl -sfL -o want.json https://minty-sync.kgb-seattle.workers.dev/v1/want || echo "missing want"
+          curl -sfL -o slabwant.json https://minty-sync.kgb-seattle.workers.dev/v1/slabs || echo "missing slabs list"
+          ls -la
+      - name: Sales, title by title
+        if: ${{ inputs.titles != '' }}
+        env:
+          SOLDCOMPS_API_KEY: ${{ secrets.SOLDCOMPS_API_KEY }}
+          CARDS: ${{ inputs.titles }}
+        run: mkdir -p out && cd jobs && node build/priceaudit-titles.js > ../out/titles.txt; tail -5 ../out/titles.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: audit, path: out, retention-days: 3 }
