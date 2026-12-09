@@ -3,6 +3,8 @@ name: Prices
 on:
   # started on time by our server's timer (sync-worker JOBS), not GitHub's schedule
   workflow_dispatch:
+    inputs:
+      slabs_per_run: { description: 'Items the eBay-sales step reads this run (25 normally; more after a rules change)', default: '25' }
   push: # a change to the job runs it at once
     branches: [main]
     paths: ['.github/workflows/prices.yml', 'auth/refresh.enc']
@@ -102,6 +104,17 @@ jobs:
           OPENWEBNINJA_API_KEY: ${{ secrets.OPENWEBNINJA_API_KEY }}
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           CARDSIGHT_API_KEY: ${{ secrets.CARDSIGHT_API_KEY }}
+          SLABS_PER_RUN: ${{ inputs.slabs_per_run || '25' }}
+      - name: Price audit (safety net for Minty Support)
+        # his OK 9 Dec 2026: after every Prices run, each item's shown price is checked against its own sources; an eBay
+        # price resting on 1–2 sales that is half or twice the card's other prices is listed in Minty Support (prices/priceaudit.json)
+        if: always()
+        run: |
+          mkdir -p /tmp/pa && for f in book.json slabs.json; do curl -sfL -o /tmp/pa/$f "https://files.martytcg.com/prices/$f"; done
+          curl -sfL -o /tmp/pa/want.json https://minty-sync.kgb-seattle.workers.dev/v1/want
+          SAVE=1 node build/priceaudit.js /tmp/pa | grep -E "^(SUMMARY|FLAGS|SAFETY|NET|saved)"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Where each promo came in
         # Bulbapedia's Black Star promo lists, read once a week → prices/list-promo-origins.json (the app's "Came in:" line)
         if: always()
