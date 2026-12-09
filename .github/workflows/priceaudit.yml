@@ -26,15 +26,7 @@ jobs:
           curl -sfL -o want.json https://minty-sync.kgb-seattle.workers.dev/v1/want || echo "missing want"
           curl -sfL -o slabwant.json https://minty-sync.kgb-seattle.workers.dev/v1/slabs || echo "missing slabs list"
           ls -la
-          node -e '
-          const fs=require("fs"); const J=f=>JSON.parse(fs.readFileSync(f));
-          const b=J("book.json"), ks=Object.keys(b.items||{}); console.log("BOOK keys", Object.keys(b), "items", ks.length);
-          for (const k of ks.slice(0,3)) console.log("BOOKITEM", k, JSON.stringify(b.items[k]).slice(0,1500));
-          const s=J("slabs.json"), sk=Object.keys(s.cards||{}); console.log("SLABS", Object.keys(s), sk.length); for (const k of sk.slice(0,4)) console.log("SLAB", k, JSON.stringify(s.cards[k]));
-          const w=J("want.json"); console.log("WANT", (w.items||[]).length); for (const x of (w.items||[]).slice(0,3)) console.log("WANTITEM", JSON.stringify(x).slice(0,800));
-          const sw=J("slabwant.json"); console.log("SLABWANT", (sw.cards||[]).length, JSON.stringify((sw.cards||[])[0]));
-          const v=J("valuesites.json"); console.log("VALUES", JSON.stringify(v).slice(0,600));
-          const h=J("hoshino.json"); console.log("HOSHINO", JSON.stringify(h).slice(0,600));'
+          node ../jobs/build/priceaudit.js .
       - name: Sales, title by title
         if: ${{ inputs.titles != '' }}
         env:
