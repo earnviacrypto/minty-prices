@@ -38,6 +38,8 @@ jobs:
           node-version: 22
       - name: 7-Zip
         run: which 7z || (sudo apt-get update -qq && sudo apt-get install -y -qq p7zip-full)
+      - name: Photo reader for the slab-photo check (tesseract, Pillow) – before Check, the price tests read a photo (10 Dec 2026, every run failed here)
+        run: (which tesseract || (sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr > /dev/null)) && (python3 -c 'import PIL, numpy' 2>/dev/null || python3 -m pip install -q --break-system-packages pillow numpy || python3 -m pip install -q pillow numpy)
       - name: Check
         run: node build/test.js && node build/opprices-test.js
       - name: Read prices
@@ -85,9 +87,6 @@ jobs:
           TRAWL_API_KEY: ${{ secrets.TRAWL_API_KEY }}
           SOLDCOMPS_API_KEY: ${{ secrets.SOLDCOMPS_API_KEY }}
           CARDSIGHT_API_KEY: ${{ secrets.CARDSIGHT_API_KEY }}
-      - name: Photo reader for the slab-photo check (tesseract, Pillow)
-        if: always()
-        run: (which tesseract || (sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr > /dev/null)) && (python3 -c 'import PIL, numpy' 2>/dev/null || python3 -m pip install -q --break-system-packages pillow numpy || python3 -m pip install -q pillow numpy)
       - name: Slab prices from sales
         # Graded cards no price list covers (One Piece, Gundam …): the list copies of Minty send to the sync service, each
         # item's recent eBay sales (sale price only – shipping never added; a sale whose photo shows a slab is not a raw sale) read once a week through the free keys in turn (SellerComps, eBay Sold Listings API, Trawl, CompSniper,
