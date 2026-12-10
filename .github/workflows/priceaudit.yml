@@ -22,11 +22,12 @@ jobs:
         if: ${{ inputs.data == '1' }}
         run: |
           mkdir -p out && cd out
-          for f in book.json slabs.json sold.json graded.json.gz vaulted.json valuesites.json hoshino.json; do curl -sfL -o "$f" "https://files.martytcg.com/prices/$f" || echo "missing $f"; done
+          for f in book.json slabs.json sales-titles.json sold.json graded.json.gz vaulted.json valuesites.json hoshino.json; do curl -sfL -o "$f" "https://files.martytcg.com/prices/$f" || echo "missing $f"; done
           curl -sfL -o want.json https://minty-sync.kgb-seattle.workers.dev/v1/want || echo "missing want"
           curl -sfL -o slabwant.json https://minty-sync.kgb-seattle.workers.dev/v1/slabs || echo "missing slabs list"
           ls -la
           node ../jobs/build/priceaudit.js .
+          node ../jobs/build/salescheck.js . || true
       - name: Sales, title by title
         if: ${{ inputs.titles != '' }}
         env:
