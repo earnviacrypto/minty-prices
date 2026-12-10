@@ -31,5 +31,6 @@ jobs:
         if: ${{ inputs.titles != '' }}
         env:
           SOLDCOMPS_API_KEY: ${{ secrets.SOLDCOMPS_API_KEY }}
+          CARDSIGHT_API_KEY: ${{ secrets.CARDSIGHT_API_KEY }}
           CARDS: ${{ inputs.titles }}
         run: cd jobs && node build/priceaudit-titles.js
