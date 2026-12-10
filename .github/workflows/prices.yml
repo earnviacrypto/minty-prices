@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       slabs_per_run: { description: 'Items the eBay-sales step reads this run (25 normally; more after a rules change)', default: '25' }
+      savecheck: { description: 'Raw cards read now for the search-saving check (0 normally)', default: '0' }
   push: # a change to the job runs it at once
     branches: [main]
     paths: ['.github/workflows/prices.yml', 'auth/refresh.enc']
@@ -105,6 +106,7 @@ jobs:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           CARDSIGHT_API_KEY: ${{ secrets.CARDSIGHT_API_KEY }}
           SLABS_PER_RUN: ${{ inputs.slabs_per_run || '25' }}
+          SLABS_SAVECHECK: ${{ inputs.savecheck || '0' }}
       - name: Price audit (safety net for Minty Support)
         # his OK 9 Dec 2026: after every Prices run, each item's shown price is checked against its own sources; an eBay
         # price resting on 1–2 sales that is half or twice the card's other prices is listed in Minty Support (prices/priceaudit.json)
