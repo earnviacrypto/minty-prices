@@ -4,6 +4,10 @@ name: Sealed product backs
 # shows a Back button on those products within 3 hours, no installer.
 on:
   workflow_dispatch:
+    inputs:
+      redo:
+        description: 'Make the listed backs again (1 = yes)'
+        default: '0'
 permissions:
   contents: read
 jobs:
@@ -30,4 +34,5 @@ jobs:
       - name: Add the backs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REDO: ${{ inputs.redo }}
         run: node build/sealedbacks.js
