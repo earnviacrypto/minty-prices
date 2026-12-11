@@ -107,6 +107,11 @@ jobs:
           CARDSIGHT_API_KEY: ${{ secrets.CARDSIGHT_API_KEY }}
           SLABS_PER_RUN: ${{ inputs.slabs_per_run || '25' }}
           SLABS_SAVECHECK: ${{ inputs.savecheck || '0' }}
+      - name: App price code for the price book
+        if: always()
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with: { repository: earnviacrypto/marty-app, token: '${{ secrets.JOBS_TOKEN }}', path: app, sparse-checkout: "lib\nrenderer\nserver\npackage.json", sparse-checkout-cone-mode: false }
       - name: Price book – every item's final price, decided here (his rule 11 Dec 2026)
         # "whatever price adjustments happen have to be on the server side always, and just be fed into the app": every hour,
         # right after the eBay-sales prices, every item Marty copies hold is priced with the app's own price code (marty-app
@@ -115,9 +120,7 @@ jobs:
         if: always()
         continue-on-error: true
         run: |
-          rm -rf /tmp/app && git clone -q --depth 1 --filter=blob:none --sparse "https://x-access-token:${JOBS_TOKEN}@github.com/earnviacrypto/marty-app.git" /tmp/app
-          cd /tmp/app && git sparse-checkout set lib renderer server && cd - >/dev/null
-          cp /tmp/app/package.json /tmp/app/server/ 2>/dev/null || true
+          rm -rf /tmp/app && mv app /tmp/app
           node /tmp/app/server/pricebook-test.js && node /tmp/app/server/pricebook.js
           id=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/tokens/verify" | node -pe 'JSON.parse(require("fs").readFileSync(0)).result.id')
           export AWS_ACCESS_KEY_ID="$id"
