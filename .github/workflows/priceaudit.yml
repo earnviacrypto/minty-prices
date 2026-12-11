@@ -19,7 +19,7 @@ jobs:
       - name: App price code (access check for the price book move, 11 Dec 2026)
         continue-on-error: true
         uses: actions/checkout@v4
-        with: { repository: earnviacrypto/marty-app, token: '${{ secrets.JOBS_TOKEN }}', path: app, sparse-checkout: lib }
+        with: { repository: earnviacrypto/marty-app, token: '${{ secrets.JOBS_TOKEN }}', path: app, sparse-checkout: "lib\nrenderer\nserver\npackage.json", sparse-checkout-cone-mode: false }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Price files and item lists
