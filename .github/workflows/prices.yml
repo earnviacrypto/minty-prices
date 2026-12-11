@@ -124,7 +124,10 @@ jobs:
         run: |
           rm -rf /tmp/app && mv app /tmp/app
           node /tmp/app/server/pricebook-test.js && node /tmp/app/server/pricebook.js
-          id=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/tokens/verify" | node -pe 'JSON.parse(require("fs").readFileSync(0)).result.id')
+          # the storage key: checked at the account's address, else the user's (11 Dec 2026: this project's key is a user key –
+          # the account address answered 400 and the first hourly book was priced but not saved)
+          v=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/tokens/verify" || curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/user/tokens/verify")
+          id=$(printf %s "$v" | node -pe 'JSON.parse(require("fs").readFileSync(0)).result.id')
           export AWS_ACCESS_KEY_ID="$id"
           export AWS_SECRET_ACCESS_KEY=$(printf %s "$CLOUDFLARE_API_TOKEN" | sha256sum | cut -d' ' -f1)
           echo "::add-mask::$AWS_SECRET_ACCESS_KEY"
