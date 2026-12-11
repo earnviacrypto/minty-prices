@@ -109,14 +109,13 @@ jobs:
           SLABS_SAVECHECK: ${{ inputs.savecheck || '0' }}
       - name: App price code for the price book
         id: bookcode
-        # waits for the job key to be allowed to read marty-app (11 Dec 2026: it is not – "Not Found"); until then the price
-        # book runs in marty-app every 2 hours and the watchdog checks the book's age every hour
-        if: always() && vars.BOOK_HERE == '1'
+        # the job key may read marty-app since 11 Dec 2026 15:00 ET (checked: priceaudit data=access)
+        if: always()
         uses: actions/checkout@v4
         with: { repository: earnviacrypto/marty-app, token: '${{ secrets.JOBS_TOKEN }}', path: app, sparse-checkout: "lib\nrenderer\nserver\npackage.json", sparse-checkout-cone-mode: false }
       - name: Price book – every item's final price, decided here (his rule 11 Dec 2026)
         id: book
-        if: always() && vars.BOOK_HERE == '1'
+        if: always()
         # "whatever price adjustments happen have to be on the server side always, and just be fed into the app": every hour,
         # right after the eBay-sales prices, every item Marty copies hold is priced with the app's own price code (marty-app
         # lib/) and the chosen source travels with it (book.json pick); the app shows that price. Moved here from marty-app's
