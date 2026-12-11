@@ -12,6 +12,7 @@ on:
 permissions:
   contents: write
   actions: write # lets the job start its next run itself
+  id-token: write # the price book step: the sync service answers the way back (Marty ID → TCGplayer) only to this workflow on main
 concurrency:
   group: prices
   cancel-in-progress: false
@@ -106,6 +107,29 @@ jobs:
           CARDSIGHT_API_KEY: ${{ secrets.CARDSIGHT_API_KEY }}
           SLABS_PER_RUN: ${{ inputs.slabs_per_run || '25' }}
           SLABS_SAVECHECK: ${{ inputs.savecheck || '0' }}
+      - name: Price book – every item's final price, decided here (his rule 11 Dec 2026)
+        # "whatever price adjustments happen have to be on the server side always, and just be fed into the app": every hour,
+        # right after the eBay-sales prices, every item Marty copies hold is priced with the app's own price code (marty-app
+        # lib/) and the chosen source travels with it (book.json pick); the app shows that price. Moved here from marty-app's
+        # own 6-hourly job so it runs every hour on this project's free runs.
+        if: always()
+        continue-on-error: true
+        run: |
+          rm -rf /tmp/app && git clone -q --depth 1 --filter=blob:none --sparse "https://x-access-token:${JOBS_TOKEN}@github.com/earnviacrypto/marty-app.git" /tmp/app
+          cd /tmp/app && git sparse-checkout set lib renderer server && cd - >/dev/null
+          cp /tmp/app/package.json /tmp/app/server/ 2>/dev/null || true
+          node /tmp/app/server/pricebook-test.js && node /tmp/app/server/pricebook.js
+          id=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/tokens/verify" | node -pe 'JSON.parse(require("fs").readFileSync(0)).result.id')
+          export AWS_ACCESS_KEY_ID="$id"
+          export AWS_SECRET_ACCESS_KEY=$(printf %s "$CLOUDFLARE_API_TOKEN" | sha256sum | cut -d' ' -f1)
+          echo "::add-mask::$AWS_SECRET_ACCESS_KEY"
+          export AWS_DEFAULT_REGION=auto AWS_REQUEST_CHECKSUM_CALCULATION=when_required AWS_RESPONSE_CHECKSUM_VALIDATION=when_required
+          for f in book-state.json book.json; do
+            aws s3 cp "/tmp/app/server/out/$f" "s3://marty-files/prices/$f" --content-type application/json --endpoint-url "https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com" --only-show-errors
+          done
+          echo "book saved: $(wc -c < /tmp/app/server/out/book.json) bytes"
+        env:
+          JOBS_TOKEN: ${{ secrets.JOBS_TOKEN }}
       - name: Price audit (safety net for Minty Support)
         # his OK 9 Dec 2026: after every Prices run, each item's shown price is checked against its own sources; an eBay
         # price resting on 1–2 sales that is half or twice the card's other prices is listed in Minty Support (prices/priceaudit.json)

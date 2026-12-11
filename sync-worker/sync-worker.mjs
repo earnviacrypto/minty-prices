@@ -177,7 +177,7 @@ async function githubJob(tok, repo) {
     const [h, p, sig] = tok.split('.'); if (!sig) return false;
     const dec = x => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(x.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((x.length + 3) % 4)), c => c.charCodeAt(0))));
     const head = dec(h), body = dec(p);
-    if (head.alg !== 'RS256' || body.iss !== 'https://token.actions.githubusercontent.com' || body.aud !== 'marty-sync' || body.repository !== repo || !(body.exp * 1000 > Date.now())) return false;
+    if (head.alg !== 'RS256' || body.iss !== 'https://token.actions.githubusercontent.com' || body.aud !== 'marty-sync' || !(Array.isArray(repo) ? repo.some(r => body.repository === r.repo && (!r.wf || (String(body.job_workflow_ref || '').startsWith(r.wf + '@refs/heads/main') && ['workflow_dispatch', 'schedule', 'push'].includes(body.event_name)))) : body.repository === repo) || !(body.exp * 1000 > Date.now())) return false;
     if (!GH_KEYS || Date.now() - GH_KEYS_AT > 3600e3) { GH_KEYS = (await (await fetch('https://token.actions.githubusercontent.com/.well-known/jwks')).json()).keys || []; GH_KEYS_AT = Date.now(); }
     const jwk = GH_KEYS.find(k => k.kid === head.kid); if (!jwk) return false;
     const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
@@ -197,7 +197,7 @@ const JOBS = [
   ['minty-prices', 'watchdog.yml', '7 3,15 * * *'], ['minty-prices', 'artists.yml', '17 5 * * *'], ['minty-prices', 'hoshino.yml', '37 6 * * *'],
   ['minty-prices', 'vaulted.yml', '41 7 * * *'], ['minty-prices', 'pictures-ct.yml', '43 8 * * *'], ['minty-prices', 'facts.yml', '37 9 * * *'],
   ['minty-prices', 'piccheck.yml', '41 9 * * *'], ['minty-prices', 'martyids.yml', '7 10 * * *'], ['minty-prices', 'pictures-fill.yml', '29 10 * * *'],
-  ['minty-prices', 'renamepics.yml', '27 11 * * *'], ['minty-prices', 'r2history.yml', '13 17 * * *'], ['marty-app', 'pricebook.yml', '17 */6 * * *']
+  ['minty-prices', 'renamepics.yml', '27 11 * * *'], ['minty-prices', 'r2history.yml', '13 17 * * *'], ['marty-app', 'pricebook.yml', '17 3 * * *']
 ];
 // one cron field against a value: *, */n, a,b,c, a-b, n
 const cronField = (f, v) => f.split(',').some(p => { if (p === '*') return true; let m = p.match(/^\*\/(\d+)$/); if (m) return v % +m[1] === 0; m = p.match(/^(\d+)-(\d+)$/); if (m) return v >= +m[1] && v <= +m[2]; return +p === v; });
@@ -264,7 +264,9 @@ export default {
       // checked against GitHub's published keys, and the token must come from earnviacrypto/marty-app.
       if (p === '/v1/ids-back' && m === 'POST') {
         const tok = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
-        if (!(await githubJob(tok, 'earnviacrypto/marty-app'))) return err(403, 'not the price book job');
+        // the price book job: in marty-app, or (11 Dec 2026, hourly, in the public project's free runs) the Prices job's own
+        // workflow on main in minty-prices – never a pull request or another workflow
+        if (!(await githubJob(tok, [{ repo: 'earnviacrypto/marty-app' }, { repo: 'earnviacrypto/minty-prices', wf: 'earnviacrypto/minty-prices/.github/workflows/prices.yml' }]))) return err(403, 'not the price book job');
         const b = await req.json().catch(() => ({}));
         const want = [...new Set((Array.isArray(b.mt) ? b.mt : []).filter(x => /^MT-[0-9A-Z]{6}$/.test(x)))].slice(0, 2000);
         const slots = new Map();
