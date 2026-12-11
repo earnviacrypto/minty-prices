@@ -197,7 +197,7 @@ const JOBS = [
   ['minty-prices', 'watchdog.yml', '7 * * * *'], ['minty-prices', 'artists.yml', '17 5 * * *'], ['minty-prices', 'hoshino.yml', '37 6 * * *'],
   ['minty-prices', 'vaulted.yml', '41 7 * * *'], ['minty-prices', 'pictures-ct.yml', '43 8 * * *'], ['minty-prices', 'facts.yml', '37 9 * * *'],
   ['minty-prices', 'piccheck.yml', '41 9 * * *'], ['minty-prices', 'martyids.yml', '7 10 * * *'], ['minty-prices', 'pictures-fill.yml', '29 10 * * *'],
-  ['minty-prices', 'renamepics.yml', '27 11 * * *'], ['minty-prices', 'r2history.yml', '13 17 * * *'], ['marty-app', 'pricebook.yml', '17 3 * * *']
+  ['minty-prices', 'renamepics.yml', '27 11 * * *'], ['minty-prices', 'r2history.yml', '13 17 * * *'], ['marty-app', 'pricebook.yml', '17 */2 * * *']
 ];
 // one cron field against a value: *, */n, a,b,c, a-b, n
 const cronField = (f, v) => f.split(',').some(p => { if (p === '*') return true; let m = p.match(/^\*\/(\d+)$/); if (m) return v % +m[1] === 0; m = p.match(/^(\d+)-(\d+)$/); if (m) return v >= +m[1] && v <= +m[2]; return +p === v; });
