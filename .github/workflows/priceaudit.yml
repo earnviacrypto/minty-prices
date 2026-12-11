@@ -28,8 +28,9 @@ jobs:
         env: { Q: '${{ inputs.titles }}' }
         run: |
           rm -rf /tmp/app && mv app /tmp/app
-          DIRECT=0 timeout 300 node .github/searchtime.js || echo "through the server: did not finish in 5 minutes"
-          DIRECT=1 timeout 300 node .github/searchtime.js || echo "direct: did not finish in 5 minutes"
+          curl -sfL -o /tmp/searchtime.js "https://raw.githubusercontent.com/earnviacrypto/minty-prices/${{ github.sha }}/.github/searchtime.js"
+          DIRECT=0 timeout 300 node /tmp/searchtime.js || echo "through the server: did not finish in 5 minutes"
+          DIRECT=1 timeout 300 node /tmp/searchtime.js || echo "direct: did not finish in 5 minutes"
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Price files and item lists
