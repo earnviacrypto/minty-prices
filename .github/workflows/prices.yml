@@ -124,6 +124,12 @@ jobs:
         run: |
           rm -rf /tmp/app && mv app /tmp/app
           node /tmp/app/server/pricebook-test.js && node /tmp/app/server/pricebook.js
+          # the saved key and account are read the way the job code reads them (build/gh.js keyOf: a "Bearer …" line or the key with
+          # its spaces and line ends removed) – 11 Dec 2026 22:21: both checks answered 400 with the key as saved, so the book was
+          # priced and not saved
+          clean() { node -e 'const s=process.argv[1]||"";const m=s.match(/Bearer\s+([A-Za-z0-9_.-]+)/);process.stdout.write(m?m[1]:s.replace(/\s+/g,""))' "$1"; }
+          CLOUDFLARE_API_TOKEN=$(clean "$CLOUDFLARE_API_TOKEN"); CLOUDFLARE_ACCOUNT_ID=$(clean "$CLOUDFLARE_ACCOUNT_ID")
+          echo "::add-mask::$CLOUDFLARE_API_TOKEN"
           # the storage key: checked at the account's address, else the user's (11 Dec 2026: this project's key is a user key –
           # the account address answered 400 and the first hourly book was priced but not saved)
           v=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/tokens/verify" || curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/user/tokens/verify")
