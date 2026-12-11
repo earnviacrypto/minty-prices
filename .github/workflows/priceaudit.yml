@@ -28,6 +28,7 @@ jobs:
           ls -la
           node ../jobs/build/priceaudit.js .
           node ../jobs/build/salescheck.js . || true
+          node ../jobs/build/pricesim.js . || true
       - name: Sales, title by title
         if: ${{ inputs.titles != '' }}
         env:
