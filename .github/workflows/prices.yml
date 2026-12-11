@@ -136,6 +136,10 @@ jobs:
             aws s3 cp "/tmp/app/server/out/$f" "s3://marty-files/prices/$f" --content-type application/json --endpoint-url "https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com" --only-show-errors
           done
           if [ -d /tmp/app/server/out/sets ]; then aws s3 cp /tmp/app/server/out/sets "s3://marty-files/prices/sets/" --recursive --content-type application/json --endpoint-url "https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com" --only-show-errors; echo "set pages: $(ls /tmp/app/server/out/sets | wc -l)"; fi
+          # 11 Dec 2026: the app reads these under /m/prices/ (M_FILES) – they were only saved under /prices/, so Pyxis and the
+          # server set pages never reached the app. Both places, every run.
+          aws s3 cp "/tmp/app/server/out/graders.json" "s3://marty-files/m/prices/graders.json" --content-type application/json --endpoint-url "https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com" --only-show-errors
+          if [ -d /tmp/app/server/out/sets ]; then aws s3 cp /tmp/app/server/out/sets "s3://marty-files/m/prices/sets/" --recursive --content-type application/json --endpoint-url "https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com" --only-show-errors; fi
           echo "book saved: $(wc -c < /tmp/app/server/out/book.json) bytes"
         env:
           JOBS_TOKEN: ${{ secrets.JOBS_TOKEN }}
