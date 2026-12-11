@@ -16,6 +16,10 @@ jobs:
       - name: Job code (private project)
         uses: actions/checkout@v4
         with: { repository: earnviacrypto/minty-jobs, token: '${{ secrets.JOBS_TOKEN }}', path: jobs }
+      - name: Can the job key read marty-app? (fails loudly if not – 11 Dec 2026)
+        if: inputs.data == 'access'
+        uses: actions/checkout@v4
+        with: { repository: earnviacrypto/marty-app, token: '${{ secrets.JOBS_TOKEN }}', path: app, sparse-checkout: lib }
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Price files and item lists
