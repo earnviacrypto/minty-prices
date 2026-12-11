@@ -132,7 +132,7 @@ jobs:
           export AWS_SECRET_ACCESS_KEY=$(printf %s "$CLOUDFLARE_API_TOKEN" | sha256sum | cut -d' ' -f1)
           echo "::add-mask::$AWS_SECRET_ACCESS_KEY"
           export AWS_DEFAULT_REGION=auto AWS_REQUEST_CHECKSUM_CALCULATION=when_required AWS_RESPONSE_CHECKSUM_VALIDATION=when_required
-          for f in book-state.json book.json; do
+          for f in book-state.json book.json graders.json; do
             aws s3 cp "/tmp/app/server/out/$f" "s3://marty-files/prices/$f" --content-type application/json --endpoint-url "https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com" --only-show-errors
           done
           if [ -d /tmp/app/server/out/sets ]; then aws s3 cp /tmp/app/server/out/sets "s3://marty-files/prices/sets/" --recursive --content-type application/json --endpoint-url "https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com" --only-show-errors; echo "set pages: $(ls /tmp/app/server/out/sets | wc -l)"; fi
