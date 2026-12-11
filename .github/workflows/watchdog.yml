@@ -7,7 +7,10 @@ name: Watchdog
 # in the private job code.
 on:
   workflow_dispatch:
-  # started on time by our server's timer (sync-worker JOBS), not GitHub's schedule
+  # started every hour by our server's timer (sync-worker JOBS); GitHub's own schedule is a second, independent path, so the
+  # watchdog still runs if the timer itself stops (11 Dec 2026)
+  schedule:
+    - cron: '37 */2 * * *'
 permissions:
   contents: write
   actions: write
@@ -39,3 +42,4 @@ jobs:
         run: node build/watchdog.js
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APP_TOKEN: ${{ secrets.JOBS_TOKEN }} # reads marty-app's job runs (price book backup, installer builds)

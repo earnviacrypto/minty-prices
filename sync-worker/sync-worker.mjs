@@ -194,7 +194,7 @@ async function githubJob(tok, repo) {
 const JOBS = [
   ['minty-prices', 'prices.yml', '17 * * * *'], ['minty-prices', 'mpublish.yml', '52 * * * *'], ['minty-prices', 'picwant.yml', '41 * * * *'],
   ['minty-prices', 'picmirror.yml', '23 */6 * * *'], ['minty-prices', 'storecheck.yml', '41 */3 * * *'], ['minty-prices', 'valuesites.yml', '13 3,15 * * *'],
-  ['minty-prices', 'watchdog.yml', '7 3,15 * * *'], ['minty-prices', 'artists.yml', '17 5 * * *'], ['minty-prices', 'hoshino.yml', '37 6 * * *'],
+  ['minty-prices', 'watchdog.yml', '7 * * * *'], ['minty-prices', 'artists.yml', '17 5 * * *'], ['minty-prices', 'hoshino.yml', '37 6 * * *'],
   ['minty-prices', 'vaulted.yml', '41 7 * * *'], ['minty-prices', 'pictures-ct.yml', '43 8 * * *'], ['minty-prices', 'facts.yml', '37 9 * * *'],
   ['minty-prices', 'piccheck.yml', '41 9 * * *'], ['minty-prices', 'martyids.yml', '7 10 * * *'], ['minty-prices', 'pictures-fill.yml', '29 10 * * *'],
   ['minty-prices', 'renamepics.yml', '27 11 * * *'], ['minty-prices', 'r2history.yml', '13 17 * * *'], ['marty-app', 'pricebook.yml', '17 3 * * *']
