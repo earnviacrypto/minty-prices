@@ -29,6 +29,7 @@ jobs:
           node ../jobs/build/priceaudit.js .
           node ../jobs/build/salescheck.js . || true
           node ../jobs/build/pricesim.js . || true
+          CLOUDFLARE_API_TOKEN='${{ secrets.CLOUDFLARE_API_TOKEN }}' CLOUDFLARE_ACCOUNT_ID='${{ secrets.CLOUDFLARE_ACCOUNT_ID }}' GITHUB_TOKEN='${{ secrets.GITHUB_TOKEN }}' GITHUB_REPOSITORY='${{ github.repository }}' node ../jobs/build/wrongsales.js . || true
       - name: Sales, title by title
         if: ${{ inputs.titles != '' }}
         env:
