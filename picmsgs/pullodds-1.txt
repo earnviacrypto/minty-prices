@@ -1,0 +1,15 @@
+EXTENSIVE RESEARCH EXECUTION PROTOCOL – effort: High
+
+Task: pull rates (odds per booster pack) for every English Pokémon TCG expansion of the Scarlet & Violet and Mega Evolution eras, from Scarlet & Violet base set to the newest set released.
+
+For each set I need, per rarity that appears in the set's booster packs (Double Rare, Ultra Rare, Illustration Rare, Special Illustration Rare, Hyper Rare, ACE SPEC Rare, Shiny Rare, Shiny Ultra Rare, Mega Hyper Rare, Black/White Rare… whatever the set has):
+- the odds per pack as "1 in N packs" (N with one decimal);
+- how many different cards of that rarity the set has (from the set's official card list, Bulbapedia or Serebii);
+and for the set:
+- what the odds are based on (e.g. TCGplayer's count of 8,000 packs; a community count of 3,500 packs), with the sample size;
+- how many packs a booster box of that set holds (36 for most; say if the set has no booster box).
+
+Rules: two independent sources for every pull rate (for example TCGplayer's pull-rate article and a community or shop count; PokeBeach reporting on TCGplayer counts as TCGplayer, not a second source). If the two sources differ by more than 15%, give both and write DISAGREE. Write UNPROVEN where you have only one source. Do not estimate or calculate odds yourself; only report published numbers. Card counts per rarity must come from the official card list or Bulbapedia/Serebii.
+
+Reply with ONE table only:
+| set | rarity | 1 in N packs | cards of this rarity | source 1 (URL) | source 2 (URL) | sample size | packs per booster box |
