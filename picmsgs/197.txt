@@ -1,0 +1,57 @@
+EXTENSIVE RESEARCH EXECUTION PROTOCOL – effort: High
+
+Task: find a clean picture of the FRONT of each Digimon Card Game card below. Batch 1 of 2 for this game.
+
+For each card I need a picture that:
+- shows the whole card, edge to edge, straight (not tilted, not photographed at an angle);
+- has nothing around it: no grading slab, toploader or sleeve, no hand, no table or background, no watermark;
+- is the exact card listed: same set, same card number, same version (holo/reverse/foil, stamp, alternate art, 1st edition, language as stated);
+- is a direct link to the image file itself (ends in .jpg / .jpeg / .png / .webp, or an image server address that opens the picture alone), at least 400 pixels on the short side;
+- comes from a free, publicly reachable page (no login, no paywall).
+
+Do NOT use archives.bulbagarden.net or tcgsentry.com (one refuses downloads, the other only enlarges small pictures); the picture must be sharp at its real size, not a small picture enlarged. Search widely: official card databases, game wikis and fan databases, card database and deck-builder sites, collector sites, shop and marketplace listings with scanner photos. Open each image to confirm it meets every rule above before you list it. If you cannot find one that meets every rule, write NONE for that card – do not send a picture that breaks a rule.
+
+Reply with ONE table only, one row per card, in this order, with these columns:
+# | id | image_url | page_url (the page the image is on) | size (px)
+
+Cards (set – name – card number – [id]):
+1. Battle of Omni Pre-Release Cards – Tsumemon – BT5-005 U  [id: MT-6AF66A]
+2. Xros Encounter – Bloomlordmon (Tamer's Evolution Box -Rise of Digimon-) – BT10-057 SR  [id: MT-VF81F2]
+3. Animal Colosseum – Leviamon (Tamer's Evolution Box -Rise of Digimon-) – EX5-063 SR  [id: MT-D5KXHK]
+4. Ignition of X Release Event Cards – Andromon – BT27-063 U  [id: MT-EC472S]
+5. Release Special Booster 2.5 Celebration Event Cards – Ryudamon – BT20-010 U  [id: MT-C64X8J]
+6. Ignition of X Release Event Cards – Akihiro Kurata – BT27-098 U  [id: MT-21DXAS]
+7. Starter Deck 14: Beelzemon Advanced Deck Set Pre-Release Cards – Ai & Mako – ST14-11 R  [id: MT-YG2Q1W]
+8. Timeless Bonds Release Event Cards – Toya Kuga – BT26-087 U  [id: MT-GK5DZZ]
+9. Release Special Booster 2.5 Celebration Event Cards – The Last Guardian – BT20-100 U  [id: MT-GB1B11]
+10. Ignition of X Release Event Cards – Gizmon: XT – BT27-079 U  [id: MT-RR2TE3]
+11. Ignition of X Release Event Cards – Makoto Kuonji – BT27-097 U  [id: MT-RDCG51]
+12. Double Diamond Pre-Release Cards – Menoa Bellucci – BT6-092 R  [id: MT-V054QE]
+13. Battle of Omni Pre-Release Cards – Catastrophe Cannon – BT5-104 R  [id: MT-F3KCQZ]
+14. Revision Pack Cards – Growlmon – EX3-057 C  [id: MT-SMEK3B]
+15. X Record – DeathXmon (Tamer's Evolution Box -Rise of Digimon-) – BT9-112 SEC  [id: MT-5JGWG0]
+16. Double Diamond Pre-Release Cards – Sistermon Ciel – BT6-084 R  [id: MT-2F0EPG]
+17. Double Diamond – Tsunomon (Box Topper) – BT6-006 U  [id: MT-1A45GK]
+18. Timeless Bonds Release Event Cards – Lilamon – BT26-044 U  [id: MT-0G63P1]
+19. Double Diamond Pre-Release Cards – Tsunomon – BT6-006 U  [id: MT-26AR87]
+20. Release Special Booster 2.5 Celebration Event Cards – Varodurumon – BT20-043 U  [id: MT-YCMA6Z]
+21. Timeless Bonds Release Event Cards – Giromon – BT26-055 U  [id: MT-XYMTWH]
+22. Great Legend – Kari Kamiya (Box Topper) – BT4-097 R  [id: MT-94R9FS]
+23. Release Special Booster 1.0 – Keramon - BT2-053 (Winner Pack Next Adventure) – BT2-053 R  [id: MT-FAV1Y4]
+24. Ignition of X Release Event Cards – Liollmon – BT27-045 U  [id: MT-V8GG6G]
+25. Digimon LIBERATOR – Hexeblaumon (Tamer's Evolution Box -Rise of Digimon-) – EX7-023 SR  [id: MT-FE0ZSQ]
+26. Infernal Ascension – Cherubimon ACE (Tamer's Evolution Box -Rise of Digimon-) – EX6-035 SR  [id: MT-WRFAJ4]
+27. Classic Collection – Win Rate: 60%! (Tamer's Evolution Box 2) – EX1-071 R  [id: MT-NJZG8Z]
+28. Timeless Bonds Release Event Cards – Okuwamon – BT26-042 U  [id: MT-7JMX76]
+29. Ignition of X Release Event Cards – LoaderLeomon – BT27-051 U  [id: MT-YS211P]
+30. Release Special Booster 2.5 Celebration Event Cards – Liollmon - BT20-030 – BT20-030 U  [id: MT-DTHY00]
+31. Xros Encounter – Jesmon GX (Tamer's Evolution Box -Rise of Digimon-) – BT10-112 SEC  [id: MT-GV9TD0]
+32. Release Special Booster 2.5 Celebration Event Cards – Espimon – BT20-046 U  [id: MT-PV04A9]
+33. Ignition of X Release Event Cards – ScourgeChiropmon – BT27-080 U  [id: MT-VHHE5M]
+34. Battle of Omni Pre-Release Cards – Arata Sanada – BT5-090 R  [id: MT-H4F15J]
+35. Timeless Bonds Release Event Cards – Andromon – BT26-054 U  [id: MT-NDS4XF]
+36. Timeless Bonds Release Event Cards – Cherubimon – BT26-078 R  [id: MT-TZ3MGP]
+37. Release Special Booster 2.5 Celebration Event Cards – JaegerDorulumon – BT19-038 R  [id: MT-KWZTCC]
+38. Release Special Booster 2.5 Celebration Event Cards – Gankoomon (X Antibody) – BT20-059 R  [id: MT-Y3721T]
+39. Time Stranger Release Event Cards – Rapidmon (Winner) – ST17-06 SR  [id: MT-S449TA]
+40. Battle of Omni Pre-Release Cards – BanchoLillymon – BT5-055 U  [id: MT-BJY0YX]
