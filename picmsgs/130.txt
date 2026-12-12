@@ -1,0 +1,57 @@
+EXTENSIVE RESEARCH EXECUTION PROTOCOL – effort: High
+
+Task: find a clean picture of the FRONT of each Magic: The Gathering card below. Batch 1 of 3 for this game.
+
+For each card I need a picture that:
+- shows the whole card, edge to edge, straight (not tilted, not photographed at an angle);
+- has nothing around it: no grading slab, toploader or sleeve, no hand, no table or background, no watermark;
+- is the exact card listed: same set, same card number, same version (holo/reverse/foil, stamp, alternate art, 1st edition, language as stated);
+- is a direct link to the image file itself (ends in .jpg / .jpeg / .png / .webp, or an image server address that opens the picture alone), at least 400 pixels on the short side;
+- comes from a free, publicly reachable page (no login, no paywall).
+
+Do NOT use archives.bulbagarden.net or tcgsentry.com (one refuses downloads, the other only enlarges small pictures); the picture must be sharp at its real size, not a small picture enlarged. Search widely: official card databases, game wikis and fan databases, card database and deck-builder sites, collector sites, shop and marketplace listings with scanner photos. Open each image to confirm it meets every rule above before you list it. If you cannot find one that meets every rule, write NONE for that card – do not send a picture that breaks a rule.
+
+Reply with ONE table only, one row per card, in this order, with these columns:
+# | id | image_url | page_url (the page the image is on) | size (px)
+
+Cards (set – name – card number – [id]):
+1. Game Day & Store Championship Promos – Moonshaker Cavalry (Winner) – 17  [id: MT-MKN1PT]
+2. Game Day & Store Championship Promos – Thalia and The Gitrog Monster (Winner) – 12  [id: MT-5K0VEP]
+3. Un-Known Event Playtest Cards – New Magic Game Plan  [id: MT-D63XXT]
+4. Art Series: Adventures in the Forgotten Realms – Drizzt Do'Urden Art Card (Gold-Stamped Signature) – 52  [id: MT-HWSHJQ]
+5. Game Day & Store Championship Promos – Vengevine (Winner) – 26  [id: MT-JH93G2]
+6. Game Day & Store Championship Promos – Lier, Disciple of the Drowned (Winner) – 20  [id: MT-NCEYFJ]
+7. Secret Lair Drop Series – Burnt Offering (Rainbow Foil) – 7047  [id: MT-CW15E6]
+8. Art Series: Adventures in the Forgotten Realms – Gelatinous Cube Art Card (Gold-Stamped Signature) – 7  [id: MT-FPW7AC]
+9. Art Series: Adventures in the Forgotten Realms – Blue Dragon Art Card (Gold-Stamped Signature) – 73  [id: MT-KNRH2Y]
+10. Art Series: Innistrad: Crimson Vow – Sorin the Mirthless (2/81) Art Card (Gold-Stamped Signature) – 2  [id: MT-2AAGMM]
+11. Game Day & Store Championship Promos – Transcendent Message (Top 8) – 16  [id: MT-1KD8TV]
+12. Art Series: Strixhaven – Infuriate Art Card (Gold-Stamped Signature) – 75  [id: MT-D5ZQQ5]
+13. Double Masters – Treasure // Wurm (029) Double-Sided Token – 27 // 29  [id: MT-6NBHEZ]
+14. Game Day & Store Championship Promos – Memory Deluge (Top 8) – 8  [id: MT-SN13CQ]
+15. Art Series: Kamigawa: Neon Dynasty – Satoru Umezawa Art Card (73/81) (Gold-Stamped Signature) – 73  [id: MT-EM0F11]
+16. Art Series: Adventures in the Forgotten Realms – Owlbear Art Card (Gold-Stamped Signature) – 15  [id: MT-JB43PW]
+17. Game Day & Store Championship Promos – Dark Petition (Top 8) – 19  [id: MT-V05R1S]
+18. Art Series: Zendikar Rising – Forest Art Card (21/81) (Gold-Stamped Signature) – 21  [id: MT-HR8RQK]
+19. Art Series: Adventures in the Forgotten Realms – Fly Art Card (Gold-Stamped Signature) – 56  [id: MT-R7WYDC]
+20. Oversize Cards – Llanowar Elves (9th Edition) – 253  [id: MT-S42WDA]
+21. Double Masters – Wolf // Wurm (030) Double-Sided Token – 19 // 30  [id: MT-RG1Z5T]
+22. Core Set 2021 – Dog // Weird Double-Sided Token – 19 // 13  [id: MT-9Z619Q]
+23. Art Series: Adventures in the Forgotten Realms – Tiamat Art Card (Gold-Stamped Signature) – 26  [id: MT-YRGDCD]
+24. Core Set 2021 – Cat (020) // Dog Double-Sided Token – 20 // 19  [id: MT-SJA1T6]
+25. Commander Legends – Angel // Spirit Double-Sided Token – 1 // 3  [id: MT-KGD2B4]
+26. Art Series: Adventures in the Forgotten Realms – Bag of Holding Art Card (Gold-Stamped Signature) – 44  [id: MT-17W9CX]
+27. Streets of New Capenna – Cat // Dog Double-Sided Token – 9 // 10  [id: MT-5J7TCN]
+28. Art Series: Strixhaven – Time Warp Art Card (Gold-Stamped Signature) – 69  [id: MT-8TY8CA]
+29. Art Series: Kamigawa: Neon Dynasty – Mountain (299) Art Card (Gold-Stamped Signature) – 78  [id: MT-RWK74K]
+30. Innistrad: Crimson Vow – Insect // Slug Double-Sided Token – 13 // 6  [id: MT-PHXMZC]
+31. Art Series: Adventures in the Forgotten Realms – Drider Art Card (Gold-Stamped Signature) – 17  [id: MT-2MR4FS]
+32. Universes Beyond: Warhammer 40,000 – Astartes Warrior (001) // Clue Double-Sided Token (Surge Foil) – 1 // 21  [id: MT-9MG171]
+33. Innistrad: Crimson Vow – Blood // Slug Double-Sided Token – 17 // 6  [id: MT-5BGWY4]
+34. Art Series: Adventures in the Forgotten Realms – Kobold Art Card (Gold-Stamped Signature) – 22  [id: MT-W9X5ND]
+35. Outlaws of Thunder Junction – Treasure // Construct Double-Sided Token – 18 // 3  [id: MT-0WDJFD]
+36. Art Series: Strixhaven – Lightning Bolt Art Card (Gold-Stamped Signature) – 76  [id: MT-9ZQH9A]
+37. Art Series: Adventures in the Forgotten Realms – Mountain (62/81) Art Card (Gold-Stamped Signature) – 62  [id: MT-M8NN0H]
+38. Double Masters 2022 – Emblem - Wrenn and Six // Monk Double-Sided Token – 24 // 6  [id: MT-M22FFE]
+39. Art Series: The Brothers' War – Mox Amber Art Card (Gold-Stamped Signature) – 68  [id: MT-XNT3GJ]
+40. Universes Beyond: Warhammer 40,000 – Astartes Warrior (001) // Cherubael Double-Sided Token (Surge Foil) – 1 // 13  [id: MT-JR6MT9]

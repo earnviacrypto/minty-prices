@@ -1,0 +1,41 @@
+EXTENSIVE RESEARCH EXECUTION PROTOCOL – effort: High
+
+Task: find a clean product picture of the FRONT of each sealed Pokémon (Japanese) product below (booster boxes, packs, decks, tins, collections, displays). Batch 1 of 1 for this game.
+
+For each product I need a picture that:
+- is a stock-style product image: the whole product, straight, on a plain or transparent background (official product images are best; a straight shop photo on white is fine);
+- is the exact product listed (same set, same edition and language, same box/pack/deck type);
+- has no hand, no shelf, no price sticker, no watermark;
+- is a direct link to the image file itself (ends in .jpg / .jpeg / .png / .webp, or an image server address that opens the picture alone), at least 400 pixels on the short side;
+- comes from a free, publicly reachable page (no login, no paywall).
+
+Do NOT use archives.bulbagarden.net or tcgsentry.com (one refuses downloads, the other only enlarges small pictures); the picture must be sharp at its real size, not a small picture enlarged. Search widely: official product pages, game wikis (e.g. Bulbapedia, MTG wiki), distributor and shop product pages, collector sites. Open each image to confirm it meets every rule above before you list it. If you cannot find one that meets every rule, write NONE for that product – do not send a picture that breaks a rule.
+
+Reply with ONE table only, one row per product, in this order, with these columns:
+# | id | image_url | page_url (the page the image is on) | size (px)
+
+Products (set – product name – [id]):
+1. SV: Venusaur, Charizard & Blastoise Special Deck Set – Venusaur, Charizard & Blastoise Special Deck Set ex  [id: MT-9497D7]
+2. SV11B: Black Bolt – Black Bolt Deluxe Booster Box  [id: MT-CAZHVN]
+3. S10a: Dark Phantasma – Dark Phantasma Booster Box  [id: MT-JTJ711]
+4. S12a: VSTAR Universe – VSTAR Universe Booster Box  [id: MT-WWKRA9]
+5. SV11W: White Flare – White Flare Deluxe Booster Box  [id: MT-EDRM4X]
+6. S4a: Shiny Star V – Shiny Star V Booster Box  [id: MT-XAQ8RY]
+7. S10b: Pokemon GO – Pokemon GO Booster Box  [id: MT-QD7C3F]
+8. SV8: Super Electric Breaker – Super Electric Breaker Booster Box  [id: MT-DEFTTN]
+9. M2: Inferno X – Inferno X Booster Box  [id: MT-7HZ4V3]
+10. S11a: Incandescent Arcana – Incandescent Arcana Booster Box  [id: MT-JC0P8M]
+11. SV8a: Terastal Fest ex – Terastal Fest ex Booster Box  [id: MT-6W7AJY]
+12. SV7a: Paradise Dragona – Paradise Dragona Booster Box  [id: MT-V18RQ5]
+13. SV9: Battle Partners – Collection File Set N  [id: MT-FXFQ9T]
+14. Quick Starter Gift Set (Red Deck) – Hitmonchan  [id: MT-G2NFT5]
+15. SVN: Battle Partners Deck Build Box – Battle Partners Deck Build Box  [id: MT-7T8SAB]
+16. SV11B: Black Bolt – Black Bolt Deluxe Booster Pack  [id: MT-CJYN6R]
+17. SV9: Battle Partners – Collection File Set Lillie  [id: MT-GT3XBE]
+18. SV11W: White Flare – White Flare Deluxe Booster Pack  [id: MT-GYXCDB]
+19. MBG: MEGA Starter Set Mega Gengar ex – Starter Set MEGA Mega Gengar ex  [id: MT-MJYNJ0]
+20. MBD: MEGA Starter Set Mega Diancie ex – MEGA Starter Set Mega Diancie ex  [id: MT-ZSW6GZ]
+21. Quick Starter Gift Set (Red Deck) – Magnemite  [id: MT-XHHHGX]
+22. SV11B: Black Bolt – Black Bolt Booster Pack  [id: MT-N971GZ]
+23. SV11W: White Flare – White Flare Booster Pack  [id: MT-793YKC]
+24. SV8: Super Electric Breaker – Super Electric Breaker Booster Pack  [id: MT-40V4XA]
