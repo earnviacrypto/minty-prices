@@ -1,0 +1,13 @@
+EXTENSIVE RESEARCH EXECUTION PROTOCOL – effort: High
+
+Task: published pull rates (odds per booster pack) for trading card games OTHER than Pokémon – every English set of the last three years for: One Piece Card Game, Disney Lorcana, Magic: The Gathering (Play Boosters and Collector Boosters separately), Yu-Gi-Oh!, Dragon Ball Super Fusion World, Star Wars: Unlimited, Flesh and Blood, Digimon Card Game, Union Arena, Gundam Card Game, Riftbound (League of Legends), Sorcery: Contested Realm, Weiss Schwarz, Grand Archive, Final Fantasy TCG, Cardfight!! Vanguard.
+
+For each set and pack type, per rarity or special treatment (e.g. One Piece: Alternate Art, Manga, SP, Leader parallel; Lorcana: Enchanted, Epic, Iconic; Magic: Serialized, Borderless, Showcase, Special Guest; Star Wars: Hyperspace, Showcase; Fusion World: SCR, God Rare):
+- the odds per pack as "1 in N packs" (one decimal); if the publisher gives odds per box or per case, give that and say so;
+- how many different cards of that rarity/treatment the set has (official card list);
+and for the set: what the odds are based on (publisher's official statement, or a count of N packs), and how many packs a booster box holds.
+
+Rules: publisher-stated odds count as a source on their own (Wizards of the Coast's Collecting articles, Ravensburger, Bandai, Fantasy Flight, Legend Story Studios, Riot all publish some). Otherwise two independent sources for every figure; if they differ by more than 15%, give both and write DISAGREE; one source only: UNPROVEN. Never estimate or calculate odds yourself. Work game by game; do as many sets as you can reach and say where you stopped.
+
+Reply with ONE table only:
+| game | set | pack type | rarity / treatment | 1 in N packs | cards of it | source 1 (URL) | source 2 (URL or "publisher") | based on | packs per booster box |
