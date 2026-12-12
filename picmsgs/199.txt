@@ -1,0 +1,57 @@
+EXTENSIVE RESEARCH EXECUTION PROTOCOL – effort: High
+
+Task: find a clean picture of the FRONT of each One Piece Card Game card below. Batch 1 of 2 for this game.
+
+For each card I need a picture that:
+- shows the whole card, edge to edge, straight (not tilted, not photographed at an angle);
+- has nothing around it: no grading slab, toploader or sleeve, no hand, no table or background, no watermark;
+- is the exact card listed: same set, same card number, same version (holo/reverse/foil, stamp, alternate art, 1st edition, language as stated);
+- is a direct link to the image file itself (ends in .jpg / .jpeg / .png / .webp, or an image server address that opens the picture alone), at least 400 pixels on the short side;
+- comes from a free, publicly reachable page (no login, no paywall).
+
+Do NOT use archives.bulbagarden.net or tcgsentry.com (one refuses downloads, the other only enlarges small pictures); the picture must be sharp at its real size, not a small picture enlarged. Search widely: official card databases, game wikis and fan databases, card database and deck-builder sites, collector sites, shop and marketplace listings with scanner photos. Open each image to confirm it meets every rule above before you list it. If you cannot find one that meets every rule, write NONE for that card – do not send a picture that breaks a rule.
+
+Reply with ONE table only, one row per card, in this order, with these columns:
+# | id | image_url | page_url (the page the image is on) | size (px)
+
+Cards (set – name – card number – [id]):
+1. OP16: The Time of Battle Release Event Cards – Sengoku (066) – OP16-066  [id: MT-67QYH7]
+2. OP18: The Dominance of God Release Event Cards – Van Augur – OP18-080  [id: MT-SR9GAX]
+3. OP01: Romance Dawn – Alvida (Box Topper) – OP01-064  [id: MT-M50Q6K]
+4. OP18: The Dominance of God Release Event Cards – Mr.9 & Ms.Wednesday – OP18-055  [id: MT-Y5342J]
+5. OP16: The Time of Battle Release Event Cards – Bunkov – OP16-025  [id: MT-308TK7]
+6. OP02: Paramount War – Donquixote Rosinante (Box Topper) – OP02-108  [id: MT-SYQWM5]
+7. OP16: The Time of Battle Release Event Cards – Miss Olive – OP16-050  [id: MT-WC3ETF]
+8. OP16: The Time of Battle Release Event Cards – Gum-Gum Twin Jet Pistol – OP16-039  [id: MT-0F0EEH]
+9. OP16: The Time of Battle Release Event Cards – Usopp – OP16-043  [id: MT-DPEE4C]
+10. OP16: The Time of Battle Release Event Cards – Roronoa Zoro (053) – OP16-053  [id: MT-TZZ8K9]
+11. One Piece Promotion Cards – Benn.Beckman (Illustration Box Vol.10) – OP16-012  [id: MT-5CP6D3]
+12. OP18: The Dominance of God Release Event Cards – Accelegator – OP18-043  [id: MT-K61SD1]
+13. OP18: The Dominance of God Release Event Cards – Let's Go, Karoo!! – OP18-018  [id: MT-YGG4QF]
+14. OP16: The Time of Battle – DON!! Card (Double Pack Set Vol. 11) (Luffy and Ace)  [id: MT-QBN5TV]
+15. OP18: The Dominance of God Release Event Cards – Mr.8 & Ms. Monday – OP18-054  [id: MT-X9ZZKN]
+16. OP16: The Time of Battle Release Event Cards – Portgas.D.Ace (094) – OP16-094  [id: MT-EFP8GV]
+17. OP18: The Dominance of God Release Event Cards – White Hobby Horse 1 – OP18-077  [id: MT-XKRW6P]
+18. OP16: The Time of Battle Release Event Cards – We'll Change This Mission from Sneaky to Flashy! – OP16-059  [id: MT-TSME2A]
+19. OP18: The Dominance of God Release Event Cards – Pincers – OP18-012  [id: MT-16C7JE]
+20. OP18: The Dominance of God Release Event Cards – Buggy – OP18-032  [id: MT-MJ1KDQ]
+21. OP16: The Time of Battle Release Event Cards – Roronoa Zoro (035) – OP16-035  [id: MT-CQP2NV]
+22. OP18: The Dominance of God Release Event Cards – Brook – OP18-090  [id: MT-R0QKB5]
+23. OP02: Paramount War – Tashigi (Box Topper) – OP02-105  [id: MT-WV8RKG]
+24. OP18: The Dominance of God Release Event Cards – Jerry – OP18-102  [id: MT-DKSZ86]
+25. OP01: Romance Dawn – Cavendish (Box Topper) – OP01-008  [id: MT-M6P9C5]
+26. OP16: The Time of Battle Release Event Cards – Buggy (031) – OP16-031  [id: MT-MHTAFY]
+27. OP01: Romance Dawn – Inuarashi (Box Topper) – OP01-034  [id: MT-C21Z61]
+28. OP01: Romance Dawn – Nekomamushi (Box Topper) – OP01-048  [id: MT-WKD92R]
+29. OP18: The Dominance of God Release Event Cards – Koza – OP18-006  [id: MT-23D9BE]
+30. OP18: The Dominance of God Release Event Cards – Banban – OP18-033  [id: MT-9R68PR]
+31. OP18: The Dominance of God Release Event Cards – Yokozuna – OP18-037  [id: MT-62VVTM]
+32. OP18: The Dominance of God Release Event Cards – Oars – OP18-081  [id: MT-ZZ88JF]
+33. OP18: The Dominance of God Release Event Cards – Igaram – OP18-002  [id: MT-ER80M7]
+34. One Piece Demo Deck Cards – Brook – ST01-011  [id: MT-A65N7H]
+35. OP18: The Dominance of God Release Event Cards – Kiwi & Mozu – OP18-063  [id: MT-QZ8V8E]
+36. OP02: Paramount War – Kouzuki Toki (Box Topper) – OP02-031  [id: MT-BHDFX3]
+37. OP18: The Dominance of God Release Event Cards – Roronoa Zoro (017) – OP18-017  [id: MT-GKW4DZ]
+38. OP18: The Dominance of God Release Event Cards – Portgas.D.Ace – OP18-014  [id: MT-2R8E76]
+39. OP18: The Dominance of God Release Event Cards – Yamakaji – OP18-112  [id: MT-2CAK7A]
+40. OP18: The Dominance of God Release Event Cards – Funkfreed – OP18-108  [id: MT-N8TDRF]
