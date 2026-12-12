@@ -1,0 +1,36 @@
+EXTENSIVE RESEARCH EXECUTION PROTOCOL – effort: High
+
+Task: find a clean product picture of the FRONT of each sealed Union Arena product below (booster boxes, packs, decks, tins, collections, displays). Batch 1 of 1 for this game.
+
+For each product I need a picture that:
+- is a stock-style product image: the whole product, straight, on a plain or transparent background (official product images are best; a straight shop photo on white is fine);
+- is the exact product listed (same set, same edition and language, same box/pack/deck type);
+- has no hand, no shelf, no price sticker, no watermark;
+- is a direct link to the image file itself (ends in .jpg / .jpeg / .png / .webp, or an image server address that opens the picture alone), at least 400 pixels on the short side;
+- comes from a free, publicly reachable page (no login, no paywall).
+
+Do NOT use archives.bulbagarden.net or tcgsentry.com (one refuses downloads, the other only enlarges small pictures); the picture must be sharp at its real size, not a small picture enlarged. Search widely: official product pages, game wikis (e.g. Bulbapedia, MTG wiki), distributor and shop product pages, collector sites. Open each image to confirm it meets every rule above before you list it. If you cannot find one that meets every rule, write NONE for that product – do not send a picture that breaks a rule.
+
+Reply with ONE table only, one row per product, in this order, with these columns:
+# | id | image_url | page_url (the page the image is on) | size (px)
+
+Products (set – product name – [id]):
+1. UE17BT: SOLO LEVELING Release Event Cards – SOLO LEVELING - Premium Release Event Pack  [id: MT-EK2QGB]
+2. UE22BT: CHAINSAW MAN – CHAINSAW MAN - Box Promotion Pack  [id: MT-Q10W7T]
+3. UEX08BT: BLEACH: Thousand-Year Blood War Vol.3 Release Event Cards – BLEACH: Thousand-Year Blood War Vol.3  - Premium Release Event Pack  [id: MT-J5SK98]
+4. UE23BT: Inuyasha – Inuyasha - Box Promotion Pack  [id: MT-C8VMWA]
+5. UE22BT: CHAINSAW MAN Release Event Cards – CHAINSAW MAN - Release Event Pack  [id: MT-3WZYEG]
+6. UE07ST: Sword Art Online Starter Deck – Sword Art Online - Starter Deck  [id: MT-YC1C8D]
+7. UE21BT: The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You – The 100 Girlfriends Who Really, Really, Really, Really, REALLY Love You - Box Promotion Pack  [id: MT-EXBRXP]
+8. UE20BT: That Time I Got Reincarnated as a Slime – That Time I got Reincarnated as a Slime - Box Promotion Pack  [id: MT-Q89AB8]
+9. UE14BT: GODDESS OF VICTORY: NIKKE – GODDESS OF VICTORY: NIKKE - NIKKE Premium Pack: Limited First Edition  [id: MT-FYZYCB]
+10. UE15BT: Evangelion: New Theatrical Edition Release Event Cards – Evangelion: New Theatrical Edition - Release Event Pack  [id: MT-5FBMN1]
+11. UE14BT: GODDESS OF VICTORY: NIKKE Release Event Cards – GODDESS OF VICTORY: NIKKE - Release Event Pack  [id: MT-KCFGCP]
+12. UE07BT: Sword Art Online – Sword Art Online - Box Promotion Pack  [id: MT-APCT40]
+13. UE17BT: SOLO LEVELING – SOLO LEVELING - Box Promotion Pack  [id: MT-WPTZ4J]
+14. UE16BT: KAGURABACHI Release Event Cards – KAGURABACHI - Release Event Pack  [id: MT-GXD7C7]
+15. UE18BT: Tokyo Ghoul Release Event Cards – Tokyo Ghoul - Release Event Pack  [id: MT-RS6KF2]
+16. UEX02BT: Jujutsu Kaisen Vol.2 – Jujutsu Kaisen Vol.2 - Box Promotion Pack  [id: MT-RD3DAH]
+17. UE23BT: Inuyasha Release Event Cards – Inuyasha - Release Event Pack  [id: MT-X6WV32]
+18. UE20BT: That Time I Got Reincarnated as a Slime Release Event Cards – That Time I Got Reincarnated as a Slime - Release Event Pack  [id: MT-18XTX0]
+19. UEX01BT: BLEACH: Thousand-Year Blood War Vol.2 – BLEACH: Thousand-Year Blood War Vol.2 - Box Promotion Pack  [id: MT-94F3XG]
