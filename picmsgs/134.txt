@@ -1,0 +1,38 @@
+EXTENSIVE RESEARCH EXECUTION PROTOCOL – effort: High
+
+Task: find a clean picture of the FRONT of each Cardfight!! Vanguard card below. Batch 1 of 1 for this game.
+
+For each card I need a picture that:
+- shows the whole card, edge to edge, straight (not tilted, not photographed at an angle);
+- has nothing around it: no grading slab, toploader or sleeve, no hand, no table or background, no watermark;
+- is the exact card listed: same set, same card number, same version (holo/reverse/foil, stamp, alternate art, 1st edition, language as stated);
+- is a direct link to the image file itself (ends in .jpg / .jpeg / .png / .webp, or an image server address that opens the picture alone), at least 350 pixels on the short side;
+- comes from a free, publicly reachable page (no login, no paywall).
+
+Do NOT use archives.bulbagarden.net or tcgsentry.com (one refuses downloads, the other only enlarges small pictures); the picture must be sharp at its real size, not a small picture enlarged. Search widely: official card databases, game wikis and fan databases, card database and deck-builder sites, collector sites, shop and marketplace listings with scanner photos. Open each image to confirm it meets every rule above before you list it. If you cannot find one that meets every rule, write NONE for that card – do not send a picture that breaks a rule.
+
+Reply with ONE table only, one row per card, in this order, with these columns:
+# | id | image_url | page_url (the page the image is on) | size (px)
+
+Cards (set – name – card number – [id]):
+1. V Promo Cards – Flowers in Vacuum, Cosmo Wreath (Official Judge) – V-PR/0059EN  [id: MT-6P4F8B]
+2. Gift Markers – Imaginary Gift [Protect] - Misaki Tokura (Hot Stamped) – V-GM/0011EN  [id: MT-C9EXZT]
+3. Gift Markers – Imaginary Gift [Protect] - Nagisa Daimonji (Hot Stamped) – V-GM/0027EN  [id: MT-AKJYBJ]
+4. D Promo Cards – Galaxy Eternal Prison, Galactolus – D-PR/1091  [id: MT-JNPHVD]
+5. Bushiroad Event Cards – Scharhrot Vampir (Congratulations Hot Stamp) – BSF2021/VGP03EN  [id: MT-ABB3TR]
+6. G-CB05: Prismatic Divas – Duo Sprinkle Light, Priani (Black - SP) – G-CB05/S49EN B  [id: MT-M9GXKN]
+7. Promo Cards – Shangri-La Star, Coral – PR/0213EN  [id: MT-BVZJEA]
+8. Promo Cards – Blaster Dark - PR/0058EN – PR/0058EN  [id: MT-Z859G7]
+9. G-CB01: Academy of Divas – Duo Eternal Sister, Meer (W - SP) – G-CB01/S03EN W  [id: MT-TV6MGE]
+10. D Promo Cards – Stealth Beast, Yamihyouri (Foil) – PR/1073EN  [id: MT-7JGAYC]
+11. G-CHB01: TRY3 NEXT – Knight of Ambuscade, Redon – G-CHB01/012ENEN  [id: MT-E2HG65]
+12. V-CS01: Q4 vs. AL4 – Imaginary Gift [Protect] - No Life King, Death Anchor – V-GM/0058EN  [id: MT-H82B5Z]
+13. V-EB08: My Glorious Justice – Wheel Assault (SP) – V-EB08/SP06EN  [id: MT-911FDY]
+14. Gift Markers – Imaginary Gift [Force] - Cardfight!! Vanguard Zero QR Code Tournament Promo - Aichi Sendou (Special Foil) – V-GM/00122EN  [id: MT-HEBQV6]
+15. Gift Markers – Imaginary Gift [Force] - Dragonic Overlord (Hot Stamped) – V-GM/0007EN  [id: MT-YF7XAY]
+16. Gift Markers – Imaginary Gift [Force] - Toshiki Kai (Hot Stamped) – V-GM/0009EN  [id: MT-2HW3YD]
+17. Promo Cards – Top Idol, Riviere – PR/0214EN  [id: MT-YQRAF1]
+18. Gift Markers – Imaginary Gift [Force] - Cardfight!! Vanguard Zero QR Code Tournament Promo - Toshiki Kai (Special Foil) – V-GM/00123EN  [id: MT-59G6FY]
+19. Promo Cards – Lizard General, Conroe (BCS 2018) – PR/0444EN  [id: MT-6BNE2W]
+20. Promo Cards – Light Element, Agleam – PR/0255EN  [id: MT-AX253Z]
+21. Gift Markers – Imaginary Gift [Force] - Aichi Sendou (Hot Stamped) – V-GM/0008EN  [id: MT-TRWSCD]
