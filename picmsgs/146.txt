@@ -1,0 +1,53 @@
+EXTENSIVE RESEARCH EXECUTION PROTOCOL – effort: High
+
+Task: find a clean picture of the FRONT of each Digimon Card Game card below. Batch 1 of 1 for this game.
+
+For each card I need a picture that:
+- shows the whole card, edge to edge, straight (not tilted, not photographed at an angle);
+- has nothing around it: no grading slab, toploader or sleeve, no hand, no table or background, no watermark;
+- is the exact card listed: same set, same card number, same version (holo/reverse/foil, stamp, alternate art, 1st edition, language as stated);
+- is a direct link to the image file itself (ends in .jpg / .jpeg / .png / .webp, or an image server address that opens the picture alone), at least 400 pixels on the short side;
+- comes from a free, publicly reachable page (no login, no paywall).
+
+Do NOT use archives.bulbagarden.net or tcgsentry.com (one refuses downloads, the other only enlarges small pictures); the picture must be sharp at its real size, not a small picture enlarged. Search widely: official card databases, game wikis and fan databases, card database and deck-builder sites, collector sites, shop and marketplace listings with scanner photos. Open each image to confirm it meets every rule above before you list it. If you cannot find one that meets every rule, write NONE for that card – do not send a picture that breaks a rule.
+
+Reply with ONE table only, one row per card, in this order, with these columns:
+# | id | image_url | page_url (the page the image is on) | size (px)
+
+Cards (set – name – card number – [id]):
+1. Digital World Shambala – Ryugumon (SP) – EX12-036 SR  [id: MT-TTZ0FQ]
+2. Versus Royal Knights – Rosemon: Burst Mode (Alternate Art with Green Background) – BT13-060 SR  [id: MT-R7R8Y5]
+3. Versus Royal Knights – ShineGreymon: Burst Mode (Alternate Art with Red Background) – BT13-020 SR  [id: MT-5NHRG4]
+4. Release Special Booster 1.5 – Veedramon (DC-1 Grand Prix) – BT2-026 U  [id: MT-5Z6ZS9]
+5. Time Stranger – In-Between Theater (Alternate Art) – BT24-100  [id: MT-E2MP72]
+6. Ignition of X Release Event Cards – Renamon – BT27-022 U  [id: MT-6WKKYF]
+7. Xros Encounter – Canoweissmon (Alternate Art) – BT10-011 R  [id: MT-7PXH6H]
+8. Ignition of X Release Event Cards – Gaomon – BT27-019 U  [id: MT-85GN3W]
+9. Timeless Bonds Release Event Cards – Shota Kuroi – BT26-092 U  [id: MT-BV9K84]
+10. Double Diamond Pre-Release Cards – Ginkakumon Promote – BT6-075 U  [id: MT-BS7WY5]
+11. Xros Encounter – Venusmon (Tamer's Evolution Box -Rise of Digimon-) – BT10-042 SR  [id: MT-CZ2WDK]
+12. Beginning Observer – Rapidmon (X Antibody) – BT16-101 SEC  [id: MT-HNZW9K]
+13. Timeless Bonds Release Event Cards – Cerberusmon – BT26-074 U  [id: MT-Y059H6]
+14. Ignition of X Release Event Cards – Etemon – BT27-040 U  [id: MT-MCSW2E]
+15. Release Special Booster 2.5 Celebration Event Cards – Phantomon – BT20-072 U  [id: MT-0AXGTA]
+16. Release Special Booster 2.5 Celebration Event Cards – Grademon – BT20-053 U  [id: MT-R7Z9TR]
+17. Sinister Order – DemiDevimon (Limited Foil) – EX10-040 C  [id: MT-G6Q4E3]
+18. Timeless Bonds Release Event Cards – Dobermon – BT26-069 U  [id: MT-8V7CX6]
+19. Release Special Booster 2.5 Celebration Event Cards – BanchoLeomon – BT20-036 U  [id: MT-GD2VF8]
+20. Timeless Bonds Release Event Cards – Buraimon – BT26-011 U  [id: MT-6NDRWJ]
+21. Battle of Omni – Omnimon (Tamer's Evolution Box -Rise of Digimon-) – BT5-086 SR  [id: MT-XBDB6P]
+22. Release Special Booster 2.5 Celebration Event Cards – Sistermon Ciel (Awakened) – BT20-084 R  [id: MT-JVJ7GF]
+23. Ignition of X Release Event Cards – Crowmon – BT27-081 U  [id: MT-J63ECX]
+24. Chain of Liberation – MedievalGallantmon (Tamer's Evolution Box -Rise of Digimon-) – EX8-074 SEC  [id: MT-S79DBZ]
+25. Classic Collection – Veemon (Tamer's Evolution Box 2) – EX1-013 R  [id: MT-6060TC]
+26. Starter Deck 10: Parallel World Tactician – Nyaromon (Judge Pack 2) – ST10-01  [id: MT-8VNP8M]
+27. Ignition of X Release Event Cards – Hisyaryumon – BT27-013 U  [id: MT-KX5ZFE]
+28. Release Special Booster 2.5 Celebration Event Cards – Groundramon – BT20-042 U  [id: MT-H2392B]
+29. Release Special Booster 2.5 Celebration Event Cards – Ghostmon – BT20-063 U  [id: MT-1C73A1]
+30. Ignition of X Release Event Cards – Mamemon (X Antibody) – BT27-065 U  [id: MT-RMZ577]
+31. Release Special Booster 2.5 Celebration Event Cards – Wingdramon – BT20-025 U  [id: MT-T2VP61]
+32. Release Special Booster 2.5 Celebration Event Cards – Paildramon – BT20-016 U  [id: MT-3Y34YQ]
+33. Starter Deck 14: Beelzemon Advanced Deck Set Pre-Release Cards – Beelzemon (April 2023 Beelzemon Special) – EX2-044 SR  [id: MT-CJFQAP]
+34. Battle of Omni Pre-Release Cards – Revive From the Darkness! – BT5-107 U  [id: MT-WNCTRF]
+35. Battle of Omni Pre-Release Cards – Terriermon Assistant – BT5-046 R  [id: MT-H8NGFB]
+36. Double Diamond Pre-Release Cards – Underworld's Call – BT6-108 R  [id: MT-J6V14C]

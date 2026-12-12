@@ -1,0 +1,57 @@
+EXTENSIVE RESEARCH EXECUTION PROTOCOL – effort: High
+
+Task: find a clean picture of the FRONT of each Final Fantasy TCG card below. Batch 1 of 3 for this game.
+
+For each card I need a picture that:
+- shows the whole card, edge to edge, straight (not tilted, not photographed at an angle);
+- has nothing around it: no grading slab, toploader or sleeve, no hand, no table or background, no watermark;
+- is the exact card listed: same set, same card number, same version (holo/reverse/foil, stamp, alternate art, 1st edition, language as stated);
+- is a direct link to the image file itself (ends in .jpg / .jpeg / .png / .webp, or an image server address that opens the picture alone), at least 400 pixels on the short side;
+- comes from a free, publicly reachable page (no login, no paywall).
+
+Do NOT use archives.bulbagarden.net or tcgsentry.com (one refuses downloads, the other only enlarges small pictures); the picture must be sharp at its real size, not a small picture enlarged. Search widely: official card databases, game wikis and fan databases, card database and deck-builder sites, collector sites, shop and marketplace listings with scanner photos. Open each image to confirm it meets every rule above before you list it. If you cannot find one that meets every rule, write NONE for that card – do not send a picture that breaks a rule.
+
+Reply with ONE table only, one row per card, in this order, with these columns:
+# | id | image_url | page_url (the page the image is on) | size (px)
+
+Cards (set – name – card number – [id]):
+1. Blissful Eternity – Blissful Eternity Booster Case  [id: MT-39APBD]
+2. Dreamlike Oceans – Dreamlike Oceans Booster Display Case  [id: MT-FTGPZ4]
+3. Opus I – Opus I Booster Box  [id: MT-3GPD9W]
+4. Opus VIII – Opus VIII Booster Box  [id: MT-KXJK8R]
+5. Memories of Life – Memories of Life Booster Display Case  [id: MT-28CHJT]
+6. Gunslinger in the Abyss – Gunslinger in the Abyss Booster Box Case  [id: MT-PNNZVM]
+7. Legacy Collection – Legacy Collection Booster Box Case  [id: MT-S6KF94]
+8. Opus XI – Opus XI Booster Box  [id: MT-TD1P9N]
+9. Journey of Discovery – Journey of Discovery Booster Box Case  [id: MT-PZMRY4]
+10. From Nightmares – From Nightmares Booster Box  [id: MT-DD5HTX]
+11. Opus XII – Opus XII Booster Box  [id: MT-3GAMP6]
+12. Hidden Trials – Hidden Trials Booster Box  [id: MT-VER4YD]
+13. Opus XIV: Crystal Abyss – Opus XIV: Crystal Abyss Booster Box  [id: MT-JG5GPF]
+14. Tears of the Planet – Tears of the Planet Booster Box  [id: MT-BSYR8E]
+15. Hidden Hope – Hidden Hope Booster Box  [id: MT-VZEYF9]
+16. Opus XIII: Crystal Radiance – Opus XIII: Crystal Radiance Booster Box  [id: MT-48B90N]
+17. Resurgence of Power – Resurgence of Power Booster Box  [id: MT-XWTK5T]
+18. Opus XI – Final Fantasy TCG Gift Set  [id: MT-FDFQ2T]
+19. Dawn of Heroes – Dawn of Heroes Booster Box  [id: MT-W344QE]
+20. Beyond Destiny – Beyond Destiny Booster Box  [id: MT-PRK0QB]
+21. Opus II – Opus II Booster Box  [id: MT-BJ5CJK]
+22. Opus IV – Opus IV Booster Box  [id: MT-6WFXRV]
+23. Hidden Legends – Hidden Legends Booster Box  [id: MT-P9GT39]
+24. Opus X – Two-Player Starter Set: Wraith vs Knight 2-Player  [id: MT-1WVYNY]
+25. Opus III – Opus III Booster Box  [id: MT-YHNZSX]
+26. Opus VII – Opus VII Booster Box  [id: MT-BJMMY4]
+27. Emissaries of Light – Emissaries of Light Booster Box  [id: MT-B1MC63]
+28. FF: Promo Cards – Anniversary Collection Set 2024 Box  [id: MT-FJH7DQ]
+29. Opus V – Opus V Booster Box  [id: MT-KY1SBP]
+30. Crystal Dominion – Crystal Dominion Booster Box  [id: MT-DE95GW]
+31. Opus X – Opus X Prerelease Kit  [id: MT-ET89SF]
+32. Opus I – Final Fantasy XIII Starter Set  [id: MT-HHJX0E]
+33. From Nightmares – Custom Starter Set: Final Fantasy XIII  [id: MT-AT3C0E]
+34. Opus V – Final Fantasy XIII Starter Set 2018  [id: MT-3A8CTW]
+35. Opus VI – Opus VI - Booster Box  [id: MT-P16381]
+36. Emissaries of Light – Emissaries of Light Prerelease Kit  [id: MT-FDW5DN]
+37. Rebellion's Call – Rebellion's Call Booster Box  [id: MT-G0ZHHR]
+38. Dreamlike Oceans – Dreamlike Oceans Booster Display  [id: MT-11P94C]
+39. Legacy Collection – Legacy Collection Booster Box  [id: MT-S7VKTY]
+40. Opus XIII: Crystal Radiance – Two-Player Starter Set: Final Fantasy XIV Shadowbringers  [id: MT-ZVZJK4]

@@ -1,0 +1,57 @@
+EXTENSIVE RESEARCH EXECUTION PROTOCOL – effort: High
+
+Task: find a clean picture of the FRONT of each Sorcery: Contested Realm card below. Batch 1 of 2 for this game.
+
+For each card I need a picture that:
+- shows the whole card, edge to edge, straight (not tilted, not photographed at an angle);
+- has nothing around it: no grading slab, toploader or sleeve, no hand, no table or background, no watermark;
+- is the exact card listed: same set, same card number, same version (holo/reverse/foil, stamp, alternate art, 1st edition, language as stated);
+- is a direct link to the image file itself (ends in .jpg / .jpeg / .png / .webp, or an image server address that opens the picture alone), at least 400 pixels on the short side;
+- comes from a free, publicly reachable page (no login, no paywall).
+
+Do NOT use archives.bulbagarden.net or tcgsentry.com (one refuses downloads, the other only enlarges small pictures); the picture must be sharp at its real size, not a small picture enlarged. Search widely: official card databases, game wikis and fan databases, card database and deck-builder sites, collector sites, shop and marketplace listings with scanner photos. Open each image to confirm it meets every rule above before you list it. If you cannot find one that meets every rule, write NONE for that card – do not send a picture that breaks a rule.
+
+Reply with ONE table only, one row per card, in this order, with these columns:
+# | id | image_url | page_url (the page the image is on) | size (px)
+
+Cards (set – name – card number – [id]):
+1. Dragonlord – Dragonlord (Foil)  [id: MT-279G5S]
+2. Welcome Kit Promos – Grandmeowster Wizard (Foil)  [id: MT-83D5VR]
+3. Dragonlord – Shrine of the Dragonlord (Foil)  [id: MT-XMMZ8P]
+4. Dust Reward Promos – Necromancer  [id: MT-QDYRB3]
+5. Dragonlord – Moonsong Talagelum (Foil)  [id: MT-4B2CTT]
+6. Dragonlord – Dragonlord's Lair (Foil)  [id: MT-3MG9E8]
+7. Dust Reward Promos – Savior  [id: MT-9GMR1S]
+8. Dragonlord – Talamh Dreig (Foil)  [id: MT-VSS19D]
+9. Dragonlord – Vatn Draconis (Foil)  [id: MT-KSXRJ9]
+10. Dragonlord – Ignis Rex (Foil)  [id: MT-P69QK6]
+11. Dragonlord – Kairos the Archivist (Foil)  [id: MT-J9ZER7]
+12. Dragonlord – Adtonitum (Foil)  [id: MT-9Q5AX9]
+13. Dust Reward Promos – The Colour Out of Space  [id: MT-39C50W]
+14. Dust Reward Promos – Harbinger  [id: MT-0D8MTB]
+15. Dragonlord – Caelestis (Foil)  [id: MT-CZSRDC]
+16. Dragonlord – Cradle of Etherrum (Foil)  [id: MT-SDJC9Q]
+17. Welcome Kit Promos – Apurrentice Wizard (Foil)  [id: MT-B1V8B0]
+18. Dust Reward Promos – Persecutor  [id: MT-47C0SH]
+19. Dragonlord – Xeraphine Konrul (Foil)  [id: MT-DRCF54]
+20. Dust Reward Promos – War Horse (Foil)  [id: MT-4Z5YD6]
+21. Welcome Kit Promos – Grandmeowster Wizard  [id: MT-ECR1A5]
+22. Dragonlord – Draco Corvus (Foil)  [id: MT-AJ3E5K]
+23. Dust Reward Promos – Camelot (Foil)  [id: MT-J235V2]
+24. Dust Reward Promos – Cloud City  [id: MT-YKC12N]
+25. Alpha – Adept Illusionist (Foil)  [id: MT-6QDABD]
+26. Beta – Spellslinger (Promo)  [id: MT-AVWEN6]
+27. Alpha – Death's Door (Foil) (Pledge Pack)  [id: MT-KSQEMJ]
+28. Dragonlord – Shrine of the Dragonlord  [id: MT-18108S]
+29. Dragonlord – Dragonlord  [id: MT-PRQB28]
+30. Dust Reward Promos – Skeleton (Alpha Investment Promo)  [id: MT-N02XQB]
+31. Alpha – Occult Ritual (Pledge Pack)  [id: MT-B89RXK]
+32. Dragonlord – Vatn Draconis  [id: MT-0CP1CW]
+33. Alpha – Cave-In (Foil)  [id: MT-X0TG87]
+34. Dragonlord – Moonsong Talagelum  [id: MT-XQC13J]
+35. Dragonlord – Talamh Dreig  [id: MT-72TZ82]
+36. Dragonlord – Adtonitum  [id: MT-3C8QAR]
+37. Alpha – Guile Sirens (Pledge Pack)  [id: MT-NPB059]
+38. Alpha – Sorcerer (Pledge Pack)  [id: MT-VVADF3]
+39. Welcome Kit Promos – Apurrentice Wizard  [id: MT-9VMWXY]
+40. Dust Reward Promos – Briar Patch (Foil)  [id: MT-XPT3T5]
