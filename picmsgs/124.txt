@@ -1,0 +1,52 @@
+EXTENSIVE RESEARCH EXECUTION PROTOCOL – effort: High
+
+Task: find a clean picture of the FRONT of each One Piece Card Game card below. Batch 1 of 2 for this game.
+
+For each card I need a picture that:
+- shows the whole card, edge to edge, straight (not tilted, not photographed at an angle);
+- has nothing around it: no grading slab, toploader or sleeve, no hand, no table or background, no watermark;
+- is the exact card listed: same set, same card number, same version (holo/reverse/foil, stamp, alternate art, 1st edition, language as stated);
+- is a direct link to the image file itself (ends in .jpg / .jpeg / .png / .webp, or an image server address that opens the picture alone), at least 400 pixels on the short side;
+- comes from a free, publicly reachable page (no login, no paywall).
+
+Do NOT use archives.bulbagarden.net or tcgsentry.com (one refuses downloads, the other only enlarges small pictures); the picture must be sharp at its real size, not a small picture enlarged. Search widely: official card databases, game wikis and fan databases, card database and deck-builder sites, collector sites, shop and marketplace listings with scanner photos. Open each image to confirm it meets every rule above before you list it. If you cannot find one that meets every rule, write NONE for that card – do not send a picture that breaks a rule.
+
+Reply with ONE table only, one row per card, in this order, with these columns:
+# | id | image_url | page_url (the page the image is on) | size (px)
+
+Cards (set – name – card number – [id]):
+1. One Piece Promotion Cards – DON!! Card (Judge Promo Championship 26-27)  [id: MT-7GP1Y0]
+2. One Piece Promotion Cards – Demon Aura Nine Sword Style Asura Blades Drawn Dead Man's Game (Beginners Deck Party [ST-31] - [ST-36]) (Winner) – OP12-037  [id: MT-90CNQ4]
+3. OP01: Romance Dawn – Trafalgar Law (047) (Parallel) – OP01-047  [id: MT-QE0VKH]
+4. One Piece Promotion Cards – Dracule Mihawk (2026 PSA Magazine Promo) – OP14-020  [id: MT-WTCJ99]
+5. One Piece Promotion Cards – Gum-Gum Mole Pistol (Beginners Deck Party [ST-31] - [ST-36]) (Winner) – ST21-017  [id: MT-24NJT0]
+6. EB05: Extra Booster One Piece Heroines Edition Vol. 2 – DON!! Card (Alternate Art) (Gold)  [id: MT-1FMRVH]
+7. OP02: Paramount War – Boa Hancock (Box Topper) – OP02-059  [id: MT-6N57GE]
+8. One Piece Promotion Cards – Nefeltari Vivi (Judge Pack Vol. 8) – OP13-012  [id: MT-JJCCE8]
+9. One Piece Promotion Cards – Issho (Beginners Deck Party [ST-31] - [ST-36]) (Winner) – EB04-022  [id: MT-N5RJR2]
+10. One Piece Promotion Cards – Trafalgar Law (Judge Pack Vol. 8) – OP12-106  [id: MT-0JFFY2]
+11. OP18: The Dominance of God Release Event Cards – Saint Killingham (064) – OP18-064  [id: MT-GDB74W]
+12. One Piece Promotion Cards – Monkey.D.Luffy (Anime Expo 2023) – P-037  [id: MT-JT94ZG]
+13. One Piece Promotion Cards – Streusen (Beginners Deck Party [ST-31] - [ST-36]) (Winner) – OP11-074  [id: MT-0EFW4P]
+14. One Piece Promotion Cards – Baby 5 (Judge Pack Vol. 8) – OP12-112  [id: MT-F5EFQK]
+15. One Piece Promotion Cards – Emporio.Ivankov (Beginners Deck Party [ST-31] - [ST-36]) (Winner) – OP12-084  [id: MT-GHNERB]
+16. EB05: Extra Booster One Piece Heroines Edition Vol. 2 – DON!! Card (Gold)  [id: MT-FZY48E]
+17. One Piece Promotion Cards – Scratchmen Apoo (Beginners Deck Party [ST-31] - [ST-36]) (Winner) – OP10-108  [id: MT-YKRR69]
+18. OP01: Romance Dawn – Perona (Box Topper) – OP01-077  [id: MT-RNF8G3]
+19. OP18: The Dominance of God Release Event Cards – Abyss Pentagram – OP18-097  [id: MT-MFNC53]
+20. OP16: The Time of Battle Release Event Cards – Doc Q – OP16-109  [id: MT-ZG6FRJ]
+21. OP18: The Dominance of God Release Event Cards – Nami – OP18-030  [id: MT-YJKR49]
+22. OP16: The Time of Battle Release Event Cards – Crocodile – OP16-045  [id: MT-NVCEFD]
+23. OP18: The Dominance of God Release Event Cards – Cerberus – OP18-085  [id: MT-XHWYA3]
+24. One Piece Promotion Cards – Color of Observation Haki (Judge Pack Vol. 8) – OP12-017  [id: MT-AAF6XJ]
+25. OP16: The Time of Battle Release Event Cards – Marineford – OP16-078  [id: MT-K55929]
+26. OP18: The Dominance of God Release Event Cards – I'm Late, I'm Very Late!! – OP18-095  [id: MT-9VSZBM]
+27. One Piece Promotion Cards – Black Maria (Dash Pack 2025) – OP08-074  [id: MT-QMNA77]
+28. OP18: The Dominance of God Release Event Cards – Shark Submerge 3 – OP18-076  [id: MT-PVT17Z]
+29. OP16: The Time of Battle Release Event Cards – Boa Hancock (112) – OP16-112  [id: MT-WGWQT6]
+30. OP18: The Dominance of God Release Event Cards – Tony Tony.Chopper (010) – OP18-010  [id: MT-33H2YN]
+31. One Piece Promotion Cards – Lilith (Event Pack Vol. 9) – P-118  [id: MT-06AYMK]
+32. One Piece Promotion Cards – Gum-Gum Jet Culverin (Judge Pack Vol. 8) – OP11-061  [id: MT-TFRVK2]
+33. OP16: The Time of Battle Release Event Cards – Tony Tony.Chopper – OP16-090  [id: MT-BC7H9M]
+34. OP16: The Time of Battle Release Event Cards – I've Come Here... To Cut Those Chains!!! – OP16-099  [id: MT-6E1VS7]
+35. OP16: The Time of Battle Release Event Cards – Tsuru – OP16-067  [id: MT-3KCFQG]
