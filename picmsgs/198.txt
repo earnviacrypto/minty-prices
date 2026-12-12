@@ -1,0 +1,21 @@
+New job (EXTENSIVE RESEARCH EXECUTION PROTOCOL – effort: High). Pokémon TCG English pull rates for these sets, which I still lack:
+
+1. Vivid Voltage
+2. Battle Styles
+3. Chilling Reign
+4. Fusion Strike
+5. Brilliant Stars (plus its Trainer Gallery)
+6. Celebrations (plus Classic Collection)
+7. Pokémon GO
+8. Black Bolt
+9. White Flare
+10. Mega Hyper Rare in the Mega Evolution sets
+
+Rules:
+- Source must be a published opening study with a stated pack count of 1,500 packs or more. TCGplayer infographics count (Fusion Strike was 4,320 packs and Brilliant Stars 10,800 packs; I need the per-rarity numbers from those infographics, read from the image or its alt text, with the exact article URL).
+- Elite Fourum threads count when the thread states 1,500+ packs.
+- No YouTube, no Reddit, no blogs that do not state their sample.
+- For each rarity give: set | rarity | 1 in N packs (or %) | pack count | exact URL | quote of the sentence or table cell holding the number.
+- If a set has no source meeting the rules, say NONE FOUND and list the URLs you checked.
+
+One table only.
