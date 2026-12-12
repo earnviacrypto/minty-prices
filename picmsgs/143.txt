@@ -1,0 +1,33 @@
+EXTENSIVE RESEARCH EXECUTION PROTOCOL – effort: High
+
+Task: find a clean product picture of the FRONT of each sealed Digimon Card Game product below (booster boxes, packs, decks, tins, collections, displays). Batch 1 of 1 for this game.
+
+For each product I need a picture that:
+- is a stock-style product image: the whole product, straight, on a plain or transparent background (official product images are best; a straight shop photo on white is fine);
+- is the exact product listed (same set, same edition and language, same box/pack/deck type);
+- has no hand, no shelf, no price sticker, no watermark;
+- is a direct link to the image file itself (ends in .jpg / .jpeg / .png / .webp, or an image server address that opens the picture alone), at least 400 pixels on the short side;
+- comes from a free, publicly reachable page (no login, no paywall).
+
+Do NOT use archives.bulbagarden.net or tcgsentry.com (one refuses downloads, the other only enlarges small pictures); the picture must be sharp at its real size, not a small picture enlarged. Search widely: official product pages, game wikis (e.g. Bulbapedia, MTG wiki), distributor and shop product pages, collector sites. Open each image to confirm it meets every rule above before you list it. If you cannot find one that meets every rule, write NONE for that product – do not send a picture that breaks a rule.
+
+Reply with ONE table only, one row per product, in this order, with these columns:
+# | id | image_url | page_url (the page the image is on) | size (px)
+
+Products (set – product name – [id]):
+1. Ignition of X – Ignition of X Booster Box Case  [id: MT-MXQNE5]
+2. Ignition of X – Ignition of X Booster Box  [id: MT-N1F2Y9]
+3. Beginning Observer – Digimon Adventure Box 2024  [id: MT-K7702D]
+4. Limited Card Pack -Billion Bullet- – Limited Card Pack -Billion Bullet- (Sealed Promotional Pack)  [id: MT-4C5ZEB]
+5. Starter Deck 03: Heaven's Yellow – Heaven's Yellow Starter Deck  [id: MT-CYWCPK]
+6. Starter Deck 02: Cocytus Blue – Cocytus Blue Starter Deck  [id: MT-XH7B28]
+7. Starter Deck 01: Gaia Red – Gaia Red Starter Deck  [id: MT-XKD7QA]
+8. Digimon Promotion Cards – Legend Pack 2024  [id: MT-KSAH33]
+9. Limited Card Pack -Distancia Cero- – Limited Card Pack -Distancia Cero- (Sealed Promotional Pack)  [id: MT-75R2BM]
+10. Release Special Booster 2.5 – Release Special Booster 2.5 Sleeved Pack  [id: MT-E5CHSB]
+11. Ignition of X – Ignition of X Booster Pack  [id: MT-1JAZRT]
+12. Across Time – Across Time Booster Pack  [id: MT-G63DXH]
+13. Digimon Promotion Cards – Official Tournament Pack Vol.1  [id: MT-1BC7HY]
+14. Timeless Bonds – Timeless Bonds Release Event Pack  [id: MT-7R8VKW]
+15. Digimon Promotion Cards – Store Tournament 2025 Vol.1 Winner Pack  [id: MT-KX15MX]
+16. Digimon Promotion Cards – Promotion Pack Ver 0.0 Pack  [id: MT-PFQW98]
