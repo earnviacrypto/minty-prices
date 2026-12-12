@@ -1,0 +1,28 @@
+EXTENSIVE RESEARCH EXECUTION PROTOCOL – effort: High
+
+Task: find a clean picture of the FRONT of each Star Wars: Unlimited card below. Batch 1 of 1 for this game.
+
+For each card I need a picture that:
+- shows the whole card, edge to edge, straight (not tilted, not photographed at an angle);
+- has nothing around it: no grading slab, toploader or sleeve, no hand, no table or background, no watermark;
+- is the exact card listed: same set, same card number, same version (holo/reverse/foil, stamp, alternate art, 1st edition, language as stated);
+- is a direct link to the image file itself (ends in .jpg / .jpeg / .png / .webp, or an image server address that opens the picture alone), at least 400 pixels on the short side;
+- comes from a free, publicly reachable page (no login, no paywall).
+
+Do NOT use archives.bulbagarden.net or tcgsentry.com (one refuses downloads, the other only enlarges small pictures); the picture must be sharp at its real size, not a small picture enlarged. Search widely: official card databases, game wikis and fan databases, card database and deck-builder sites, collector sites, shop and marketplace listings with scanner photos. Open each image to confirm it meets every rule above before you list it. If you cannot find one that meets every rule, write NONE for that card – do not send a picture that breaks a rule.
+
+Reply with ONE table only, one row per card, in this order, with these columns:
+# | id | image_url | page_url (the page the image is on) | size (px)
+
+Cards (set – name – card number – [id]):
+1. 2024 Convention Exclusive – Darth Vader - Commanding the First Legion – 002/006  [id: MT-T4VD5P]
+2. Galactic Championship 2026 – Nightsister Lair (Plastic) – 284  [id: MT-2V5F9Q]
+3. Galactic Championship 2026 – Crystal Caves (Plastic) – 293  [id: MT-Y8FM91]
+4. Galactic Championship 2026 – Freetown (Plastic) – 290  [id: MT-FA10QQ]
+5. 2024 Convention Exclusive – Darth Maul - Revenge at Last – 006/006  [id: MT-Z1R2X4]
+6. Judge Promos – The Invisible Hand - Imposing Flagship – 1/2  [id: MT-HNG95R]
+7. 2024 Convention Exclusive – Kylo Ren - Killing the Past – 004/006  [id: MT-X133QT]
+8. 2024 Convention Exclusive – Count Dooku - Darth Tyranus – 001/006  [id: MT-WCZ48G]
+9. 2024 Convention Exclusive – Emperor Palpatine - Master of the Dark Side – 003/006  [id: MT-1TF0QX]
+10. Organized Play Promos – Queen Amidala - Championing Her People (Champion) – 30  [id: MT-N6RKXP]
+11. 2024 Convention Exclusive – Asajj Ventress - Count Dooku's Assassin – 005/006  [id: MT-610HBW]
