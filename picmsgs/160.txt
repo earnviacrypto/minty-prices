@@ -1,0 +1,18 @@
+EXTENSIVE RESEARCH EXECUTION PROTOCOL – effort: High
+
+Task: find a clean product picture of the FRONT of each sealed Disney Lorcana product below (booster boxes, packs, decks, tins, collections, displays). Batch 1 of 1 for this game.
+
+For each product I need a picture that:
+- is a stock-style product image: the whole product, straight, on a plain or transparent background (official product images are best; a straight shop photo on white is fine);
+- is the exact product listed (same set, same edition and language, same box/pack/deck type);
+- has no hand, no shelf, no price sticker, no watermark;
+- is a direct link to the image file itself (ends in .jpg / .jpeg / .png / .webp, or an image server address that opens the picture alone), at least 400 pixels on the short side;
+- comes from a free, publicly reachable page (no login, no paywall).
+
+Do NOT use archives.bulbagarden.net or tcgsentry.com (one refuses downloads, the other only enlarges small pictures); the picture must be sharp at its real size, not a small picture enlarged. Search widely: official product pages, game wikis (e.g. Bulbapedia, MTG wiki), distributor and shop product pages, collector sites. Open each image to confirm it meets every rule above before you list it. If you cannot find one that meets every rule, write NONE for that product – do not send a picture that breaks a rule.
+
+Reply with ONE table only, one row per product, in this order, with these columns:
+# | id | image_url | page_url (the page the image is on) | size (px)
+
+Products (set – product name – [id]):
+1. Illumineer's Quest: The Great Hunny Rescue – Illumineer's Quest: The Great Hunny Rescue  [id: MT-A3M7NQ]

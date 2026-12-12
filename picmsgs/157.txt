@@ -1,0 +1,21 @@
+EXTENSIVE RESEARCH EXECUTION PROTOCOL – effort: High
+
+Task: find a clean picture of the FRONT of each Grand Archive card below. Batch 1 of 1 for this game.
+
+For each card I need a picture that:
+- shows the whole card, edge to edge, straight (not tilted, not photographed at an angle);
+- has nothing around it: no grading slab, toploader or sleeve, no hand, no table or background, no watermark;
+- is the exact card listed: same set, same card number, same version (holo/reverse/foil, stamp, alternate art, 1st edition, language as stated);
+- is a direct link to the image file itself (ends in .jpg / .jpeg / .png / .webp, or an image server address that opens the picture alone), at least 400 pixels on the short side;
+- comes from a free, publicly reachable page (no login, no paywall).
+
+Do NOT use archives.bulbagarden.net or tcgsentry.com (one refuses downloads, the other only enlarges small pictures); the picture must be sharp at its real size, not a small picture enlarged. Search widely: official card databases, game wikis and fan databases, card database and deck-builder sites, collector sites, shop and marketplace listings with scanner photos. Open each image to confirm it meets every rule above before you list it. If you cannot find one that meets every rule, write NONE for that card – do not send a picture that breaks a rule.
+
+Reply with ONE table only, one row per card, in this order, with these columns:
+# | id | image_url | page_url (the page the image is on) | size (px)
+
+Cards (set – name – card number – [id]):
+1. Promotional Cards – Shieldroid – 078  [id: MT-J79NWN]
+2. Mortal Ambition Alter Edition – Torching Reach – 249  [id: MT-D6CR54]
+3. Abyssal Heaven – Smoke Out – 104  [id: MT-G5KHCK]
+4. Mortal Ambition Alter Edition – Magnificent Banquet – 243  [id: MT-A0BX72]
