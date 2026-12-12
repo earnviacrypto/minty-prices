@@ -156,6 +156,7 @@ jobs:
         run: |
           mkdir -p /tmp/pa && for f in book.json slabs.json; do curl -sfL -o /tmp/pa/$f "https://files.martytcg.com/prices/$f"; done
           curl -sfL -o /tmp/pa/want.json https://minty-sync.kgb-seattle.workers.dev/v1/want
+          curl -sfL -o /tmp/pa/picmissing.json "https://files.martytcg.com/prices/picmissing.json" || true # items with no picture on our server (12 Dec 2026)
           SAVE=1 node build/priceaudit.js /tmp/pa | grep -E "^(SUMMARY|FLAGS|SAFETY|NET|saved)"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
