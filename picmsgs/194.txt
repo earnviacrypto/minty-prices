@@ -1,0 +1,57 @@
+EXTENSIVE RESEARCH EXECUTION PROTOCOL – effort: High
+
+Task: find a clean picture of the FRONT of each Yu-Gi-Oh! card below. Batch 1 of 3 for this game.
+
+For each card I need a picture that:
+- shows the whole card, edge to edge, straight (not tilted, not photographed at an angle);
+- has nothing around it: no grading slab, toploader or sleeve, no hand, no table or background, no watermark;
+- is the exact card listed: same set, same card number, same version (holo/reverse/foil, stamp, alternate art, 1st edition, language as stated);
+- is a direct link to the image file itself (ends in .jpg / .jpeg / .png / .webp, or an image server address that opens the picture alone), at least 400 pixels on the short side;
+- comes from a free, publicly reachable page (no login, no paywall).
+
+Do NOT use archives.bulbagarden.net or tcgsentry.com (one refuses downloads, the other only enlarges small pictures); the picture must be sharp at its real size, not a small picture enlarged. Search widely: official card databases, game wikis and fan databases, card database and deck-builder sites, collector sites, shop and marketplace listings with scanner photos. Open each image to confirm it meets every rule above before you list it. If you cannot find one that meets every rule, write NONE for that card – do not send a picture that breaks a rule.
+
+Reply with ONE table only, one row per card, in this order, with these columns:
+# | id | image_url | page_url (the page the image is on) | size (px)
+
+Cards (set – name – card number – [id]):
+1. Duelist League Promo – Kuriboh (Green) – DL09-EN003  [id: MT-3ZQ52W]
+2. Yu-Gi-Oh! Tokens – Token: Battle City – TKN4-EN014  [id: MT-J2W73P]
+3. Legendary Decks II – Dark Magician – LDK2-ENY10  [id: MT-Y9YY7H]
+4. Duelist League Promo – Jinzo (Green) – DL12-EN005  [id: MT-GBNKB1]
+5. Premium Pack 1 – Metalmorph (Secret Rare) – PP01-EN014  [id: MT-J5SPVA]
+6. Duelist League Promo – Call of the Haunted (Red) – DL12-EN018  [id: MT-AG8298]
+7. Breakers of Shadow – Cyber Dragon Infinity – BOSH-EN094  [id: MT-A1VZJQ]
+8. Duelist League Promo – Call of the Haunted (Purple) – DL12-EN018  [id: MT-JCRKQQ]
+9. The Dark Side of Dimensions Movie Pack: Secret Edition – Slifer the Sky Dragon – MVP1-ENS57  [id: MT-4DTDY0]
+10. Legendary Collection 4: Joey's World – Mystical Space Typhoon – LCJW-EN285  [id: MT-GDMJ61]
+11. Duelist League Promo – Jinzo (Blue) – DL12-EN005  [id: MT-JM2D1A]
+12. Gold Series 4: Pyramids Edition – Obelisk the Tormentor – GLD4-EN030  [id: MT-7GT187]
+13. Gold Series: Haunted Mine – Call of the Haunted – GLD5-EN046  [id: MT-EP8CKX]
+14. Duelist League Promo – Elemental Hero Neos (Red) – DL12-EN001  [id: MT-QX67ZD]
+15. Premium Gold – Mirror Force – PGLD-EN059  [id: MT-8NP75Z]
+16. Ra Yellow Mega Pack – Elemental HERO Stratos – RYMP-EN008  [id: MT-42ZAVY]
+17. Spell Ruler – Toon World – SRL-076  [id: MT-64GE8N]
+18. Turbo Pack Booster One Pack – Rescue Cat – TU01-EN008  [id: MT-ZDF053]
+19. Duelist League Promo – Kuriboh (Blue) – DL09-EN003  [id: MT-E3Q35D]
+20. Duel Terminal 1 – Elemental Hero Neos – DT01-EN005  [id: MT-XQEPCG]
+21. Winner's Pack 2026-2027 – Fantastical Dragon Phantazmay (OTS Stamp) – WI26-EN004  [id: MT-8H9E9S]
+22. Premium Gold – Jinzo – PGLD-EN051  [id: MT-W9A6BM]
+23. Duel Terminal 5 – Foolish Burial – DT05-EN042  [id: MT-DXFRS6]
+24. Star Pack ARC-V – Dark Rebellion Xyz Dragon (Shatterfoil) – SP15-EN036  [id: MT-KBHJ6N]
+25. Legendary Decks II – The Winged Dragon of Ra – LDK2-ENS03  [id: MT-GYX574]
+26. King of Games: Yugi's Legendary Decks (2020 Date Reprint) – Token: Yami Yugi – YGLD-ENTKN  [id: MT-MYPZZD]
+27. Yu-Gi-Oh! Tokens – Yu-Gi-Oh Championship Series Token (2013 Pre-registration) – TKN4-EN003  [id: MT-PG9876]
+28. Duelist League Promo – Winged Kuriboh (Purple) – DL12-EN008  [id: MT-FBKVHT]
+29. Battle Pack 2: War of the Giants – Slifer the Sky Dragon (Mosaic Rare) – BP02-EN127  [id: MT-JBN4KZ]
+30. Yu-Gi-Oh! Tokens – Field Center Token: Trishula, the Dragon of Icy Imprisonment (Back to Duel October 2021)  [id: MT-XEGVQF]
+31. Legendary Dragon Decks – Dark Magician Girl the Dragon Knight – LEDD-ENA36  [id: MT-SGWBQE]
+32. Stardust Overdrive – Token: Spider – SOVR-ENTK2  [id: MT-D39RAB]
+33. Legend of Blue Eyes White Dragon (Worldwide English) – Swords of Revealing Light – LOB-EN101  [id: MT-QBKBVX]
+34. Premium Gold – Cyber Dragon – PGLD-EN053  [id: MT-NRMRTY]
+35. Legendary Collection 3: Yugi's World – Swords of Revealing Light – LCYW-EN057  [id: MT-AJJTDB]
+36. McDonald's Promo Series 2 – Elemental Hero Burstinatrix – MDP2-EN003  [id: MT-ZD0FR1]
+37. Legendary Duelists: Season 1 – Art Token: Joey Wheeler – N/A  [id: MT-HKJNMJ]
+38. Magic Ruler – Mystic Tomato – MRL-094  [id: MT-34AKVH]
+39. Legendary Collection 4: Joey's World – Token: Sheep (Blue) – LC04-EN004  [id: MT-K2B35Y]
+40. Legendary Collection 5D's – Stardust Dragon – LC5D-EN031  [id: MT-C6DE8K]

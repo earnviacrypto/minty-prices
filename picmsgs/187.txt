@@ -1,0 +1,57 @@
+EXTENSIVE RESEARCH EXECUTION PROTOCOL – effort: High
+
+Task: find a clean picture of the FRONT of each Pokémon (English) card below. Batch 1 of 7 for this game.
+
+For each card I need a picture that:
+- shows the whole card, edge to edge, straight (not tilted, not photographed at an angle);
+- has nothing around it: no grading slab, toploader or sleeve, no hand, no table or background, no watermark;
+- is the exact card listed: same set, same card number, same version (holo/reverse/foil, stamp, alternate art, 1st edition, language as stated);
+- is a direct link to the image file itself (ends in .jpg / .jpeg / .png / .webp, or an image server address that opens the picture alone), at least 400 pixels on the short side;
+- comes from a free, publicly reachable page (no login, no paywall).
+
+Do NOT use archives.bulbagarden.net or tcgsentry.com (one refuses downloads, the other only enlarges small pictures); the picture must be sharp at its real size, not a small picture enlarged. Search widely: official card databases, game wikis and fan databases, card database and deck-builder sites, collector sites, shop and marketplace listings with scanner photos. Open each image to confirm it meets every rule above before you list it. If you cannot find one that meets every rule, write NONE for that card – do not send a picture that breaks a rule.
+
+Reply with ONE table only, one row per card, in this order, with these columns:
+# | id | image_url | page_url (the page the image is on) | size (px)
+
+Cards (set – name – card number – [id]):
+1. Miscellaneous Cards & Products – Code Card - League Battle Deck [Charizard ex]  [id: MT-WVGBRC]
+2. XY Trainer Kit: Bisharp & Wigglytuff – Metal Energy (#2) – 2/30  [id: MT-XG7WQ0]
+3. XY Trainer Kit: Bisharp & Wigglytuff – Potion (#29 - Bisharp) – 29/30  [id: MT-NQP9S8]
+4. XY Trainer Kit: Bisharp & Wigglytuff – Fairy Energy (#8) – 8/30  [id: MT-9RJCCP]
+5. McDonald's Promos 2015 – Electrike - 7/12 – 007/012  [id: MT-TQQYV6]
+6. Deck Exclusives – Sceptile - 10/168 (SM Celestial Storm) – 010/168  [id: MT-1K8N5Q]
+7. Deck Exclusives – Meganium - 9/115 (EX Unseen Forces) – 009/115  [id: MT-V5G5S8]
+8. Deck Exclusives – Heatran - 30/146 (DP Legends Awakened) – 030/146  [id: MT-6MCHJQ]
+9. SVE: Scarlet & Violet Energies – Basic Grass Energy (Cracked Ice Holo) – 009  [id: MT-GVT5AP]
+10. McDonald's Promos 2015 – Meditite - 9/12 – 009/012  [id: MT-ZMN3PZ]
+11. Deck Exclusives – Dusclops - 14/108 (EX Power Keepers) – 014/108  [id: MT-R742J3]
+12. Deck Exclusives – Metagross - 11/101 (EX Hidden Legends) – 011/101  [id: MT-35Z562]
+13. World Championship Decks – Lugia VSTAR - 2023 (Gabriel Fernandez) – 139/195  [id: MT-6ESA0S]
+14. Deck Exclusives – Raikou - 79/214 (SM Lost Thunder) – 079/214  [id: MT-DBKGWK]
+15. World Championship Decks – Dragonite V - 2023 (Shao Tong Yen) – 154  [id: MT-W7YFBD]
+16. League & Championship Cards – Water Energy - 107/114 (Play! Pokemon) – 107/114  [id: MT-MSGBV0]
+17. SV: White Flare – Tepig (Master Ball Pattern) – 011/086  [id: MT-GC8AHJ]
+18. Deck Exclusives – Meganium - 010/132 – 010/132  [id: MT-P59P4K]
+19. McDonald's Promos 2012 – Klang - 11/12 – 011/012  [id: MT-42VE3K]
+20. Deck Exclusives – Kommo-o - 77/111 (Cracked Ice Holo) – 077/111  [id: MT-6YW3K5]
+21. SWSH: Sword & Shield Promo Cards – Galarian Perrserker - SWSH008 (Prerelease) – SWSH008  [id: MT-8PY7Q4]
+22. World Championship Decks – Fezandipiti ex - 038/064 - 2024 (Evan Pavelski) – 038/064  [id: MT-59WW52]
+23. Miscellaneous Cards & Products – Xerneas (Mega Evolution Stamped) – 064/132  [id: MT-VY59M4]
+24. SM Promos – Marshadow - SM85 – SM85  [id: MT-PC98N3]
+25. SM Promos – Tapu Fini - SM203 (Prerelease) – SM203  [id: MT-1A8BPY]
+26. World Championship Decks – Mew V - 2023 (Vance Kelley) – 113/264  [id: MT-9XC6CV]
+27. Blister Exclusives – Alolan Persian - 79/149 (Cosmos Holo) – 079/149  [id: MT-AMNPRN]
+28. Deck Exclusives – Golurk - 46/101 (BW Plasma Blast) – 046/101  [id: MT-035JV6]
+29. League & Championship Cards – Donphan - 40/123 (League Promo) – 040/123  [id: MT-6179PS]
+30. Deck Exclusives – Cofagrigus - 52/108 (Cracked Ice Holo) – 052/108  [id: MT-VTFWER]
+31. Deck Exclusives – Lucario - 67/156 (SM Ultra Prism) – 067/156  [id: MT-C2MET7]
+32. League & Championship Cards – Lightning Energy (2007-2008 League Promo)  [id: MT-5MX75H]
+33. World Championship Decks – Fezandipiti ex - 038/064 - 2024 (Sakuya O.) – 038/064  [id: MT-S7H8VZ]
+34. World Championship Decks – Mew V - 2022 (Andre Chiasson) – 113/264  [id: MT-4C3DKE]
+35. World Championship Decks – Flying Pikachu V - 2022 (Ondrej Skubal) – 006/025  [id: MT-KGXN9T]
+36. Deck Exclusives – Fairy Energy (2017 Unnumbered) (Wave Foil)  [id: MT-57DYNW]
+37. Deck Exclusives – Sceptile - 10/106(EX Emerald) – 010/106  [id: MT-N50ECG]
+38. Miscellaneous Cards & Products – Ceruledge - 040/091 (Pokemon Day 2024) (Cosmos Holo) – 040/091  [id: MT-ST087E]
+39. HGSS Trainer Kit: Gyarados & Raichu – Energy Switch (Gyarados) – 21/30  [id: MT-RC1G5W]
+40. Miscellaneous Cards & Products – Bellossom - 4/98 (Cosmos Holo) – 004/098  [id: MT-2GPZ15]

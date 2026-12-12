@@ -1,0 +1,57 @@
+EXTENSIVE RESEARCH EXECUTION PROTOCOL – effort: High
+
+Task: find a clean picture of the FRONT of each Pokémon (Japanese) card below. Batch 1 of 16 for this game.
+
+For each card I need a picture that:
+- shows the whole card, edge to edge, straight (not tilted, not photographed at an angle);
+- has nothing around it: no grading slab, toploader or sleeve, no hand, no table or background, no watermark;
+- is the exact card listed: same set, same card number, same version (holo/reverse/foil, stamp, alternate art, 1st edition, language as stated);
+- is a direct link to the image file itself (ends in .jpg / .jpeg / .png / .webp, or an image server address that opens the picture alone), at least 400 pixels on the short side;
+- comes from a free, publicly reachable page (no login, no paywall).
+
+Do NOT use archives.bulbagarden.net or tcgsentry.com (one refuses downloads, the other only enlarges small pictures); the picture must be sharp at its real size, not a small picture enlarged. Search widely: official card databases, game wikis and fan databases, card database and deck-builder sites, collector sites, shop and marketplace listings with scanner photos. Open each image to confirm it meets every rule above before you list it. If you cannot find one that meets every rule, write NONE for that card – do not send a picture that breaks a rule.
+
+Reply with ONE table only, one row per card, in this order, with these columns:
+# | id | image_url | page_url (the page the image is on) | size (px)
+
+Cards (set – name – card number – [id]):
+1. Base Expansion Pack – Energy Removal 2 – 052/128  [id: MT-J8J00T]
+2. Split Earth – Pineco - 011/088 – 011/088  [id: MT-X3E14Z]
+3. BW: Extra Regulation Box – Ho-Oh EX – 002/048  [id: MT-HZYW70]
+4. SI: Start Deck 100 – Bruxish (Mirror Holofoil) – 114/414  [id: MT-MRTW8J]
+5. SI: Start Deck 100 – Heliolisk (Mirror Holofoil) – 148/414  [id: MT-HE95RG]
+6. L1: HeartGold Collection – Blissey (Mirror Holofoil) - 053/070 – 053/070  [id: MT-GA3TH3]
+7. Entry Pack – Empoleon  [id: MT-D8SMYX]
+8. Random Constructed Starter Decks (Venusaur/Charizard/Blastoise) – Drowzee – 027/052  [id: MT-JSAAJD]
+9. Darkness, and to Light... – Growlithe  [id: MT-J751AY]
+10. Darkness, and to Light... – Unown L  [id: MT-89AJRC]
+11. SM12a: TAG TEAM GX: Tag All Stars – Flareon (Mirror Holofoil) – 019/173  [id: MT-A9N64J]
+12. Pokemon VS – Water Energy  [id: MT-A8QR1Y]
+13. Base Expansion Pack – Diglett – 020/128  [id: MT-JS8JJE]
+14. Pokemon VS – Psychic Energy  [id: MT-TTSJVH]
+15. SV11B: Black Bolt – Darmanitan - 099/086 – 099/086  [id: MT-16ESEZ]
+16. SV8a: Terastal Fest ex – Kadabra (Master Ball Pattern) – 058/187  [id: MT-69YXJF]
+17. SV11W: White Flare – Braviary - 157/086 – 157/086  [id: MT-1X26JN]
+18. SM12a: TAG TEAM GX: Tag All Stars – Wartortle (Mirror Holofoil) – 030/173  [id: MT-1ZM4Q6]
+19. Darkness, and to Light... – Dratini  [id: MT-X7109N]
+20. Base Expansion Pack – Krabby – 010/128  [id: MT-ZXB36G]
+21. SVM: Generations Start Decks – Zigzagoon – 098/175  [id: MT-0JDP5A]
+22. SV11W: White Flare – Mienshao - 050/086 (Master Ball Pattern) – 050/086  [id: MT-DN0429]
+23. SVM: Generations Start Decks – Torchic – 014/175  [id: MT-HSYRFG]
+24. SVM: Generations Start Decks – Pelipper – 033/175  [id: MT-9XE8RM]
+25. SV11W: White Flare – Cottonee - 090/086 – 090/086  [id: MT-5DXFS4]
+26. SV11W: White Flare – Sawk - 128/086 – 128/086  [id: MT-5K2P4Q]
+27. SV8a: Terastal Fest ex – Relicanth (Master Ball Pattern) – 079/187  [id: MT-BD2QS7]
+28. Base Expansion Pack – Corsola – 015/128  [id: MT-0WNA60]
+29. SV11B: Black Bolt – Pawniard - 147/086 – 147/086  [id: MT-Q4TY8C]
+30. SV11B: Black Bolt – Krokorok - 142/086 – 142/086  [id: MT-1VA093]
+31. SV2a: Pokemon Card 151 – Geodude (Master Ball Pattern) – 074/165  [id: MT-KA3776]
+32. Rocket Gang – Eevee  [id: MT-SM0JAK]
+33. SV8a: Terastal Fest ex – Gabite (Master Ball Pattern) – 082/187  [id: MT-PAN1R7]
+34. Pokemon VS – Fire Energy  [id: MT-VEDMB4]
+35. SV11B: Black Bolt – Lilligant - 007/086 (Master Ball Pattern) – 007/086  [id: MT-4Y0BPD]
+36. SV11W: White Flare – Sigilyph - 118/086 – 118/086  [id: MT-5YZV0T]
+37. Crossing the Ruins... – Igglybuff  [id: MT-9X4Z6K]
+38. SV11W: White Flare – Sewaddle - 001/086 (Master Ball Pattern) – 001/086  [id: MT-ZD79H6]
+39. SV8a: Terastal Fest ex – Iron Thorns (Master Ball Pattern) – 055/187  [id: MT-J2WP72]
+40. SVM: Generations Start Decks – Torkoal – 017/175  [id: MT-SPVX3Y]

@@ -1,0 +1,57 @@
+EXTENSIVE RESEARCH EXECUTION PROTOCOL – effort: High
+
+Task: find a clean picture of the FRONT of each Dragon Ball Super Card Game card below. Batch 1 of 9 for this game.
+
+For each card I need a picture that:
+- shows the whole card, edge to edge, straight (not tilted, not photographed at an angle);
+- has nothing around it: no grading slab, toploader or sleeve, no hand, no table or background, no watermark;
+- is the exact card listed: same set, same card number, same version (holo/reverse/foil, stamp, alternate art, 1st edition, language as stated);
+- is a direct link to the image file itself (ends in .jpg / .jpeg / .png / .webp, or an image server address that opens the picture alone), at least 400 pixels on the short side;
+- comes from a free, publicly reachable page (no login, no paywall).
+
+Do NOT use archives.bulbagarden.net or tcgsentry.com (one refuses downloads, the other only enlarges small pictures); the picture must be sharp at its real size, not a small picture enlarged. Search widely: official card databases, game wikis and fan databases, card database and deck-builder sites, collector sites, shop and marketplace listings with scanner photos. Open each image to confirm it meets every rule above before you list it. If you cannot find one that meets every rule, write NONE for that card – do not send a picture that breaks a rule.
+
+Reply with ONE table only, one row per card, in this order, with these columns:
+# | id | image_url | page_url (the page the image is on) | size (px)
+
+Cards (set – name – card number – [id]):
+1. Promotion Cards – Event Pack 10  [id: MT-EWQMFS]
+2. Destroyer Kings – Vegito, Powers Combined – BT6-036  [id: MT-TX0TC7]
+3. Assault of the Saiyans – Son Gohan, Momentary Awakening – BT7-055  [id: MT-A7BZHM]
+4. Malicious Machinations – Ghost Warriors – BT8-098  [id: MT-RA4RTW]
+5. Rise of the Unison Warrior Pre-Release Cards – Goku Black, Future Decimator – BT10-051  [id: MT-SD8YWC]
+6. Assault of the Saiyans Pre-Release Cards – Zamasu, the Mastermind – BT7-094_PR  [id: MT-S86VQD]
+7. Legend of the Dragon Balls Pre-Release Cards – Legend of the Dragon Balls Pre-Release Pack  [id: MT-R7HZ44]
+8. Three Glorious Fighters Release Event – Oolong, Reliable Assists – BT30-028  [id: MT-5KB7AK]
+9. Prismatic Clash Release Event – Chi-chi // Chi-Chi, Maiden Spirit – BT28-055  [id: MT-5F17PP]
+10. Vicious Rejuvenation – Vicious Rejuvenation Booster Pack  [id: MT-5NAQWT]
+11. Tournament Promotion Cards – Baby, Golden Avenger (Alternate Art Set 2021 Vol.1 ) – BT11-042  [id: MT-5WGCAP]
+12. Dawn of the Z-Legends – Dawn of the Z-Legends Booster Pack  [id: MT-V4P8QV]
+13. Impact Beyond Dimensions Release Event – Warrior in Black, Thirst for Power – BT31-102  [id: MT-0BFMGR]
+14. Universal Onslaught – Ultra Instinct Son Goku, Energy Explosion – BT9-104  [id: MT-33YNN1]
+15. Malicious Machinations Pre-Release Cards – SS3 Son Goku, Ever-Evolving – BT8-069_PR  [id: MT-YSW53K]
+16. Universal Onslaught – Cell, Unthinkable Perfection (SPR) – BT9-113  [id: MT-02PPKA]
+17. Promotion Cards – Pilaf // Tiny Warrior Son Goku (Alternative Art) (Gift Box 2018) – BT5-053  [id: MT-0KCRMQ]
+18. Three Glorious Fighters Release Event – Majin Kuu, One Last Push – BT30-077  [id: MT-S2B7PS]
+19. Colossal Warfare – Colossal Warfare Booster Pack  [id: MT-RE7JHP]
+20. Fighter's Ambition – Fighter's Ambition Booster Pack  [id: MT-T9H7F8]
+21. Promotion Cards – Son Goku, Instincts Surpassed – P-198  [id: MT-GE0D97]
+22. Promotion Cards – Son Goku Jr. // SS Son Goku Jr., Scion of the Lineage (Gold Stamped) – P-290  [id: MT-0QZH26]
+23. World Martial Arts Tournament – Unyielding Victory Jackie Chun (SPR) – TB2-058  [id: MT-FV5MP5]
+24. Destroyer Kings – Boujack, the Plunderer (SPR) – BT6-093_SPR  [id: MT-XF1WWJ]
+25. Rise of the Unison Warrior (2nd Edition) – Vegeta, Prideful Transformation (SPR) – BT10-105  [id: MT-KDJ3EZ]
+26. Tournament Promotion Cards – Decisive Strike (Zenkai Series Pack Vol.1) – BT19-065  [id: MT-JAYRPJ]
+27. Tournament Promotion Cards – Negative Energy Charge (Tournament Pack Vol. 8) (Winner) – P-389  [id: MT-M8F8MD]
+28. Rise of the Unison Warrior Pre-Release Cards – Syn Shenron, Shadow Dragon Leader – BT10-116  [id: MT-0QHJGC]
+29. Tournament Promotion Cards – Beerus, Coming to Blows (Tournament Pack Vol. 7) – P-367  [id: MT-KD4Q98]
+30. World Martial Arts Tournament – Pan, Proudest Daughter (SPR) – TB2-023  [id: MT-AF73CA]
+31. Promotion Cards – Broly, Crown of Retribution (Championship 2022 Celebration Pack) – P-177  [id: MT-NYMNRT]
+32. Vermilion Bloodline (2nd Edition) – SS Bardock, the Tenacious – BT11-132  [id: MT-DR3NNX]
+33. Perfect Combination – Perfect Combination Booster Pack  [id: MT-HQ446P]
+34. Expansion Deck Box Set 03: Ultimate Box – Son Goku // Explosive Power Son Goku – EX03-13  [id: MT-PJRPYA]
+35. Universal Onslaught – Bibidi // Majin Buu, One with Nothingness – BT9-070  [id: MT-W7W1QJ]
+36. Draft Box 05 - Divine Multiverse – Heles & Sawar, Universe 2 Destroyer & Angel – DB2-176  [id: MT-Z8K7XB]
+37. Impact Beyond Dimensions Release Event – Baby Janemba, Hell Gate Agent of Destruction – BT31-022  [id: MT-R6NSH3]
+38. Draft Box 05 - Divine Multiverse – Ultra Instinct Son Goku, Monumental Presence – DB2-002  [id: MT-67MMH6]
+39. Universal Onslaught – Android 20 // Androids 20, 17, & 18, Bionic Renaissance – BT9-038  [id: MT-A2FJZG]
+40. Malicious Machinations Pre-Release Cards – Son Goku & Pan // SS4 Son Goku, Senses Regained – BT8-066_PR  [id: MT-EPHTMF]
