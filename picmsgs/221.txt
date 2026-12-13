@@ -1,0 +1,40 @@
+EXTENSIVE RESEARCH EXECUTION PROTOCOL – effort: High
+
+Task: find a clean product picture of the FRONT of each sealed product below (new and upcoming releases, several games) (booster boxes, packs, decks, tins, collections, displays). Batch 1 of 1.
+
+For each product I need a picture that:
+- is a stock-style product image: the whole product, straight, on a plain or transparent background (official product images are best; a straight shop photo on white is fine);
+- is the exact product listed (same set, same edition and language, same box/pack/deck type);
+- has no hand, no shelf, no price sticker, no watermark;
+- is a direct link to the image file itself (ends in .jpg / .jpeg / .png / .webp, or an image server address that opens the picture alone), at least 400 pixels on the short side;
+- comes from a free, publicly reachable page (no login, no paywall).
+
+Do NOT use archives.bulbagarden.net or tcgsentry.com (one refuses downloads, the other only enlarges small pictures); the picture must be sharp at its real size, not a small picture enlarged. Search widely: official product pages, game wikis (e.g. Bulbapedia, MTG wiki), distributor and shop product pages, collector sites. Open each image to confirm it meets every rule above before you list it. If you cannot find one that meets every rule, write NONE for that product – do not send a picture that breaks a rule.
+
+Reply with ONE table only, one row per product, in this order, with these columns:
+# | id | image_url | page_url (the page the image is on) | size (px)
+
+Most of these are new or upcoming: the maker's official announcement image (product page, press release, official social post linked from the maker's site) is the best source. A mock-up/render published by the maker is fine.
+
+Products (game – set – product name – [id]):
+1. Weiss Schwarz – Persona 30th Anniversary – Persona 30th Anniversary Booster Box (English)  [id: MT-3FYRB8]
+2. Weiss Schwarz – Persona 30th Anniversary – Persona 30th Anniversary Booster Pack (English)  [id: MT-VPW9GC]
+3. Yu-Gi-Oh! – Immortal Phoenix – Immortal Phoenix Booster Box [1st Edition] (English)  [id: MT-A1GJP4]
+4. Weiss Schwarz – Kaiju No. 8 – Kaiju No. 8 Booster Box (English)  [id: MT-BZK2C3]
+5. Weiss Schwarz – Kaiju No. 8 – Kaiju No. 8 Trial Deck Display (English)  [id: MT-FSRW9W]
+6. Weiss Schwarz – Kaiju No. 8 – Kaiju No. 8 Trial Deck (English)  [id: MT-HFW5G6]
+7. Weiss Schwarz – Kaiju No. 8 – Kaiju No. 8 Booster Pack (English)  [id: MT-XKZPC5]
+8. Weiss Schwarz – Rent-A-Girlfriend Vol.2 – Rent-A-Girlfriend Vol. 2 Booster Box (English)  [id: MT-QKXZ5B]
+9. Weiss Schwarz – Rent-A-Girlfriend Vol.2 – Rent-A-Girlfriend Vol.2 Booster Pack (English)  [id: MT-A86F56]
+10. Riftbound – Legacy – Legacy - Champion Deck Display  [id: MT-QBFJA9]
+11. Riftbound – Legacy – Legacy - Pre-Rift Event Kit  [id: MT-ATJXP2]
+12. Riftbound – Legacy – Legacy - Champion Deck (Tryndamere)  [id: MT-H82C01]
+13. Riftbound – Legacy – Legacy - Champion Deck (Ashe)  [id: MT-0H4NRR]
+14. Riftbound – Legacy – Legacy - Champion Deck (Garen)  [id: MT-ZN9S4P]
+15. Magic: The Gathering – Nauctis: The Sunken Realm – Collector Booster Display  [id: MT-ZDA75F]
+16. Pokemon – ME07: Flowing Fists – Flowing Fists Booster Pack Art Bundle [Set of 4]  [id: MT-4C85CP]
+17. Weiss Schwarz – Tales of SERIES – Tales of SERIES Booster Box (English)  [id: MT-NNFMB3]
+18. Weiss Schwarz – Tales of SERIES – Tales of SERIES Trial Deck Display (English)  [id: MT-G25SB2]
+19. Weiss Schwarz – Tales of SERIES – Tales of SERIES Trial Deck (English)  [id: MT-F82525]
+20. Weiss Schwarz – Tales of SERIES – Tales of SERIES Booster Pack (English)  [id: MT-A6MVRX]
+21. Yu-Gi-Oh! – Maze of Machines – Maze of Machines Booster Pack [1st Edition] (English)  [id: MT-3VRWFV]
