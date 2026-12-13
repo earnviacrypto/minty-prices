@@ -1,5 +1,6 @@
-{"rev": "2026-12-05T18:00",
- "note": "Sealed products of games no free source lists yet. Names and sets from the makers' own sites and Kickstarter pages; pictures from the makers' sites, their Kickstarter pages and the Game-O-Storus shop (gameostorus.com). No prices. Pokémon Chinese: products PokeInvest does not list yet, named as PokeInvest names them (set 'Chinese Gem Pack 7', 'Booster Box') so Minty links them to PokeInvest's price by itself once it lists them; pictures are the owner's own photos, kept on Minty's site (minty-tcg.pages.dev/pictures, list in pictures.json) – not in the app. Cataclysm Arcade (his order, 28 Nov 2026): products as Mothership Games, distributors and the Kickstarter name them; no pictures yet; priced from the shared copy's weekly eBay sales (prices/watch.json). Korean Pokémon (28 Nov 2026, his rule: Pokémon of every country is Pokémon): booster boxes of the Korean releases, named by their sets as Korean shops list them (Terastal Festival ex, Battle Partners, Heat Wave Arena, The Glory of Team Rocket, Black Bolt, White Flare, Mega Brave, Mega Symphonia, Inferno X); priced weekly from eBay sales (prices/watch.json, game pokemon). Topps Pokémon sealed (29 Nov 2026): packs, boxes and the Squirtle tin from PriceCharting's lists (pictures from its picture store), three packs from Bulbapedia (Johto Series 1, Johto Series 3 Europe, Advanced Challenge); pictures on Minty's server. Topps products with no picture yet (placeholder): the other Series 1 tins and the five Series 2 tins (Elite Fourum's Topps Collecting Guide; Series 2 tins named by who is on them), Chrome Series 2 box, Johto Series 3 box, Advanced pack, Advanced Challenge box, Johto League Champions pack. More Topps (29 Nov 2026): small boxes and the Rainbow vs Silver foil boxes and packs (Elite Fourum's guide: the collectors logo marks Rainbow foil, price-tag packs are Silver), Johto League Champions box and pack, Advanced pack, Advanced Challenge box and Bonus Box, Chrome Series 2 box and blister pack, the Series 2 Ash/Misty/Brock tin; pictures from the guide, a shop page each for the Chrome Series 2 box and the tin. Pictures with a shop's watermark are not used. The Johto Series 3 box was taken out: no source shows one.",
+{
+ "rev": "2026-12-13T16:30",
+ "note": "Sealed products of games no free source lists yet. Names and sets from the makers' own sites and Kickstarter pages; pictures from the makers' sites, their Kickstarter pages and the Game-O-Storus shop (gameostorus.com). No prices. Pokémon Chinese: products PokeInvest does not list yet, named as PokeInvest names them (set 'Chinese Gem Pack 7', 'Booster Box') so Minty links them to PokeInvest's price by itself once it lists them; pictures are the owner's own photos, kept on Minty's site (minty-tcg.pages.dev/pictures, list in pictures.json) – not in the app. Cataclysm Arcade (his order, 28 Nov 2026): products as Mothership Games, distributors and the Kickstarter name them; no pictures yet; priced from the shared copy's weekly eBay sales (prices/watch.json). Korean Pokémon (28 Nov 2026, his rule: Pokémon of every country is Pokémon): booster boxes of the Korean releases, named by their sets as Korean shops list them (Terastal Festival ex, Battle Partners, Heat Wave Arena, The Glory of Team Rocket, Black Bolt, White Flare, Mega Brave, Mega Symphonia, Inferno X); priced weekly from eBay sales (prices/watch.json, game pokemon). Topps Pokémon sealed (29 Nov 2026): packs, boxes and the Squirtle tin from PriceCharting's lists (pictures from its picture store), three packs from Bulbapedia (Johto Series 1, Johto Series 3 Europe, Advanced Challenge); pictures on Minty's server. Topps products with no picture yet (placeholder): the other Series 1 tins and the five Series 2 tins (Elite Fourum's Topps Collecting Guide; Series 2 tins named by who is on them), Chrome Series 2 box, Johto Series 3 box, Advanced pack, Advanced Challenge box, Johto League Champions pack. More Topps (29 Nov 2026): small boxes and the Rainbow vs Silver foil boxes and packs (Elite Fourum's guide: the collectors logo marks Rainbow foil, price-tag packs are Silver), Johto League Champions box and pack, Advanced pack, Advanced Challenge box and Bonus Box, Chrome Series 2 box and blister pack, the Series 2 Ash/Misty/Brock tin; pictures from the guide, a shop page each for the Chrome Series 2 box and the tin. Pictures with a shop's watermark are not used. The Johto Series 3 box was taken out: no source shows one. One Piece Japan-only products (his order 13 Dec 2026, option 2: every Japanese special product sold in Japan only): from the official Japanese site's product list (onepiece-cardgame.com/products, その他) – products with cards that no price list carries yet; set 'Japanese Exclusives', year from the official release or delivery date (none where the site gives none), pictures from the official product pages (copied to Marty's storage); 'ebay': true – priced ahead of time on the shared eBay-sales list (prices/slabs.json), so a product has its price the moment it is added.",
  "products": [
   {
    "game": "shardbugs",
@@ -688,6 +689,204 @@
    "name": "Topps Pokémon the Movie 2000 Booster Pack (Canadian)",
    "set": "Topps Pokémon the Movie 2000",
    "image": "https://minty-data.pages.dev/media/tp-ca-mv2-pack.webp"
+  },
+  {
+   "game": "onepiece",
+   "name": "ONE PIECE HEROINES PRECIOUS BOX",
+   "set": "Japanese Exclusives",
+   "year": "2026",
+   "aka": "公認店限定 ONE PIECE HEROINES PRECIOUS BOX Heroines Precious Box EB-05 EB05 Heroines Edition vol.2 Nami Robin",
+   "image": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/09/30/PcitEZAiKxxK3V1K/img_item01.webp",
+   "ebay": true
+  },
+  {
+   "game": "onepiece",
+   "name": "Premium Card Collection -6 assort vol.2-",
+   "set": "Japanese Exclusives",
+   "year": "",
+   "aka": "プレミアムカードコレクション 6 assort vol.2 BANDAI CARD GAMES Fest 26-27",
+   "image": "https://www.onepiece-cardgame.com/onepiececg/bccard/asia-en/product/2026/09/02/9KMzvLEhzhXsiF81/img_item01.webp",
+   "ebay": true
+  },
+  {
+   "game": "onepiece",
+   "name": "Official Playmat & Card Set -Luffy & Bonney-",
+   "set": "Japanese Exclusives",
+   "year": "",
+   "aka": "オフィシャルプレイマット&カードセット ルフィ&ボニー BANDAI CARD GAMES Fest 26-27",
+   "image": "https://www.onepiece-cardgame.com/onepiececg/bccard/asia-en/product/2026/09/02/AcvbBUim1PShXP9C/img_item01.webp",
+   "ebay": true
+  },
+  {
+   "game": "onepiece",
+   "name": "Official Playmat & Card Set -Flame-Flame Fruit Battle Edition-",
+   "set": "Japanese Exclusives",
+   "year": "2026",
+   "aka": "イベント会場限定 オフィシャルプレイマット＆カードセット メラメラの実争奪戦Edition Mera Mera",
+   "image": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/product/2026/08/27/b86fF24pKAypvG84/img_item01.webp",
+   "ebay": true
+  },
+  {
+   "game": "onepiece",
+   "name": "Premium Card Collection -Flame-Flame Fruit Battle Edition-",
+   "set": "Japanese Exclusives",
+   "year": "2026",
+   "aka": "イベント会場限定 プレミアムカードコレクション メラメラの実争奪戦Edition Mera Mera",
+   "image": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/product/2026/08/27/SUW5Ykw7HgEgUwzH/img_item01.webp",
+   "ebay": true
+  },
+  {
+   "game": "onepiece",
+   "name": "Premium Card Collection -Best Selection Vol.7-",
+   "set": "Japanese Exclusives",
+   "year": "",
+   "aka": "イベント会場限定 プレミアムカードコレクション ベストセレクション vol.7 Championship 26-27 Season 2",
+   "image": "",
+   "ebay": true
+  },
+  {
+   "game": "onepiece",
+   "name": "Premium Card Collection -Kumamoto Special-",
+   "set": "Japanese Exclusives",
+   "year": "2026",
+   "aka": "プレミアムカードコレクション 熊本県スペシャル Kumamoto Prefecture",
+   "image": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_kumamoto-sp/img_item01.webp?v1",
+   "ebay": true
+  },
+  {
+   "game": "onepiece",
+   "name": "BASE SHOP Limited Card Collection vol.1",
+   "set": "Japanese Exclusives",
+   "year": "2025",
+   "aka": "BASE SHOP限定 BASE SHOPリミテッドカードコレクション vol.1",
+   "image": "https://www.onepiece-cardgame.com/renewal/images/products/other/cardcollection-baseshop001/img_item01.webp",
+   "ebay": true
+  },
+  {
+   "game": "onepiece",
+   "name": "Official Playmat & Card Set -Whole Cake Island Arc-",
+   "set": "Japanese Exclusives",
+   "year": "",
+   "aka": "イベント会場限定 オフィシャルプレイマット&カードセット Whole Cake Island Arc",
+   "image": "https://www.onepiece-cardgame.com/renewal/images/products/other/playmat004/img_item01.webp?v1",
+   "ebay": true
+  },
+  {
+   "game": "onepiece",
+   "name": "Premium Card Collection -ONE PIECE DAY'25-",
+   "set": "Japanese Exclusives",
+   "year": "2025",
+   "aka": "プレミアムバンダイ プレミアムカードコレクション ONE PIECE DAY'25 One Piece Day 2025",
+   "image": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_op-day25/img_item01.webp?v1",
+   "ebay": true
+  },
+  {
+   "game": "onepiece",
+   "name": "Premium Card Collection -ONE PIECE DAY'24-",
+   "set": "Japanese Exclusives",
+   "year": "2025",
+   "aka": "プレミアムバンダイ プレミアムカードコレクション ONE PIECE DAY'24 One Piece Day 2024",
+   "image": "https://www.onepiece-cardgame.com/images/products/other/premium-card_collection_op-day24/pkj.png",
+   "ebay": true
+  },
+  {
+   "game": "onepiece",
+   "name": "One Piece Japanese Version 1st Anniversary Set",
+   "set": "Japanese Exclusives",
+   "year": "2023",
+   "aka": "プレミアムバンダイ ONE PIECE カードゲーム 1st ANNIVERSARY SET",
+   "image": "https://www.onepiece-cardgame.com/images/products/other/anniversaryset1st/mv_01.jpg",
+   "ebay": true
+  },
+  {
+   "game": "onepiece",
+   "name": "Premium Booster ONE PIECE CARD THE BEST Storage Box Set",
+   "set": "Japanese Exclusives",
+   "year": "2024",
+   "aka": "プレミアムブースター ONE PIECE CARD THE BEST ストレージボックスセット PRB-01 PRB01",
+   "image": "https://www.onepiece-cardgame.com/images/products/other/storage005/mv_01.jpg",
+   "ebay": true
+  },
+  {
+   "game": "onepiece",
+   "name": "Championship Set 2023 (Former Four Emperors)",
+   "set": "Japanese Exclusives",
+   "year": "",
+   "aka": "イベント会場限定 チャンピオンシップセット2023 旧四皇",
+   "image": "https://www.onepiece-cardgame.com/images/products/other/championshipset2023_02/mv_01.jpg",
+   "ebay": true
+  },
+  {
+   "game": "onepiece",
+   "name": "Championship Set 2023 (Ace, Sabo & Luffy)",
+   "set": "Japanese Exclusives",
+   "year": "",
+   "aka": "イベント会場限定 チャンピオンシップセット2023 エース サボ ルフィ",
+   "image": "https://www.onepiece-cardgame.com/images/products/other/championshipset2023/mv_01.jpg",
+   "ebay": true
+  },
+  {
+   "game": "onepiece",
+   "name": "Championship Set 2022 (Eustass Kid)",
+   "set": "Japanese Exclusives",
+   "year": "2023",
+   "aka": "プレミアムバンダイ チャンピオンシップセット2022 ユースタス・キッド",
+   "image": "https://www.onepiece-cardgame.com/images/products/other/championshipset2022/mv_01.jpg",
+   "ebay": true
+  },
+  {
+   "game": "onepiece",
+   "name": "Championship Set 2022 (Trafalgar Law)",
+   "set": "Japanese Exclusives",
+   "year": "2023",
+   "aka": "プレミアムバンダイ チャンピオンシップセット2022 トラファルガー・ロー",
+   "image": "https://www.onepiece-cardgame.com/images/products/other/championshipset2022/mv_01.jpg",
+   "ebay": true
+  },
+  {
+   "game": "onepiece",
+   "name": "Championship Set 2022 (Shanks)",
+   "set": "Japanese Exclusives",
+   "year": "2023",
+   "aka": "プレミアムバンダイ チャンピオンシップセット2022 シャンクス",
+   "image": "https://www.onepiece-cardgame.com/images/products/other/championshipset2022/mv_01.jpg",
+   "ebay": true
+  },
+  {
+   "game": "onepiece",
+   "name": "Championship Set 2022 (Nami)",
+   "set": "Japanese Exclusives",
+   "year": "2023",
+   "aka": "プレミアムバンダイ チャンピオンシップセット2022 ナミ",
+   "image": "https://www.onepiece-cardgame.com/images/products/other/championshipset2022/mv_01.jpg",
+   "ebay": true
+  },
+  {
+   "game": "onepiece",
+   "name": "Championship Set 2022 (Portgas D. Ace)",
+   "set": "Japanese Exclusives",
+   "year": "2023",
+   "aka": "プレミアムバンダイ チャンピオンシップセット2022 ポートガス・D・エース",
+   "image": "https://www.onepiece-cardgame.com/images/products/other/championshipset2022/mv_01.jpg",
+   "ebay": true
+  },
+  {
+   "game": "onepiece",
+   "name": "Championship Set 2022 (Yamato)",
+   "set": "Japanese Exclusives",
+   "year": "2023",
+   "aka": "プレミアムバンダイ チャンピオンシップセット2022 ヤマト",
+   "image": "https://www.onepiece-cardgame.com/images/products/other/championshipset2022/mv_01.jpg",
+   "ebay": true
+  },
+  {
+   "game": "onepiece",
+   "name": "Storage Box × DON!! Card Set",
+   "set": "Japanese Exclusives",
+   "year": "2022",
+   "aka": "プレミアムバンダイ JUMP SHOP限定 麦わらストア限定 ストレージボックス×ドン!!カードセット Storage Box DON Card Set",
+   "image": "https://www.onepiece-cardgame.com/images/events/2022/onlineevents/online-meetup/pkg_01.png?v3",
+   "ebay": true
   }
  ]
 }
