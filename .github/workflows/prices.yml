@@ -156,10 +156,12 @@ jobs:
         run: |
           mkdir -p /tmp/pa && for f in book.json slabs.json; do curl -sfL -o /tmp/pa/$f "https://files.martytcg.com/prices/$f"; done
           curl -sfL -o /tmp/pa/want.json https://minty-sync.kgb-seattle.workers.dev/v1/want
+          curl -sfL -o /tmp/pa/sales-titles.json "https://files.martytcg.com/prices/sales-titles.json" || true # the self-check: stored sales gone over with today's rules (13 Dec 2026)
+          curl -sfL -o /tmp/pa/slabwant.json https://minty-sync.kgb-seattle.workers.dev/v1/slabs || true
           curl -sfL -o /tmp/pa/picmissing.json "https://files.martytcg.com/prices/picmissing.json" || true # items with no picture on our server (12 Dec 2026)
           curl -sfL -o /tmp/pa/picdupes.json "https://files.martytcg.com/prices/picdupes.json" || true # editions sharing one picture (12 Dec 2026)
           curl -sfL -o /tmp/pa/casecounts.json "https://files.martytcg.com/m/prices/sets/casecounts.json" || true # case counts read from TCGplayer (12 Dec 2026)
-          SAVE=1 node build/priceaudit.js /tmp/pa | grep -E "^(SUMMARY|FLAGS|SAFETY|NET|saved)"
+          SAVE=1 node build/priceaudit.js /tmp/pa | grep -E "^(SUMMARY|FLAGS|SAFETY|SELF-CHECK|NET|saved)"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Where each promo came in
