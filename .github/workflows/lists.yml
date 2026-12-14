@@ -40,9 +40,11 @@ jobs:
             let put = 0, kept = 0;
             for (const f of fs.readdirSync('../lists').filter(f => /^[\w-]+\.json$/.test(f))) {
               const b = fs.readFileSync('../lists/' + f), mine = JSON.parse(b);
-              let srv = null; try { const s = await gh.download('prices', 'list-' + f); srv = s ? JSON.parse(s) : null; } catch (_) {}
-              if (srv && String(srv.rev || '') >= String(mine.rev || '')) { kept++; continue; }
-              await gh.put('prices', 'list-' + f, b); put++; console.log('put list-' + f, 'rev', mine.rev || '(none)', 'was', srv ? srv.rev || '(none)' : 'missing');
+              let srv = null, sb = null; try { sb = await gh.download('prices', 'list-' + f); srv = sb ? JSON.parse(sb) : null; } catch (_) {}
+              // the app reads its lists under /m/prices/ (sources2 M_FILES) – 14 Dec 2026: they were only ever saved under
+              // /prices/, so no list change reached an installed app; every copy goes to both places (same bytes are skipped)
+              if (srv && String(srv.rev || '') >= String(mine.rev || '')) { kept++; await gh.put('m/prices', 'list-' + f, Buffer.from(sb)); continue; }
+              await gh.put('prices', 'list-' + f, b); await gh.put('m/prices', 'list-' + f, b); put++; console.log('put list-' + f, 'rev', mine.rev || '(none)', 'was', srv ? srv.rev || '(none)' : 'missing');
             }
-            console.log('lists put:', put, 'already current:', kept);
+            console.log('lists put:', put, 'already current:', kept, '– all copied to m/prices/');
           })().catch(e => { console.error(e); process.exit(1); });"
