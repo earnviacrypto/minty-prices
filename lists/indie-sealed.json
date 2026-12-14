@@ -1,5 +1,5 @@
 {
- "rev": "2026-12-14T15:40",
+ "rev": "2026-12-14T23:00",
  "note": "Sealed products of games no free source lists yet. Names and sets from the makers' own sites and Kickstarter pages; pictures from the makers' sites, their Kickstarter pages and the Game-O-Storus shop (gameostorus.com). No prices. Pokémon Chinese: products PokeInvest does not list yet, named as PokeInvest names them (set 'Chinese Gem Pack 7', 'Booster Box') so Minty links them to PokeInvest's price by itself once it lists them; pictures are the owner's own photos, kept on Minty's site (minty-tcg.pages.dev/pictures, list in pictures.json) – not in the app. Cataclysm Arcade (his order, 28 Nov 2026): products as Mothership Games, distributors and the Kickstarter name them; no pictures yet; priced from the shared copy's weekly eBay sales (prices/watch.json). Korean Pokémon (28 Nov 2026, his rule: Pokémon of every country is Pokémon): booster boxes of the Korean releases, named by their sets as Korean shops list them (Terastal Festival ex, Battle Partners, Heat Wave Arena, The Glory of Team Rocket, Black Bolt, White Flare, Mega Brave, Mega Symphonia, Inferno X); priced weekly from eBay sales (prices/watch.json, game pokemon). Topps Pokémon sealed (29 Nov 2026): packs, boxes and the Squirtle tin from PriceCharting's lists (pictures from its picture store), three packs from Bulbapedia (Johto Series 1, Johto Series 3 Europe, Advanced Challenge); pictures on Minty's server. Topps products with no picture yet (placeholder): the other Series 1 tins and the five Series 2 tins (Elite Fourum's Topps Collecting Guide; Series 2 tins named by who is on them), Chrome Series 2 box, Johto Series 3 box, Advanced pack, Advanced Challenge box, Johto League Champions pack. More Topps (29 Nov 2026): small boxes and the Rainbow vs Silver foil boxes and packs (Elite Fourum's guide: the collectors logo marks Rainbow foil, price-tag packs are Silver), Johto League Champions box and pack, Advanced pack, Advanced Challenge box and Bonus Box, Chrome Series 2 box and blister pack, the Series 2 Ash/Misty/Brock tin; pictures from the guide, a shop page each for the Chrome Series 2 box and the tin. Pictures with a shop's watermark are not used. The Johto Series 3 box was taken out: no source shows one. One Piece Japan-only products (his order 13 Dec 2026, option 2: every Japanese special product sold in Japan only): from the official Japanese site's product list (onepiece-cardgame.com/products, その他) – products with cards that no price list carries yet; set 'Japanese Exclusives', year from the official release or delivery date (none where the site gives none), pictures from the official product pages (copied to Marty's storage); 'ebay': true – priced ahead of time on the shared eBay-sales list (prices/slabs.json), so a product has its price the moment it is added.",
  "products": [
   {
@@ -697,7 +697,8 @@
    "year": "2026",
    "aka": "公認店限定 ONE PIECE HEROINES PRECIOUS BOX Heroines Precious Box EB-05 EB05 Heroines Edition vol.2 Nami Robin",
    "image": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/09/30/PcitEZAiKxxK3V1K/img_item01.webp",
-   "ebay": true
+   "ebay": true,
+   "cards": []
   },
   {
    "game": "onepiece",
@@ -706,7 +707,51 @@
    "year": "2026",
    "aka": "プレミアムカードコレクション 6 assort vol.2 BANDAI CARD GAMES Fest 26-27",
    "image": "https://media.karousell.com/media/photos/products/2026/12/1/one_piece_premium_card_collect_1796108266_d66a6cde_progressive.jpg",
-   "ebay": true
+   "ebay": true,
+   "cards": [
+    {
+     "no": "EB03-052",
+     "name": "Shirahoshi",
+     "ra": "",
+     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/asia-en/product/2026/09/02/I9COa7UEL5P7ixk0/img_EB03-052.webp",
+     "src": "onepiece-cardgame.com/products/collection-6assort-vol2.html"
+    },
+    {
+     "no": "EB04-032",
+     "name": "Queen",
+     "ra": "",
+     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/asia-en/product/2026/09/02/tNM4PmRMiVAWK9uw/img_EB04-032.webp",
+     "src": "onepiece-cardgame.com/products/collection-6assort-vol2.html"
+    },
+    {
+     "no": "OP13-027",
+     "name": "Sanji",
+     "ra": "",
+     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/asia-en/product/2026/09/02/XXrOzCqaejIWki4u/img_OP13-027.webp",
+     "src": "onepiece-cardgame.com/products/collection-6assort-vol2.html"
+    },
+    {
+     "no": "OP15-020",
+     "name": "Fire Fist",
+     "ra": "",
+     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/asia-en/product/2026/09/02/tGsLuxZbeVOtat1R/img_OP15-020.webp",
+     "src": "onepiece-cardgame.com/products/collection-6assort-vol2.html"
+    },
+    {
+     "no": "OP16-095",
+     "name": "Monkey.D.Luffy",
+     "ra": "",
+     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/asia-en/product/2026/09/02/SBWqgNbxQ9cFsJMT/img_OP16-095.webp",
+     "src": "onepiece-cardgame.com/products/collection-6assort-vol2.html"
+    },
+    {
+     "no": "ST22-015",
+     "name": "I Am Whitebeard!!",
+     "ra": "",
+     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/asia-en/product/2026/09/02/UMxsG1wJPiN73kNQ/img_ST22-015.webp",
+     "src": "onepiece-cardgame.com/products/collection-6assort-vol2.html"
+    }
+   ]
   },
   {
    "game": "onepiece",
@@ -715,25 +760,71 @@
    "year": "",
    "aka": "オフィシャルプレイマット&カードセット ルフィ&ボニー BANDAI CARD GAMES Fest 26-27",
    "image": "https://media.karousell.com/media/photos/products/2026/12/6/one_piece_card_game_playmat__c_1796546907_c04fb5cc_progressive.jpg",
-   "ebay": true
+   "ebay": true,
+   "cards": [
+    {
+     "no": "EB04-001",
+     "name": "Jewelry Bonney",
+     "ja": "ジュエリー・ボニー",
+     "ra": "L",
+     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/asia-en/product/2026/09/02/SJLthVZbpZvTzwCC/img_item03.webp",
+     "src": "onepiece-cardgame.com/products/playmat_liffy-bonney.html"
+    }
+   ]
   },
   {
    "game": "onepiece",
    "name": "Official Playmat & Card Set -Flame-Flame Fruit Battle Edition-",
    "set": "Japanese Exclusives",
    "year": "2026",
-   "aka": "イベント会場限定 オフィシャルプレイマット＆カードセット メラメラの実争奪戦Edition Mera Mera",
+   "aka": "イベント会場限定 オフィシャルプレイマット＆カードセット メラメラの実争奪戦Edition Mera Mera Flame-Flame Fruit Coliseum Edition Coliseum",
    "image": "",
-   "ebay": true
+   "ebay": true,
+   "cards": [
+    {
+     "no": "OP16-001",
+     "name": "Portgas.D.Ace",
+     "ja": "ポートガス・Ｄ・エース",
+     "ra": "L",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP16-001_p2.png",
+     "src": "onepiece-cardgame.com card list"
+    }
+   ]
   },
   {
    "game": "onepiece",
    "name": "Premium Card Collection -Flame-Flame Fruit Battle Edition-",
    "set": "Japanese Exclusives",
    "year": "2026",
-   "aka": "イベント会場限定 プレミアムカードコレクション メラメラの実争奪戦Edition Mera Mera",
+   "aka": "イベント会場限定 プレミアムカードコレクション メラメラの実争奪戦Edition Mera Mera Flame-Flame Fruit Coliseum Edition Coliseum",
    "image": "",
-   "ebay": true
+   "ebay": true,
+   "cards": [
+    {
+     "no": "P-152",
+     "name": "Edward.Newgate",
+     "ja": "エドワード・ニューゲート",
+     "ra": "P",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/P-152_p1.png",
+     "src": "onepiece-cardgame.com card list"
+    },
+    {
+     "no": "P-153",
+     "name": "Portgas.D.Ace",
+     "ja": "ポートガス・D・エース",
+     "ra": "P",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/P-153_p1.png",
+     "src": "onepiece-cardgame.com card list"
+    },
+    {
+     "no": "P-154",
+     "name": "Monkey.D.Luffy",
+     "ja": "モンキー・D・ルフィ",
+     "ra": "P",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/P-154_p1.png",
+     "src": "onepiece-cardgame.com card list"
+    }
+   ]
   },
   {
    "game": "onepiece",
@@ -742,7 +833,93 @@
    "year": "",
    "aka": "イベント会場限定 プレミアムカードコレクション ベストセレクション vol.7 Championship 26-27 Season 2",
    "image": "",
-   "ebay": true
+   "ebay": true,
+   "cards": [
+    {
+     "no": "OP15-023",
+     "name": "Arlong",
+     "ra": "",
+     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/uMG0pYEjpu1nLcoA/img_OP15-023.webp",
+     "src": "onepiece-cardgame.com/products/card_collection_007.html"
+    },
+    {
+     "no": "OP15-040",
+     "name": "Viola",
+     "ra": "",
+     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/OWjAwwf6gkmhJpON/img_OP15-040.webp",
+     "src": "onepiece-cardgame.com/products/card_collection_007.html"
+    },
+    {
+     "no": "OP15-067",
+     "name": "Shura",
+     "ra": "",
+     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/lxh3Wb6QWjb8Svez/img_OP15-067.webp",
+     "src": "onepiece-cardgame.com/products/card_collection_007.html"
+    },
+    {
+     "no": "OP15-076",
+     "name": "Lightning Beast Kiten",
+     "ra": "",
+     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/fFqrlSO1zFrtjLXz/img_OP15-076.webp",
+     "src": "onepiece-cardgame.com/products/card_collection_007.html"
+    },
+    {
+     "no": "OP16-011",
+     "name": "Vista",
+     "ra": "",
+     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/euFqESPAKnjtLPpe/img_OP16-011.webp",
+     "src": "onepiece-cardgame.com/products/card_collection_007.html"
+    },
+    {
+     "no": "OP16-027",
+     "name": "Jinbe",
+     "ra": "",
+     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/IcZqGGkfM3HKvUVg/img_OP16-027.webp",
+     "src": "onepiece-cardgame.com/products/card_collection_007.html"
+    },
+    {
+     "no": "OP16-054",
+     "name": "Mr.1 (Daz.Bonez)",
+     "ra": "",
+     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/Cs0LgWuL1JvnSxfT/img_OP16-054.webp",
+     "src": "onepiece-cardgame.com/products/card_collection_007.html"
+    },
+    {
+     "no": "OP16-091",
+     "name": "Nami",
+     "ra": "",
+     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/VobqM1585Up1zpiQ/img_OP16-091.webp",
+     "src": "onepiece-cardgame.com/products/card_collection_007.html"
+    },
+    {
+     "no": "OP16-096",
+     "name": "Yamato",
+     "ra": "",
+     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/Uht3WjlXuQ0TyIwG/img_OP16-096.webp",
+     "src": "onepiece-cardgame.com/products/card_collection_007.html"
+    },
+    {
+     "no": "OP16-110",
+     "name": "Vasco Shot",
+     "ra": "",
+     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/AcwbEqiLqRoXTU3u/img_OP16-110.webp",
+     "src": "onepiece-cardgame.com/products/card_collection_007.html"
+    },
+    {
+     "no": "OP17-016",
+     "name": "Rakuyo",
+     "ra": "",
+     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/product/2026/08/17/RWcU3ZJQs4zmcycI/img_OP17-016.webp",
+     "src": "onepiece-cardgame.com/products/card_collection_007.html"
+    },
+    {
+     "no": "OP17-103",
+     "name": "Charlotte Katakuri",
+     "ra": "",
+     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/product/2026/08/17/K75Vlf9qXIVBMP3L/img_OP17-103.webp",
+     "src": "onepiece-cardgame.com/products/card_collection_007.html"
+    }
+   ]
   },
   {
    "game": "onepiece",
@@ -751,7 +928,8 @@
    "year": "2026",
    "aka": "プレミアムカードコレクション 熊本県スペシャル Kumamoto Prefecture",
    "image": "https://media.karousell.com/media/photos/products/2026/2/24/one_piece_card_game_premium_ca_1771972108_37c03cf1.jpg",
-   "ebay": true
+   "ebay": true,
+   "cards": []
   },
   {
    "game": "onepiece",
@@ -760,7 +938,57 @@
    "year": "2025",
    "aka": "BASE SHOP限定 BASE SHOPリミテッドカードコレクション vol.1",
    "image": "https://www.onepiece-cardgame.com/renewal/images/products/other/cardcollection-baseshop001/img_item01.webp",
-   "ebay": true
+   "ebay": true,
+   "cards": [
+    {
+     "no": "OP05-098",
+     "name": "Enel",
+     "ja": "エネル",
+     "ra": "L",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP05-098_p4.png",
+     "src": "onepiece-cardgame.com card list"
+    },
+    {
+     "no": "OP06-021",
+     "name": "Perona",
+     "ja": "ペローナ",
+     "ra": "L",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP06-021_p3.png",
+     "src": "onepiece-cardgame.com card list"
+    },
+    {
+     "no": "OP08-001",
+     "name": "Tony Tony.Chopper",
+     "ja": "トニートニー・チョッパー",
+     "ra": "L",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP08-001_p3.png",
+     "src": "onepiece-cardgame.com card list"
+    },
+    {
+     "no": "OP10-003",
+     "name": "Sugar",
+     "ja": "シュガー",
+     "ra": "L",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP10-003_p2.png",
+     "src": "onepiece-cardgame.com card list"
+    },
+    {
+     "no": "OP10-042",
+     "name": "Usopp",
+     "ja": "ウソップ",
+     "ra": "L",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP10-042_p3.png",
+     "src": "onepiece-cardgame.com card list"
+    },
+    {
+     "no": "ST21-001",
+     "name": "Monkey.D.Luffy",
+     "ja": "モンキー・D・ルフィ",
+     "ra": "L",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/ST21-001_p2.png",
+     "src": "onepiece-cardgame.com card list"
+    }
+   ]
   },
   {
    "game": "onepiece",
@@ -769,7 +997,16 @@
    "year": "2026",
    "aka": "イベント会場限定 オフィシャルプレイマット&カードセット Whole Cake Island Arc",
    "image": "https://i.ebayimg.com/images/g/p1EAAeSwdk9q1Xtd/s-l1600.webp",
-   "ebay": true
+   "ebay": true,
+   "cards": [
+    {
+     "no": "OP11-041",
+     "name": "Nami (Whole Cake Island Arc)",
+     "ra": "L",
+     "img": "https://files.martytcg.com/pics/MT-AZA9GR-front.jpg",
+     "src": "TCGplayer Promotion Cards MT-AZA9GR; altema: attached to the Whole Cake Island Arc playmat (2026.2.5)"
+    }
+   ]
   },
   {
    "game": "onepiece",
@@ -778,7 +1015,17 @@
    "year": "2025",
    "aka": "プレミアムバンダイ プレミアムカードコレクション ONE PIECE DAY'25 One Piece Day 2025",
    "image": "https://i.ebayimg.com/images/g/n2UAAeSwh7Ro9oSj/s-l1600.webp",
-   "ebay": true
+   "ebay": true,
+   "cards": [
+    {
+     "no": "P-110",
+     "name": "Monkey.D.Luffy",
+     "ja": "モンキー・D・ルフィ",
+     "ra": "P",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/P-110.png",
+     "src": "onepiece-cardgame.com card list"
+    }
+   ]
   },
   {
    "game": "onepiece",
@@ -787,7 +1034,17 @@
    "year": "2025",
    "aka": "プレミアムバンダイ プレミアムカードコレクション ONE PIECE DAY'24 One Piece Day 2024",
    "image": "https://assets.catawiki.nl/assets/2025/2/7/c/d/6/cd6fdfeb-b1a3-4a6e-b847-0316ade2eddd.jpg",
-   "ebay": true
+   "ebay": true,
+   "cards": [
+    {
+     "no": "OP07-109",
+     "name": "Monkey.D.Luffy",
+     "ja": "モンキー・D・ルフィ",
+     "ra": "SR",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP07-109_p2.png",
+     "src": "onepiece-cardgame.com card list"
+    }
+   ]
   },
   {
    "game": "onepiece",
@@ -796,7 +1053,33 @@
    "year": "2023",
    "aka": "プレミアムバンダイ ONE PIECE カードゲーム 1st ANNIVERSARY SET",
    "image": "https://i.ebayimg.com/images/g/Wm4AAeSw5VxqeMAx/s-l1600.webp",
-   "ebay": true
+   "ebay": true,
+   "cards": [
+    {
+     "no": "OP01-006",
+     "name": "Otama",
+     "ja": "お玉",
+     "ra": "UC",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-006_p4.png",
+     "src": "onepiece-cardgame.com card list"
+    },
+    {
+     "no": "OP02-015",
+     "name": "Makino",
+     "ja": "マキノ",
+     "ra": "UC",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP02-015_p3.png",
+     "src": "onepiece-cardgame.com card list"
+    },
+    {
+     "no": "OP03-013",
+     "name": "Marco",
+     "ja": "マルコ",
+     "ra": "SR",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP03-013_p3.png",
+     "src": "onepiece-cardgame.com card list"
+    }
+   ]
   },
   {
    "game": "onepiece",
@@ -805,7 +1088,128 @@
    "year": "2024",
    "aka": "プレミアムブースター ONE PIECE CARD THE BEST ストレージボックスセット PRB-01 PRB01",
    "image": "https://i.ebayimg.com/images/g/9uIAAeSw23FqREeg/s-l1600.webp",
-   "ebay": true
+   "ebay": true,
+   "cards": [
+    {
+     "no": "EB01-043",
+     "name": "Spandine",
+     "ja": "スパンダイン",
+     "ra": "R",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB01-043_p1.png",
+     "src": "onepiece-cardgame.com card list"
+    },
+    {
+     "no": "EB01-043",
+     "name": "Spandine (Parallel)",
+     "ja": "スパンダイン",
+     "ra": "R",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB01-043_p2.png",
+     "src": "onepiece-cardgame.com card list",
+     "pv": 1
+    },
+    {
+     "no": "OP05-093",
+     "name": "Rob Lucci",
+     "ja": "ロブ・ルッチ",
+     "ra": "SR",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP05-093_p3.png",
+     "src": "onepiece-cardgame.com card list"
+    },
+    {
+     "no": "OP05-093",
+     "name": "Rob Lucci (Parallel)",
+     "ja": "ロブ・ルッチ",
+     "ra": "SR",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP05-093_p4.png",
+     "src": "onepiece-cardgame.com card list",
+     "pv": 1
+    },
+    {
+     "no": "OP08-105",
+     "name": "Jewelry Bonney",
+     "ja": "ジュエリー・ボニー",
+     "ra": "SR",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP08-105_p2.png",
+     "src": "onepiece-cardgame.com card list"
+    },
+    {
+     "no": "OP08-105",
+     "name": "Jewelry Bonney (Parallel)",
+     "ja": "ジュエリー・ボニー",
+     "ra": "SR",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP08-105_p3.png",
+     "src": "onepiece-cardgame.com card list",
+     "pv": 1
+    },
+    {
+     "no": "ST01-007",
+     "name": "Nami",
+     "ja": "ナミ",
+     "ra": "C",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/ST01-007_p6.png",
+     "src": "onepiece-cardgame.com card list"
+    },
+    {
+     "no": "ST01-007",
+     "name": "Nami (Parallel)",
+     "ja": "ナミ",
+     "ra": "C",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/ST01-007_p7.png",
+     "src": "onepiece-cardgame.com card list",
+     "pv": 1
+    },
+    {
+     "no": "ST10-013",
+     "name": "Eustass\"Captain\"Kid",
+     "ja": "ユースタス・キッド",
+     "ra": "SR",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/ST10-013_p3.png",
+     "src": "onepiece-cardgame.com card list"
+    },
+    {
+     "no": "ST10-013",
+     "name": "Eustass\"Captain\"Kid (Parallel)",
+     "ja": "ユースタス・キッド",
+     "ra": "SR",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/ST10-013_p4.png",
+     "src": "onepiece-cardgame.com card list",
+     "pv": 1
+    },
+    {
+     "no": "ST16-001",
+     "name": "Uta",
+     "ja": "ウタ",
+     "ra": "SR",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/ST16-001_p1.png",
+     "src": "onepiece-cardgame.com card list"
+    },
+    {
+     "no": "ST16-001",
+     "name": "Uta (Parallel)",
+     "ja": "ウタ",
+     "ra": "SR",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/ST16-001_p2.png",
+     "src": "onepiece-cardgame.com card list",
+     "pv": 1
+    },
+    {
+     "no": "ST17-004",
+     "name": "Boa Hancock",
+     "ja": "ボア・ハンコック",
+     "ra": "SR",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/ST17-004_p1.png",
+     "src": "onepiece-cardgame.com card list"
+    },
+    {
+     "no": "ST17-004",
+     "name": "Boa Hancock (Parallel)",
+     "ja": "ボア・ハンコック",
+     "ra": "SR",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/ST17-004_p2.png",
+     "src": "onepiece-cardgame.com card list",
+     "pv": 1
+    }
+   ]
   },
   {
    "game": "onepiece",
@@ -814,7 +1218,17 @@
    "year": "2024",
    "aka": "イベント会場限定 チャンピオンシップセット2023 旧四皇",
    "image": "https://i.ebayimg.com/images/g/7d0AAeSwxxRpfbza/s-l1600.webp",
-   "ebay": true
+   "ebay": true,
+   "cards": [
+    {
+     "no": "OP02-001",
+     "name": "Edward.Newgate",
+     "ja": "エドワード・ニューゲート",
+     "ra": "L",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP02-001_p3.png",
+     "src": "onepiece-cardgame.com card list"
+    }
+   ]
   },
   {
    "game": "onepiece",
@@ -823,7 +1237,17 @@
    "year": "2023",
    "aka": "イベント会場限定 チャンピオンシップセット2023 エース サボ ルフィ",
    "image": "https://i.ebayimg.com/images/g/xvwAAeSwsfJpfsPt/s-l1600.webp",
-   "ebay": true
+   "ebay": true,
+   "cards": [
+    {
+     "no": "OP03-001",
+     "name": "Portgas.D.Ace",
+     "ja": "ポートガス・D・エース",
+     "ra": "L",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP03-001_p2.png",
+     "src": "onepiece-cardgame.com card list"
+    }
+   ]
   },
   {
    "game": "onepiece",
@@ -832,7 +1256,17 @@
    "year": "2022",
    "aka": "プレミアムバンダイ チャンピオンシップセット2022 ユースタス・キッド",
    "image": "https://i.ebayimg.com/images/g/BLQAAOSw5ihmCQQf/s-l1600.webp",
-   "ebay": true
+   "ebay": true,
+   "cards": [
+    {
+     "no": "P-003",
+     "name": "Eustass\"Captain\"Kid",
+     "ja": "ユースタス・キッド",
+     "ra": "P",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/P-003_p1.png",
+     "src": "onepiece-cardgame.com card list"
+    }
+   ]
   },
   {
    "game": "onepiece",
@@ -841,7 +1275,17 @@
    "year": "2022",
    "aka": "プレミアムバンダイ チャンピオンシップセット2022 トラファルガー・ロー",
    "image": "",
-   "ebay": true
+   "ebay": true,
+   "cards": [
+    {
+     "no": "ST03-008",
+     "name": "Trafalgar Law",
+     "ja": "トラファルガー・ロー",
+     "ra": "C",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/ST03-008_p1.png",
+     "src": "onepiece-cardgame.com card list"
+    }
+   ]
   },
   {
    "game": "onepiece",
@@ -850,7 +1294,8 @@
    "year": "2022",
    "aka": "プレミアムバンダイ チャンピオンシップセット2022 シャンクス",
    "image": "https://i.ebayimg.com/images/g/OWUAAOSwGj9mCClI/s-l1600.webp",
-   "ebay": true
+   "ebay": true,
+   "cards": []
   },
   {
    "game": "onepiece",
@@ -859,7 +1304,8 @@
    "year": "2022",
    "aka": "プレミアムバンダイ チャンピオンシップセット2022 ナミ",
    "image": "https://i.ebayimg.com/images/g/I34AAeSwajlpyX1x/s-l1600.webp",
-   "ebay": true
+   "ebay": true,
+   "cards": []
   },
   {
    "game": "onepiece",
@@ -868,7 +1314,8 @@
    "year": "2022",
    "aka": "プレミアムバンダイ チャンピオンシップセット2022 ポートガス・D・エース",
    "image": "https://i.ebayimg.com/images/g/OYgAAeSwbzRpygSl/s-l1600.webp",
-   "ebay": true
+   "ebay": true,
+   "cards": []
   },
   {
    "game": "onepiece",
@@ -877,7 +1324,8 @@
    "year": "2022",
    "aka": "プレミアムバンダイ チャンピオンシップセット2022 ヤマト",
    "image": "https://i.ebayimg.com/images/g/CVwAAeSwVKxq01AJ/s-l1600.webp",
-   "ebay": true
+   "ebay": true,
+   "cards": []
   },
   {
    "game": "onepiece",
@@ -886,7 +1334,8 @@
    "year": "2022",
    "aka": "プレミアムバンダイ JUMP SHOP限定 麦わらストア限定 ストレージボックス×ドン!!カードセット Storage Box DON Card Set",
    "image": "https://i.ebayimg.com/images/g/f94AAeSwPIZp~fcx/s-l1600.webp",
-   "ebay": true
+   "ebay": true,
+   "cards": []
   }
  ],
  "rejectedImages": [
