@@ -1,5 +1,5 @@
 {
- "rev": "2026-12-14T23:00",
+ "rev": "2026-12-14T23:20",
  "note": "Sealed products of games no free source lists yet. Names and sets from the makers' own sites and Kickstarter pages; pictures from the makers' sites, their Kickstarter pages and the Game-O-Storus shop (gameostorus.com). No prices. Pokémon Chinese: products PokeInvest does not list yet, named as PokeInvest names them (set 'Chinese Gem Pack 7', 'Booster Box') so Minty links them to PokeInvest's price by itself once it lists them; pictures are the owner's own photos, kept on Minty's site (minty-tcg.pages.dev/pictures, list in pictures.json) – not in the app. Cataclysm Arcade (his order, 28 Nov 2026): products as Mothership Games, distributors and the Kickstarter name them; no pictures yet; priced from the shared copy's weekly eBay sales (prices/watch.json). Korean Pokémon (28 Nov 2026, his rule: Pokémon of every country is Pokémon): booster boxes of the Korean releases, named by their sets as Korean shops list them (Terastal Festival ex, Battle Partners, Heat Wave Arena, The Glory of Team Rocket, Black Bolt, White Flare, Mega Brave, Mega Symphonia, Inferno X); priced weekly from eBay sales (prices/watch.json, game pokemon). Topps Pokémon sealed (29 Nov 2026): packs, boxes and the Squirtle tin from PriceCharting's lists (pictures from its picture store), three packs from Bulbapedia (Johto Series 1, Johto Series 3 Europe, Advanced Challenge); pictures on Minty's server. Topps products with no picture yet (placeholder): the other Series 1 tins and the five Series 2 tins (Elite Fourum's Topps Collecting Guide; Series 2 tins named by who is on them), Chrome Series 2 box, Johto Series 3 box, Advanced pack, Advanced Challenge box, Johto League Champions pack. More Topps (29 Nov 2026): small boxes and the Rainbow vs Silver foil boxes and packs (Elite Fourum's guide: the collectors logo marks Rainbow foil, price-tag packs are Silver), Johto League Champions box and pack, Advanced pack, Advanced Challenge box and Bonus Box, Chrome Series 2 box and blister pack, the Series 2 Ash/Misty/Brock tin; pictures from the guide, a shop page each for the Chrome Series 2 box and the tin. Pictures with a shop's watermark are not used. The Johto Series 3 box was taken out: no source shows one. One Piece Japan-only products (his order 13 Dec 2026, option 2: every Japanese special product sold in Japan only): from the official Japanese site's product list (onepiece-cardgame.com/products, その他) – products with cards that no price list carries yet; set 'Japanese Exclusives', year from the official release or delivery date (none where the site gives none), pictures from the official product pages (copied to Marty's storage); 'ebay': true – priced ahead of time on the shared eBay-sales list (prices/slabs.json), so a product has its price the moment it is added.",
  "products": [
   {
@@ -712,42 +712,42 @@
     {
      "no": "EB03-052",
      "name": "Shirahoshi",
-     "ra": "",
+     "ra": "R",
      "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/asia-en/product/2026/09/02/I9COa7UEL5P7ixk0/img_EB03-052.webp",
      "src": "onepiece-cardgame.com/products/collection-6assort-vol2.html"
     },
     {
      "no": "EB04-032",
      "name": "Queen",
-     "ra": "",
+     "ra": "R",
      "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/asia-en/product/2026/09/02/tNM4PmRMiVAWK9uw/img_EB04-032.webp",
      "src": "onepiece-cardgame.com/products/collection-6assort-vol2.html"
     },
     {
      "no": "OP13-027",
      "name": "Sanji",
-     "ra": "",
+     "ra": "R",
      "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/asia-en/product/2026/09/02/XXrOzCqaejIWki4u/img_OP13-027.webp",
      "src": "onepiece-cardgame.com/products/collection-6assort-vol2.html"
     },
     {
      "no": "OP15-020",
      "name": "Fire Fist",
-     "ra": "",
+     "ra": "R",
      "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/asia-en/product/2026/09/02/tGsLuxZbeVOtat1R/img_OP15-020.webp",
      "src": "onepiece-cardgame.com/products/collection-6assort-vol2.html"
     },
     {
      "no": "OP16-095",
      "name": "Monkey.D.Luffy",
-     "ra": "",
+     "ra": "R",
      "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/asia-en/product/2026/09/02/SBWqgNbxQ9cFsJMT/img_OP16-095.webp",
      "src": "onepiece-cardgame.com/products/collection-6assort-vol2.html"
     },
     {
      "no": "ST22-015",
      "name": "I Am Whitebeard!!",
-     "ra": "",
+     "ra": "C",
      "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/asia-en/product/2026/09/02/UMxsG1wJPiN73kNQ/img_ST22-015.webp",
      "src": "onepiece-cardgame.com/products/collection-6assort-vol2.html"
     }
@@ -838,84 +838,84 @@
     {
      "no": "OP15-023",
      "name": "Arlong",
-     "ra": "",
+     "ra": "R",
      "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/uMG0pYEjpu1nLcoA/img_OP15-023.webp",
      "src": "onepiece-cardgame.com/products/card_collection_007.html"
     },
     {
      "no": "OP15-040",
      "name": "Viola",
-     "ra": "",
+     "ra": "R",
      "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/OWjAwwf6gkmhJpON/img_OP15-040.webp",
      "src": "onepiece-cardgame.com/products/card_collection_007.html"
     },
     {
      "no": "OP15-067",
      "name": "Shura",
-     "ra": "",
+     "ra": "R",
      "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/lxh3Wb6QWjb8Svez/img_OP15-067.webp",
      "src": "onepiece-cardgame.com/products/card_collection_007.html"
     },
     {
      "no": "OP15-076",
      "name": "Lightning Beast Kiten",
-     "ra": "",
+     "ra": "UC",
      "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/fFqrlSO1zFrtjLXz/img_OP15-076.webp",
      "src": "onepiece-cardgame.com/products/card_collection_007.html"
     },
     {
      "no": "OP16-011",
      "name": "Vista",
-     "ra": "",
+     "ra": "R",
      "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/euFqESPAKnjtLPpe/img_OP16-011.webp",
      "src": "onepiece-cardgame.com/products/card_collection_007.html"
     },
     {
      "no": "OP16-027",
      "name": "Jinbe",
-     "ra": "",
+     "ra": "R",
      "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/IcZqGGkfM3HKvUVg/img_OP16-027.webp",
      "src": "onepiece-cardgame.com/products/card_collection_007.html"
     },
     {
      "no": "OP16-054",
      "name": "Mr.1 (Daz.Bonez)",
-     "ra": "",
+     "ra": "R",
      "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/Cs0LgWuL1JvnSxfT/img_OP16-054.webp",
      "src": "onepiece-cardgame.com/products/card_collection_007.html"
     },
     {
      "no": "OP16-091",
      "name": "Nami",
-     "ra": "",
+     "ra": "R",
      "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/VobqM1585Up1zpiQ/img_OP16-091.webp",
      "src": "onepiece-cardgame.com/products/card_collection_007.html"
     },
     {
      "no": "OP16-096",
      "name": "Yamato",
-     "ra": "",
+     "ra": "R",
      "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/Uht3WjlXuQ0TyIwG/img_OP16-096.webp",
      "src": "onepiece-cardgame.com/products/card_collection_007.html"
     },
     {
      "no": "OP16-110",
      "name": "Vasco Shot",
-     "ra": "",
+     "ra": "R",
      "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/AcwbEqiLqRoXTU3u/img_OP16-110.webp",
      "src": "onepiece-cardgame.com/products/card_collection_007.html"
     },
     {
      "no": "OP17-016",
      "name": "Rakuyo",
-     "ra": "",
+     "ra": "UC",
      "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/product/2026/08/17/RWcU3ZJQs4zmcycI/img_OP17-016.webp",
      "src": "onepiece-cardgame.com/products/card_collection_007.html"
     },
     {
      "no": "OP17-103",
      "name": "Charlotte Katakuri",
-     "ra": "",
+     "ra": "UC",
      "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/product/2026/08/17/K75Vlf9qXIVBMP3L/img_OP17-103.webp",
      "src": "onepiece-cardgame.com/products/card_collection_007.html"
     }
