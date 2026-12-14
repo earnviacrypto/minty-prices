@@ -6,6 +6,7 @@ on:
     inputs:
       slabs_per_run: { description: 'Items the eBay-sales step reads this run (25 normally; more after a rules change)', default: '25' }
       savecheck: { description: 'Raw cards read now for the search-saving check (0 normally)', default: '0' }
+      repull: { description: "Read today's TCGplayer lists again now (1) – after a new field is added", default: '0' }
   push: # a change to the job runs it at once
     branches: [main]
     paths: ['.github/workflows/prices.yml', 'auth/refresh.enc']
@@ -48,6 +49,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           MAX_MINUTES: '300'
+          FORCE_PULL: ${{ github.event.inputs.repull }}
       - name: Deals
         if: always()
         run: node build/deals.js
