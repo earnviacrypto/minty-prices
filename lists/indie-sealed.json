@@ -1,5 +1,5 @@
 {
- "rev": "2026-12-14T23:20",
+ "rev": "2026-12-14T23:50",
  "note": "Sealed products of games no free source lists yet. Names and sets from the makers' own sites and Kickstarter pages; pictures from the makers' sites, their Kickstarter pages and the Game-O-Storus shop (gameostorus.com). No prices. Pokémon Chinese: products PokeInvest does not list yet, named as PokeInvest names them (set 'Chinese Gem Pack 7', 'Booster Box') so Minty links them to PokeInvest's price by itself once it lists them; pictures are the owner's own photos, kept on Minty's site (minty-tcg.pages.dev/pictures, list in pictures.json) – not in the app. Cataclysm Arcade (his order, 28 Nov 2026): products as Mothership Games, distributors and the Kickstarter name them; no pictures yet; priced from the shared copy's weekly eBay sales (prices/watch.json). Korean Pokémon (28 Nov 2026, his rule: Pokémon of every country is Pokémon): booster boxes of the Korean releases, named by their sets as Korean shops list them (Terastal Festival ex, Battle Partners, Heat Wave Arena, The Glory of Team Rocket, Black Bolt, White Flare, Mega Brave, Mega Symphonia, Inferno X); priced weekly from eBay sales (prices/watch.json, game pokemon). Topps Pokémon sealed (29 Nov 2026): packs, boxes and the Squirtle tin from PriceCharting's lists (pictures from its picture store), three packs from Bulbapedia (Johto Series 1, Johto Series 3 Europe, Advanced Challenge); pictures on Minty's server. Topps products with no picture yet (placeholder): the other Series 1 tins and the five Series 2 tins (Elite Fourum's Topps Collecting Guide; Series 2 tins named by who is on them), Chrome Series 2 box, Johto Series 3 box, Advanced pack, Advanced Challenge box, Johto League Champions pack. More Topps (29 Nov 2026): small boxes and the Rainbow vs Silver foil boxes and packs (Elite Fourum's guide: the collectors logo marks Rainbow foil, price-tag packs are Silver), Johto League Champions box and pack, Advanced pack, Advanced Challenge box and Bonus Box, Chrome Series 2 box and blister pack, the Series 2 Ash/Misty/Brock tin; pictures from the guide, a shop page each for the Chrome Series 2 box and the tin. Pictures with a shop's watermark are not used. The Johto Series 3 box was taken out: no source shows one. One Piece Japan-only products (his order 13 Dec 2026, option 2: every Japanese special product sold in Japan only): from the official Japanese site's product list (onepiece-cardgame.com/products, その他) – products with cards that no price list carries yet; set 'Japanese Exclusives', year from the official release or delivery date (none where the site gives none), pictures from the official product pages (copied to Marty's storage); 'ebay': true – priced ahead of time on the shared eBay-sales list (prices/slabs.json), so a product has its price the moment it is added.",
  "products": [
   {
@@ -1295,7 +1295,16 @@
    "aka": "プレミアムバンダイ チャンピオンシップセット2022 シャンクス",
    "image": "https://i.ebayimg.com/images/g/OWUAAOSwGj9mCClI/s-l1600.webp",
    "ebay": true,
-   "cards": []
+   "cards": [
+    {
+     "no": "ST03-008",
+     "name": "Trafalgar Law",
+     "ja": "トラファルガー・ロー",
+     "ra": "C",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/ST03-008_p1.png",
+     "src": "Law card in the Shanks set – Premium Bandai lottery text, quoted by daiz18.com and magi.camp"
+    }
+   ]
   },
   {
    "game": "onepiece",
@@ -1305,7 +1314,16 @@
    "aka": "プレミアムバンダイ チャンピオンシップセット2022 ナミ",
    "image": "https://i.ebayimg.com/images/g/I34AAeSwajlpyX1x/s-l1600.webp",
    "ebay": true,
-   "cards": []
+   "cards": [
+    {
+     "no": "P-003",
+     "name": "Eustass\"Captain\"Kid",
+     "ja": "ユースタス・キッド",
+     "ra": "P",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/P-003_p1.png",
+     "src": "Kid card in the Nami set – Premium Bandai lottery text, quoted by daiz18.com and magi.camp"
+    }
+   ]
   },
   {
    "game": "onepiece",
@@ -1315,7 +1333,16 @@
    "aka": "プレミアムバンダイ チャンピオンシップセット2022 ポートガス・D・エース",
    "image": "https://i.ebayimg.com/images/g/OYgAAeSwbzRpygSl/s-l1600.webp",
    "ebay": true,
-   "cards": []
+   "cards": [
+    {
+     "no": "P-003",
+     "name": "Eustass\"Captain\"Kid",
+     "ja": "ユースタス・キッド",
+     "ra": "P",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/P-003_p1.png",
+     "src": "Kid card in the Ace set – Premium Bandai lottery text, quoted by daiz18.com and magi.camp"
+    }
+   ]
   },
   {
    "game": "onepiece",
@@ -1325,7 +1352,15 @@
    "aka": "プレミアムバンダイ チャンピオンシップセット2022 ヤマト",
    "image": "https://i.ebayimg.com/images/g/CVwAAeSwVKxq01AJ/s-l1600.webp",
    "ebay": true,
-   "cards": []
+   "cards": [
+    {
+     "no": "P-001",
+     "name": "Monkey.D.Luffy",
+     "ra": "P",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/P-001_p2.png",
+     "src": "onepiece-cardgame.com cardlist (チャンピオンシップセット2022); Premium Bandai text: P-001 parallel art in the Yamato set"
+    }
+   ]
   },
   {
    "game": "onepiece",
