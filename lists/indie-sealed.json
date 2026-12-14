@@ -1,5 +1,5 @@
 {
- "rev": "2026-12-14T23:50",
+ "rev": "2026-12-15T00:30",
  "note": "Sealed products of games no free source lists yet. Names and sets from the makers' own sites and Kickstarter pages; pictures from the makers' sites, their Kickstarter pages and the Game-O-Storus shop (gameostorus.com). No prices. Pokémon Chinese: products PokeInvest does not list yet, named as PokeInvest names them (set 'Chinese Gem Pack 7', 'Booster Box') so Minty links them to PokeInvest's price by itself once it lists them; pictures are the owner's own photos, kept on Minty's site (minty-tcg.pages.dev/pictures, list in pictures.json) – not in the app. Cataclysm Arcade (his order, 28 Nov 2026): products as Mothership Games, distributors and the Kickstarter name them; no pictures yet; priced from the shared copy's weekly eBay sales (prices/watch.json). Korean Pokémon (28 Nov 2026, his rule: Pokémon of every country is Pokémon): booster boxes of the Korean releases, named by their sets as Korean shops list them (Terastal Festival ex, Battle Partners, Heat Wave Arena, The Glory of Team Rocket, Black Bolt, White Flare, Mega Brave, Mega Symphonia, Inferno X); priced weekly from eBay sales (prices/watch.json, game pokemon). Topps Pokémon sealed (29 Nov 2026): packs, boxes and the Squirtle tin from PriceCharting's lists (pictures from its picture store), three packs from Bulbapedia (Johto Series 1, Johto Series 3 Europe, Advanced Challenge); pictures on Minty's server. Topps products with no picture yet (placeholder): the other Series 1 tins and the five Series 2 tins (Elite Fourum's Topps Collecting Guide; Series 2 tins named by who is on them), Chrome Series 2 box, Johto Series 3 box, Advanced pack, Advanced Challenge box, Johto League Champions pack. More Topps (29 Nov 2026): small boxes and the Rainbow vs Silver foil boxes and packs (Elite Fourum's guide: the collectors logo marks Rainbow foil, price-tag packs are Silver), Johto League Champions box and pack, Advanced pack, Advanced Challenge box and Bonus Box, Chrome Series 2 box and blister pack, the Series 2 Ash/Misty/Brock tin; pictures from the guide, a shop page each for the Chrome Series 2 box and the tin. Pictures with a shop's watermark are not used. The Johto Series 3 box was taken out: no source shows one. One Piece Japan-only products (his order 13 Dec 2026, option 2: every Japanese special product sold in Japan only): from the official Japanese site's product list (onepiece-cardgame.com/products, その他) – products with cards that no price list carries yet; set 'Japanese Exclusives', year from the official release or delivery date (none where the site gives none), pictures from the official product pages (copied to Marty's storage); 'ebay': true – priced ahead of time on the shared eBay-sales list (prices/slabs.json), so a product has its price the moment it is added.",
  "products": [
   {
@@ -698,7 +698,22 @@
    "aka": "公認店限定 ONE PIECE HEROINES PRECIOUS BOX Heroines Precious Box EB-05 EB05 Heroines Edition vol.2 Nami Robin",
    "image": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/09/30/PcitEZAiKxxK3V1K/img_item01.webp",
    "ebay": true,
-   "cards": []
+   "cards": [
+    {
+     "no": "DON",
+     "name": "DON!! Card (Nami & Robin)",
+     "ra": "DON",
+     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/09/30/I4yZQiqP2zoXfyWk/img_item05.webp",
+     "src": "onepiece-cardgame.com/products/heroines-box.html (特製ドン!!カード 1種10枚, 通常版かパラレル版)"
+    },
+    {
+     "no": "DON",
+     "name": "DON!! Card (Nami & Robin) (Parallel)",
+     "ra": "DON",
+     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/09/30/0iKSNaW3ksx9qhfy/img_item04.webp",
+     "src": "onepiece-cardgame.com/products/heroines-box.html (特製ドン!!カード 1種10枚, 通常版かパラレル版)"
+    }
+   ]
   },
   {
    "game": "onepiece",
@@ -929,7 +944,78 @@
    "aka": "プレミアムカードコレクション 熊本県スペシャル Kumamoto Prefecture",
    "image": "https://media.karousell.com/media/photos/products/2026/2/24/one_piece_card_game_premium_ca_1771972108_37c03cf1.jpg",
    "ebay": true,
-   "cards": []
+   "cards": [
+    {
+     "no": "DON",
+     "name": "DON!! Card (Kumamon & Luffy)",
+     "ra": "DON",
+     "img": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_kumamoto-sp/img_item02.webp",
+     "src": "onepiece-cardgame.com/products/other/premium-card_collection_kumamoto-sp.php (ドンカード 10種 各一枚ずつ); name as printed on the card"
+    },
+    {
+     "no": "DON",
+     "name": "DON!! Card (Roronoa Zoro)",
+     "ra": "DON",
+     "img": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_kumamoto-sp/img_item03.webp",
+     "src": "onepiece-cardgame.com/products/other/premium-card_collection_kumamoto-sp.php (ドンカード 10種 各一枚ずつ); name as printed on the card"
+    },
+    {
+     "no": "DON",
+     "name": "DON!! Card (Nami)",
+     "ra": "DON",
+     "img": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_kumamoto-sp/img_item04.webp",
+     "src": "onepiece-cardgame.com/products/other/premium-card_collection_kumamoto-sp.php (ドンカード 10種 各一枚ずつ); name as printed on the card"
+    },
+    {
+     "no": "DON",
+     "name": "DON!! Card (Usopp)",
+     "ra": "DON",
+     "img": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_kumamoto-sp/img_item05.webp",
+     "src": "onepiece-cardgame.com/products/other/premium-card_collection_kumamoto-sp.php (ドンカード 10種 各一枚ずつ); name as printed on the card"
+    },
+    {
+     "no": "DON",
+     "name": "DON!! Card (Sanji)",
+     "ra": "DON",
+     "img": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_kumamoto-sp/img_item06.webp",
+     "src": "onepiece-cardgame.com/products/other/premium-card_collection_kumamoto-sp.php (ドンカード 10種 各一枚ずつ); name as printed on the card"
+    },
+    {
+     "no": "DON",
+     "name": "DON!! Card (Tony Tony.Chopper)",
+     "ra": "DON",
+     "img": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_kumamoto-sp/img_item07.webp",
+     "src": "onepiece-cardgame.com/products/other/premium-card_collection_kumamoto-sp.php (ドンカード 10種 各一枚ずつ); name as printed on the card"
+    },
+    {
+     "no": "DON",
+     "name": "DON!! Card (Nico Robin)",
+     "ra": "DON",
+     "img": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_kumamoto-sp/img_item08.webp",
+     "src": "onepiece-cardgame.com/products/other/premium-card_collection_kumamoto-sp.php (ドンカード 10種 各一枚ずつ); name as printed on the card"
+    },
+    {
+     "no": "DON",
+     "name": "DON!! Card (Franky)",
+     "ra": "DON",
+     "img": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_kumamoto-sp/img_item09.webp",
+     "src": "onepiece-cardgame.com/products/other/premium-card_collection_kumamoto-sp.php (ドンカード 10種 各一枚ずつ); name as printed on the card"
+    },
+    {
+     "no": "DON",
+     "name": "DON!! Card (Brook)",
+     "ra": "DON",
+     "img": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_kumamoto-sp/img_item10.webp",
+     "src": "onepiece-cardgame.com/products/other/premium-card_collection_kumamoto-sp.php (ドンカード 10種 各一枚ずつ); name as printed on the card"
+    },
+    {
+     "no": "DON",
+     "name": "DON!! Card (Jinbe)",
+     "ra": "DON",
+     "img": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_kumamoto-sp/img_item11.webp",
+     "src": "onepiece-cardgame.com/products/other/premium-card_collection_kumamoto-sp.php (ドンカード 10種 各一枚ずつ); name as printed on the card"
+    }
+   ]
   },
   {
    "game": "onepiece",
@@ -1024,6 +1110,13 @@
      "ra": "P",
      "img": "https://www.onepiece-cardgame.com/images/cardlist/card/P-110.png",
      "src": "onepiece-cardgame.com card list"
+    },
+    {
+     "no": "DON",
+     "name": "DON!! Card (ONE PIECE DAY'25)",
+     "ra": "DON",
+     "img": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_op-day25/img_item04.webp",
+     "src": "onepiece-cardgame.com/products/other/premium-card_collection_op-day25.php"
     }
    ]
   },
@@ -1043,6 +1136,13 @@
      "ra": "SR",
      "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP07-109_p2.png",
      "src": "onepiece-cardgame.com card list"
+    },
+    {
+     "no": "DON",
+     "name": "DON!! Card (ONE PIECE DAY'24)",
+     "ra": "DON",
+     "img": "https://www.onepiece-cardgame.com/images/products/other/premium-card_collection_op-day24/02.png",
+     "src": "onepiece-cardgame.com/products/other/premium-card_collection_op-day24.php (カード：全2種)"
     }
    ]
   },
@@ -1370,7 +1470,78 @@
    "aka": "プレミアムバンダイ JUMP SHOP限定 麦わらストア限定 ストレージボックス×ドン!!カードセット Storage Box DON Card Set",
    "image": "https://i.ebayimg.com/images/g/f94AAeSwPIZp~fcx/s-l1600.webp",
    "ebay": true,
-   "cards": []
+   "cards": [
+    {
+     "no": "DON",
+     "name": "DON!! Card (Monkey.D.Luffy)",
+     "ra": "DON",
+     "img": "https://www.onepiece-cardgame.com/images/products/other/storage001/card_01.png",
+     "src": "onepiece-cardgame.com/products/other/storage001.php (麦わらの一味がモチーフ, 全10種); character by the mark and colour on the card"
+    },
+    {
+     "no": "DON",
+     "name": "DON!! Card (Roronoa Zoro)",
+     "ra": "DON",
+     "img": "https://www.onepiece-cardgame.com/images/products/other/storage001/card_02.png",
+     "src": "onepiece-cardgame.com/products/other/storage001.php (麦わらの一味がモチーフ, 全10種); character by the mark and colour on the card"
+    },
+    {
+     "no": "DON",
+     "name": "DON!! Card (Usopp)",
+     "ra": "DON",
+     "img": "https://www.onepiece-cardgame.com/images/products/other/storage001/card_03.png",
+     "src": "onepiece-cardgame.com/products/other/storage001.php (麦わらの一味がモチーフ, 全10種); character by the mark and colour on the card"
+    },
+    {
+     "no": "DON",
+     "name": "DON!! Card (Nami)",
+     "ra": "DON",
+     "img": "https://www.onepiece-cardgame.com/images/products/other/storage001/card_04.png",
+     "src": "onepiece-cardgame.com/products/other/storage001.php (麦わらの一味がモチーフ, 全10種); character by the mark and colour on the card"
+    },
+    {
+     "no": "DON",
+     "name": "DON!! Card (Sanji)",
+     "ra": "DON",
+     "img": "https://www.onepiece-cardgame.com/images/products/other/storage001/card_05.png",
+     "src": "onepiece-cardgame.com/products/other/storage001.php (麦わらの一味がモチーフ, 全10種); character by the mark and colour on the card"
+    },
+    {
+     "no": "DON",
+     "name": "DON!! Card (Tony Tony.Chopper)",
+     "ra": "DON",
+     "img": "https://www.onepiece-cardgame.com/images/products/other/storage001/card_06.png",
+     "src": "onepiece-cardgame.com/products/other/storage001.php (麦わらの一味がモチーフ, 全10種); character by the mark and colour on the card"
+    },
+    {
+     "no": "DON",
+     "name": "DON!! Card (Nico Robin)",
+     "ra": "DON",
+     "img": "https://www.onepiece-cardgame.com/images/products/other/storage001/card_07.png",
+     "src": "onepiece-cardgame.com/products/other/storage001.php (麦わらの一味がモチーフ, 全10種); character by the mark and colour on the card"
+    },
+    {
+     "no": "DON",
+     "name": "DON!! Card (Franky)",
+     "ra": "DON",
+     "img": "https://www.onepiece-cardgame.com/images/products/other/storage001/card_08.png",
+     "src": "onepiece-cardgame.com/products/other/storage001.php (麦わらの一味がモチーフ, 全10種); character by the mark and colour on the card"
+    },
+    {
+     "no": "DON",
+     "name": "DON!! Card (Brook)",
+     "ra": "DON",
+     "img": "https://www.onepiece-cardgame.com/images/products/other/storage001/card_09.png",
+     "src": "onepiece-cardgame.com/products/other/storage001.php (麦わらの一味がモチーフ, 全10種); character by the mark and colour on the card"
+    },
+    {
+     "no": "DON",
+     "name": "DON!! Card (Jinbe)",
+     "ra": "DON",
+     "img": "https://www.onepiece-cardgame.com/images/products/other/storage001/card_10.png",
+     "src": "onepiece-cardgame.com/products/other/storage001.php (麦わらの一味がモチーフ, 全10種); character by the mark and colour on the card"
+    }
+   ]
   }
  ],
  "rejectedImages": [
