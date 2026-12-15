@@ -1,5 +1,5 @@
 {
- "rev": "2026-12-15T00:30",
+ "rev": "2026-12-15T11:30",
  "note": "Sealed products of games no free source lists yet. Names and sets from the makers' own sites and Kickstarter pages; pictures from the makers' sites, their Kickstarter pages and the Game-O-Storus shop (gameostorus.com). No prices. Pokémon Chinese: products PokeInvest does not list yet, named as PokeInvest names them (set 'Chinese Gem Pack 7', 'Booster Box') so Minty links them to PokeInvest's price by itself once it lists them; pictures are the owner's own photos, kept on Minty's site (minty-tcg.pages.dev/pictures, list in pictures.json) – not in the app. Cataclysm Arcade (his order, 28 Nov 2026): products as Mothership Games, distributors and the Kickstarter name them; no pictures yet; priced from the shared copy's weekly eBay sales (prices/watch.json). Korean Pokémon (28 Nov 2026, his rule: Pokémon of every country is Pokémon): booster boxes of the Korean releases, named by their sets as Korean shops list them (Terastal Festival ex, Battle Partners, Heat Wave Arena, The Glory of Team Rocket, Black Bolt, White Flare, Mega Brave, Mega Symphonia, Inferno X); priced weekly from eBay sales (prices/watch.json, game pokemon). Topps Pokémon sealed (29 Nov 2026): packs, boxes and the Squirtle tin from PriceCharting's lists (pictures from its picture store), three packs from Bulbapedia (Johto Series 1, Johto Series 3 Europe, Advanced Challenge); pictures on Minty's server. Topps products with no picture yet (placeholder): the other Series 1 tins and the five Series 2 tins (Elite Fourum's Topps Collecting Guide; Series 2 tins named by who is on them), Chrome Series 2 box, Johto Series 3 box, Advanced pack, Advanced Challenge box, Johto League Champions pack. More Topps (29 Nov 2026): small boxes and the Rainbow vs Silver foil boxes and packs (Elite Fourum's guide: the collectors logo marks Rainbow foil, price-tag packs are Silver), Johto League Champions box and pack, Advanced pack, Advanced Challenge box and Bonus Box, Chrome Series 2 box and blister pack, the Series 2 Ash/Misty/Brock tin; pictures from the guide, a shop page each for the Chrome Series 2 box and the tin. Pictures with a shop's watermark are not used. The Johto Series 3 box was taken out: no source shows one. One Piece Japan-only products (his order 13 Dec 2026, option 2: every Japanese special product sold in Japan only): from the official Japanese site's product list (onepiece-cardgame.com/products, その他) – products with cards that no price list carries yet; set 'Japanese Exclusives', year from the official release or delivery date (none where the site gives none), pictures from the official product pages (copied to Marty's storage); 'ebay': true – priced ahead of time on the shared eBay-sales list (prices/slabs.json), so a product has its price the moment it is added.",
  "products": [
   {
@@ -712,6 +712,870 @@
      "ra": "DON",
      "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/09/30/0iKSNaW3ksx9qhfy/img_item04.webp",
      "src": "onepiece-cardgame.com/products/heroines-box.html (特製ドン!!カード 1種10枚, 通常版かパラレル版)"
+    },
+    {
+     "no": "EB03-001",
+     "name": "Nefeltari Vivi (Parallel)",
+     "ra": "L",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB03-001_p2.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB03-001_p2"
+    },
+    {
+     "no": "EB05-001",
+     "name": "Jewelry Bonney",
+     "ra": "SR",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-001.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-001"
+    },
+    {
+     "no": "EB05-001",
+     "name": "Jewelry Bonney (Parallel)",
+     "ra": "SR",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-001_p1.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-001_p1"
+    },
+    {
+     "no": "EB05-002",
+     "name": "Doll",
+     "ra": "R",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-002.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-002"
+    },
+    {
+     "no": "EB05-003",
+     "name": "Pasia",
+     "ra": "C",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-003.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-003"
+    },
+    {
+     "no": "EB05-004",
+     "name": "Baby 5",
+     "ra": "R",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-004.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-004"
+    },
+    {
+     "no": "EB05-004",
+     "name": "Baby 5 (Parallel)",
+     "ra": "R",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-004_p1.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-004_p1"
+    },
+    {
+     "no": "EB05-005",
+     "name": "Belo Betty",
+     "ra": "C",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-005.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-005"
+    },
+    {
+     "no": "EB05-006",
+     "name": "Miss Buckingham Stussy",
+     "ra": "SR",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-006.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-006"
+    },
+    {
+     "no": "EB05-006",
+     "name": "Miss Buckingham Stussy (Parallel)",
+     "ra": "SR",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-006_p1.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-006_p1"
+    },
+    {
+     "no": "EB05-007",
+     "name": "Monet",
+     "ra": "C",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-007.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-007"
+    },
+    {
+     "no": "EB05-008",
+     "name": "Luffy, Now's Your Chance",
+     "ra": "C",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-008.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-008"
+    },
+    {
+     "no": "EB05-009",
+     "name": "Fight and Die with Me!!!",
+     "ra": "R",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-009.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-009"
+    },
+    {
+     "no": "EB05-010",
+     "name": "Nico Robin",
+     "ra": "L",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-010.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-010"
+    },
+    {
+     "no": "EB05-010",
+     "name": "Nico Robin (Parallel)",
+     "ra": "L",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-010_p1.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-010_p1"
+    },
+    {
+     "no": "EB05-010",
+     "name": "Nico Robin (Parallel 2)",
+     "ra": "L",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-010_p2.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-010_p2"
+    },
+    {
+     "no": "EB05-011",
+     "name": "Otohime",
+     "ra": "C",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-011.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-011"
+    },
+    {
+     "no": "EB05-012",
+     "name": "Camie",
+     "ra": "R",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-012.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-012"
+    },
+    {
+     "no": "EB05-013",
+     "name": "Shirley",
+     "ra": "C",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-013.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-013"
+    },
+    {
+     "no": "EB05-014",
+     "name": "Shirahoshi",
+     "ra": "SR",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-014.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-014"
+    },
+    {
+     "no": "EB05-014",
+     "name": "Shirahoshi (Parallel)",
+     "ra": "SR",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-014_p1.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-014_p1"
+    },
+    {
+     "no": "EB05-014",
+     "name": "Shirahoshi (Parallel 2)",
+     "ra": "SR",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-014_p2.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-014_p2"
+    },
+    {
+     "no": "EB05-015",
+     "name": "Tashigi",
+     "ra": "C",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-015.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-015"
+    },
+    {
+     "no": "EB05-016",
+     "name": "Nico Robin",
+     "ra": "SR",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-016.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-016"
+    },
+    {
+     "no": "EB05-016",
+     "name": "Nico Robin (Parallel)",
+     "ra": "SR",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-016_p1.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-016_p1"
+    },
+    {
+     "no": "EB05-017",
+     "name": "Mermaid Cafe Dancers",
+     "ra": "C",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-017.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-017"
+    },
+    {
+     "no": "EB05-018",
+     "name": "Rebecca",
+     "ra": "R",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-018.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-018"
+    },
+    {
+     "no": "EB05-018",
+     "name": "Rebecca (Parallel)",
+     "ra": "R",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-018_p1.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-018_p1"
+    },
+    {
+     "no": "EB05-019",
+     "name": "I Choose to Open This Country to the World!! I Want to Fight on Your Side!!!",
+     "ra": "C",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-019.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-019"
+    },
+    {
+     "no": "EB05-020",
+     "name": "My name is Shirahoshi!!",
+     "ra": "R",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-020.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-020"
+    },
+    {
+     "no": "EB05-021",
+     "name": "Alvida",
+     "ra": "SR",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-021.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-021"
+    },
+    {
+     "no": "EB05-021",
+     "name": "Alvida (Parallel)",
+     "ra": "SR",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-021_p1.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-021_p1"
+    },
+    {
+     "no": "EB05-022",
+     "name": "Octopako",
+     "ra": "C",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-022.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-022"
+    },
+    {
+     "no": "EB05-023",
+     "name": "Osome",
+     "ra": "C",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-023.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-023"
+    },
+    {
+     "no": "EB05-024",
+     "name": "Little Sadi",
+     "ra": "R",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-024.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-024"
+    },
+    {
+     "no": "EB05-025",
+     "name": "Domino",
+     "ra": "C",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-025.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-025"
+    },
+    {
+     "no": "EB05-026",
+     "name": "Hina",
+     "ra": "C",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-026.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-026"
+    },
+    {
+     "no": "EB05-027",
+     "name": "Hibari",
+     "ra": "R",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-027.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-027"
+    },
+    {
+     "no": "EB05-028",
+     "name": "Boa Hancock",
+     "ra": "R",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-028.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-028"
+    },
+    {
+     "no": "EB05-028",
+     "name": "Boa Hancock (Parallel)",
+     "ra": "R",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-028_p1.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-028_p1"
+    },
+    {
+     "no": "EB05-029",
+     "name": "Kimono Sleeve Cage",
+     "ra": "C",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-029.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-029"
+    },
+    {
+     "no": "EB05-030",
+     "name": "Take Care, Everybody.",
+     "ra": "R",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-030.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-030"
+    },
+    {
+     "no": "EB05-031",
+     "name": "Vinsmoke Reiju",
+     "ra": "R",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-031.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-031"
+    },
+    {
+     "no": "EB05-032",
+     "name": "Ulti",
+     "ra": "C",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-032.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-032"
+    },
+    {
+     "no": "EB05-033",
+     "name": "Nico Robin",
+     "ra": "R",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-033.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-033"
+    },
+    {
+     "no": "EB05-034",
+     "name": "Sugar",
+     "ra": "SR",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-034.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-034"
+    },
+    {
+     "no": "EB05-034",
+     "name": "Sugar (Parallel)",
+     "ra": "SR",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-034_p1.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-034_p1"
+    },
+    {
+     "no": "EB05-035",
+     "name": "Speed",
+     "ra": "C",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-035.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-035"
+    },
+    {
+     "no": "EB05-036",
+     "name": "Tsuru",
+     "ra": "C",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-036.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-036"
+    },
+    {
+     "no": "EB05-037",
+     "name": "Black Maria",
+     "ra": "R",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-037.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-037"
+    },
+    {
+     "no": "EB05-037",
+     "name": "Black Maria (Parallel)",
+     "ra": "R",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-037_p1.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-037_p1"
+    },
+    {
+     "no": "EB05-038",
+     "name": "Russian",
+     "ra": "C",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-038.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-038"
+    },
+    {
+     "no": "EB05-039",
+     "name": "Pink Hornet",
+     "ra": "C",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-039.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-039"
+    },
+    {
+     "no": "EB05-040",
+     "name": "You Need Me, Don't You?!!",
+     "ra": "R",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-040.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-040"
+    },
+    {
+     "no": "EB05-041",
+     "name": "Koala",
+     "ra": "C",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-041.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-041"
+    },
+    {
+     "no": "EB05-042",
+     "name": "Shinobu",
+     "ra": "C",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-042.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-042"
+    },
+    {
+     "no": "EB05-043",
+     "name": "Perona",
+     "ra": "R",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-043.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-043"
+    },
+    {
+     "no": "EB05-043",
+     "name": "Perona (Parallel)",
+     "ra": "R",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-043_p1.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-043_p1"
+    },
+    {
+     "no": "EB05-044",
+     "name": "Ms. Father's Day",
+     "ra": "R",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-044.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-044"
+    },
+    {
+     "no": "EB05-045",
+     "name": "Ms. Monday",
+     "ra": "C",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-045.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-045"
+    },
+    {
+     "no": "EB05-046",
+     "name": "Yamato",
+     "ra": "SR",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-046.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-046"
+    },
+    {
+     "no": "EB05-046",
+     "name": "Yamato (Parallel)",
+     "ra": "SR",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-046_p1.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-046_p1"
+    },
+    {
+     "no": "EB05-047",
+     "name": "Ripley",
+     "ra": "R",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-047.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-047"
+    },
+    {
+     "no": "EB05-048",
+     "name": "Hedgehog Stinger",
+     "ra": "R",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-048.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-048"
+    },
+    {
+     "no": "EB05-049",
+     "name": "Special Hollow",
+     "ra": "C",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-049.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-049"
+    },
+    {
+     "no": "EB05-050",
+     "name": "Atlas",
+     "ra": "R",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-050.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-050"
+    },
+    {
+     "no": "EB05-051",
+     "name": "Ahiru",
+     "ra": "C",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-051.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-051"
+    },
+    {
+     "no": "EB05-052",
+     "name": "Gloriosa",
+     "ra": "SR",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-052.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-052"
+    },
+    {
+     "no": "EB05-052",
+     "name": "Gloriosa (Parallel)",
+     "ra": "SR",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-052_p1.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-052_p1"
+    },
+    {
+     "no": "EB05-053",
+     "name": "Charlotte Praline",
+     "ra": "C",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-053.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-053"
+    },
+    {
+     "no": "EB05-054",
+     "name": "Charlotte Brulee",
+     "ra": "C",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-054.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-054"
+    },
+    {
+     "no": "EB05-055",
+     "name": "Nami",
+     "ra": "SR",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-055.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-055"
+    },
+    {
+     "no": "EB05-055",
+     "name": "Nami (Parallel)",
+     "ra": "SR",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-055_p1.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-055_p1"
+    },
+    {
+     "no": "EB05-055",
+     "name": "Nami (Parallel 2)",
+     "ra": "SR",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-055_p2.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-055_p2"
+    },
+    {
+     "no": "EB05-055",
+     "name": "Nami (Parallel 3)",
+     "ra": "SR",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-055_p3.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-055_p3"
+    },
+    {
+     "no": "EB05-056",
+     "name": "Nico Olvia",
+     "ra": "C",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-056.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-056"
+    },
+    {
+     "no": "EB05-057",
+     "name": "Nojiko",
+     "ra": "R",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-057.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-057"
+    },
+    {
+     "no": "EB05-057",
+     "name": "Nojiko (Parallel)",
+     "ra": "R",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-057_p1.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-057_p1"
+    },
+    {
+     "no": "EB05-058",
+     "name": "Bell-mere",
+     "ra": "C",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-058.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-058"
+    },
+    {
+     "no": "EB05-059",
+     "name": "Charlotte Pudding!!",
+     "ra": "R",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-059.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-059"
+    },
+    {
+     "no": "EB05-060",
+     "name": "Take Care of Lilith!!!",
+     "ra": "C",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-060.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-060"
+    },
+    {
+     "no": "EB05-061",
+     "name": "Nami",
+     "ra": "SEC",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-061.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-061"
+    },
+    {
+     "no": "EB05-061",
+     "name": "Nami (Parallel)",
+     "ra": "SEC",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-061_p1.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-061_p1"
+    },
+    {
+     "no": "OP11-022",
+     "name": "Shirahoshi (Parallel)",
+     "ra": "L",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP11-022_p2.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card OP11-022_p2"
+    },
+    {
+     "no": "OP11-041",
+     "name": "Nami (Parallel)",
+     "ra": "L",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP11-041_p2.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card OP11-041_p2"
+    },
+    {
+     "no": "OP13-100",
+     "name": "Jewelry Bonney (Parallel)",
+     "ra": "L",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP13-100_p2.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card OP13-100_p2"
+    },
+    {
+     "no": "OP14-041",
+     "name": "Boa Hancock (Parallel)",
+     "ra": "L",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP14-041_p2.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card OP14-041_p2"
+    },
+    {
+     "no": "OP15-039",
+     "name": "Rebecca (Parallel)",
+     "ra": "L",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP15-039_p3.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card OP15-039_p3"
+    },
+    {
+     "no": "EB05-006",
+     "name": "Miss Buckingham Stussy (SP)",
+     "ra": "SP",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-006_p2.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-006_p2"
+    },
+    {
+     "no": "EB05-016",
+     "name": "Nico Robin (SP)",
+     "ra": "SP",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-016_p2.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-016_p2"
+    },
+    {
+     "no": "EB05-031",
+     "name": "Vinsmoke Reiju (SP)",
+     "ra": "SP",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-031_p1.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-031_p1"
+    },
+    {
+     "no": "OP01-016",
+     "name": "Nami (SP)",
+     "ra": "SP",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-016_p9.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card OP01-016_p9"
+    },
+    {
+     "no": "OP14-033",
+     "name": "Perona (SP)",
+     "ra": "SP",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP14-033_p3.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card OP14-033_p3"
+    },
+    {
+     "no": "OP17-081",
+     "name": "Gerd (SP)",
+     "ra": "SP",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP17-081_p1.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card OP17-081_p1"
+    },
+    {
+     "no": "OP17-109",
+     "name": "Charlotte Pudding (SP)",
+     "ra": "SP",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP17-109_p1.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card OP17-109_p1"
+    },
+    {
+     "no": "ST17-004",
+     "name": "Boa Hancock (SP)",
+     "ra": "SP",
+     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/ST17-004_p3.png",
+     "set": "Japanese EB-05 Heroines Edition Vol. 2",
+     "tag": "",
+     "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card ST17-004_p3"
     }
    ]
   },
