@@ -1,13 +1,22 @@
-name: CardCorpus probe
-# One-off look at CardCorpus's catalogs (16 Dec 2026) – prints set codes only.
+name: Chinese page check
+# One-off: builds a few Chinese set pages with marty-app's current code and real data, prints what they hold (16 Dec 2026).
 on: { workflow_dispatch: {} }
 permissions: { contents: read }
 jobs:
-  probe:
+  check:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with: { repository: earnviacrypto/marty-app, token: '${{ secrets.JOBS_TOKEN }}', path: app, sparse-checkout: "lib\nserver\npackage.json", sparse-checkout-cone-mode: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
       - run: |
-          for c in zh-hant traditional-chinese zh-tw; do echo "== $c"; curl -sS -o $c.json -w "%{http_code}\n" https://pokemon.cardcorpus.com/v1/sets/$c.json; done
-          curl -sS -o cats.json -w "%{http_code}\n" https://pokemon.cardcorpus.com/v1/catalogs.json; head -c 1500 cats.json; echo
-          curl -sS -o root.json -w "%{http_code}\n" https://pokemon.cardcorpus.com/v1/index.json; head -c 1500 root.json; echo
-          node -e 'for (const c of ["zh-hant","traditional-chinese","zh-tw"]) { try { const s=require("./"+c+".json"); console.log(c, s.setCount, (s.sets||[]).map(x=>x.code+"="+(x.englishName||"")+"("+(x.cardCount||0)+")").join(" | ")); } catch(e) { console.log(c, "no", e.message.slice(0,60)); } }'
+          cd app && node -e '
+          const { Sources } = require("./lib/sources2"); const path = require("path"), os = require("os"), fs = require("fs");
+          const s = new Sources({ direct: true, cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), "c-")), dataDir: path.join(process.cwd(), "lib", "data") });
+          (async () => { for (const k of ["old-chinese-cs1bc", "old-chinese-csm2dc", "old-chinese-as6ac", "old-chinese-csv6c", "old-chinese-gem-pack-2", "old-chinese-151-collect"]) {
+            let d = null; try { d = await s.cnSetInfo(k); } catch (e) { console.log(k, "ERR", e.message); continue; }
+            if (!d) { console.log(k, "null"); continue; }
+            const src = {}; for (const r of d.results) src[r.source || "?"] = (src[r.source || "?"] || 0) + 1;
+            console.log(k, "|", d.set, "|", d.results.length, JSON.stringify(src), "| sealed", d.results.filter(r => r.kind === "sealed").map(r => r.name).join("; ").slice(0, 120), "| misspelt", d.results.filter(r => /Magmotar|Meinshao|Suicane|Whimpod|Benette|Seal\b/.test(r.name)).map(r => r.name).join(","), "| e.g.", d.results.slice(-2).map(r => r.number + " " + r.name).join(", "));
+          } })();'
