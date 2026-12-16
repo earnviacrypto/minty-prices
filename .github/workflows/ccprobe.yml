@@ -1,0 +1,17 @@
+name: CardCorpus probe
+# One-off look at CardCorpus's Simplified Chinese data format (16 Dec 2026) – prints samples only.
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -sS -o sets.json https://pokemon.cardcorpus.com/v1/sets/zh-hans.json && ls -la sets.json && head -c 1500 sets.json; echo
+          curl -sS -o cs1bc.json https://pokemon.cardcorpus.com/v1/sets/zh-hans/dynamax-clash-flame.json && ls -la cs1bc.json && head -c 3000 cs1bc.json; echo
+          node -e 'const d=require("./cs1bc.json"); const k=Object.keys(d); console.log("keys",k); const a=d.cards||d.data||[]; console.log("cards",a.length); console.log(JSON.stringify(a.slice(0,3),null,1).slice(0,3000)); const s=require("./sets.json"); const L=s.sets||s.data||s; console.log("sets type",Array.isArray(L)?"array "+L.length:Object.keys(L).length); console.log(JSON.stringify((Array.isArray(L)?L:Object.values(L)).slice(0,2),null,1).slice(0,1500));'
+          curl -sS -o img.avif -w "%{http_code} %{content_type} %{size_download}\n" https://img.cardcorpus.com/s1/480/71a1aa3bd9d66ab16cba7c0aa25b1ca6.avif
+          curl -sS -o /dev/null -w "%{http_code} %{content_type} %{size_download}\n" https://img.cardcorpus.com/s1/480/71a1aa3bd9d66ab16cba7c0aa25b1ca6.webp
+          curl -sS -o /dev/null -w "%{http_code} %{content_type} %{size_download}\n" https://img.cardcorpus.com/s1/480/71a1aa3bd9d66ab16cba7c0aa25b1ca6.png
+          curl -sS -o /dev/null -w "%{http_code} %{content_type} %{size_download}\n" https://img.cardcorpus.com/s1/960/71a1aa3bd9d66ab16cba7c0aa25b1ca6.jpg
+          curl -sS -I https://pokemon.cardcorpus.com/v1/cards/zh-hans.json | head -12
