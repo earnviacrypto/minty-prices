@@ -1,0 +1,22 @@
+name: Japan sales reach check
+# Can the server read completed sales in Japan (16 Dec 2026, his OK: a Japan-only product with no US sale is priced from sales in
+# Japan, marked with the country, replaced by a US price as soon as one is found)? Status and a little of each page – no keys.
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Yahoo Auctions closed search, SNKRDUNK
+        run: |
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36'
+          q=$(python3 -c "import urllib.parse;print(urllib.parse.quote('ワンピースカード THE BEST ストレージボックスセット'))")
+          for u in "https://auctions.yahoo.co.jp/closedsearch/closedsearch?p=$q&va=$q&b=1&n=50" "https://snkrdunk.com/search?keywords=$q" "https://snkrdunk.com/en/search?keywords=$q" "https://aucfan.com/search1/q-$q/"; do
+            echo "=== $u"; curl -sL -A "$UA" -o /tmp/p.html -w "status %{http_code} bytes %{size_download}\n" "$u" || true
+            grep -o '<title>[^<]*' /tmp/p.html | head -1; grep -c 'Product__price\|価格\|落札' /tmp/p.html || true
+            python3 - <<'P'
+import re;s=open('/tmp/p.html',encoding='utf-8',errors='ignore').read()
+print(re.findall(r'(?:落札価格|Product__priceValue)[^0-9]{0,80}([0-9,]+)\s*円',s)[:10])
+print(re.findall(r'"price"\s*:\s*"?([0-9]+)',s)[:10])
+P
+          done
