@@ -1,0 +1,13 @@
+name: CardCorpus probe
+# One-off look at CardCorpus's catalogs (16 Dec 2026) – prints set codes only.
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for c in zh-hant traditional-chinese zh-tw; do echo "== $c"; curl -sS -o $c.json -w "%{http_code}\n" https://pokemon.cardcorpus.com/v1/sets/$c.json; done
+          curl -sS -o cats.json -w "%{http_code}\n" https://pokemon.cardcorpus.com/v1/catalogs.json; head -c 1500 cats.json; echo
+          curl -sS -o root.json -w "%{http_code}\n" https://pokemon.cardcorpus.com/v1/index.json; head -c 1500 root.json; echo
+          node -e 'for (const c of ["zh-hant","traditional-chinese","zh-tw"]) { try { const s=require("./"+c+".json"); console.log(c, s.setCount, (s.sets||[]).map(x=>x.code+"="+(x.englishName||"")+"("+(x.cardCount||0)+")").join(" | ")); } catch(e) { console.log(c, "no", e.message.slice(0,60)); } }'
