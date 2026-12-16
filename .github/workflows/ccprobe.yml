@@ -13,7 +13,7 @@ jobs:
       - run: |
           cd app && node -e '
           const { Sources } = require("./lib/sources2"); const path = require("path"), os = require("os"), fs = require("fs");
-          const s = new Sources({ direct: true, cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), "c-")), dataDir: path.join(process.cwd(), "lib", "data") });
+          const s = new Sources({ direct: true, fetch, cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), "c-")), dataDir: path.join(process.cwd(), "lib", "data") });
           (async () => { for (const k of ["old-chinese-cs1bc", "old-chinese-csm2dc", "old-chinese-as6ac", "old-chinese-csv6c", "old-chinese-gem-pack-2", "old-chinese-151-collect"]) {
             let d = null; try { d = await s.cnSetInfo(k); } catch (e) { console.log(k, "ERR", e.message); continue; }
             if (!d) { console.log(k, "null"); continue; }
