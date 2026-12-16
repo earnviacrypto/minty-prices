@@ -1,0 +1,31 @@
+name: Chinese card list
+# Every Simplified Chinese card (minty-jobs build/cncorpus.js): CardCorpus (CC BY 4.0) – every card, its printed number, English
+# name, rarity and each version's picture → lists/cn-corpus.json, published by the list job as list-cn-corpus.json. The price
+# book fills every Chinese set page from it; the picture job copies its pictures to our server. Weekly, or by hand.
+on:
+  workflow_dispatch:
+  schedule: [{ cron: '37 9 * * 1' }]
+permissions: { contents: write, actions: write }
+concurrency: { group: cncorpus }
+jobs:
+  cncorpus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Job code (private project)
+        uses: actions/checkout@v4
+        with: { repository: earnviacrypto/minty-jobs, token: '${{ secrets.JOBS_TOKEN }}', path: jobs }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Build the list
+        run: node jobs/build/cncorpus-test.js && node jobs/build/cncorpus.js lists/cn-corpus.json && rm -rf jobs
+      - name: Keep it and publish it
+        run: |
+          git config user.name "minty-bot"; git config user.email "minty-bot@users.noreply.github.com"
+          git add lists/cn-corpus.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -q -m "lists: full Chinese card list (CardCorpus)" && git push -q
+          gh workflow run lists.yml --ref main
