@@ -19,7 +19,7 @@ jobs:
           def walk(o,path,depth=0):
               if depth>9: return
               if isinstance(o,list) and o and isinstance(o[0],dict) and len(o)>=5:
-                  print('LIST',path,len(o),sorted(o[0].keys())[:40]); print(json.dumps(o[0],ensure_ascii=False)[:1500]); return
+                  print('LIST',path,len(o),sorted(o[0].keys())[40:]); [print('T',x.get('title'),x.get('price'),x.get('endTime'),x.get('itemCondition'),x.get('isFleamarketItem')) for x in o[:12]]; return
               if isinstance(o,dict):
                   for k,v in o.items(): walk(v,path+'.'+k,depth+1)
           walk(d,'')
