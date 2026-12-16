@@ -1,5 +1,5 @@
 {
- "rev": "2026-12-16T05:20",
+ "rev": "2026-12-16T16:00",
  "note": "Sealed products of games no free source lists yet. Names and sets from the makers' own sites and Kickstarter pages; pictures from the makers' sites, their Kickstarter pages and the Game-O-Storus shop (gameostorus.com). No prices. Pokémon Chinese: products PokeInvest does not list yet, named as PokeInvest names them (set 'Chinese Gem Pack 7', 'Booster Box') so Minty links them to PokeInvest's price by itself once it lists them; pictures are the owner's own photos, kept on Minty's site (minty-tcg.pages.dev/pictures, list in pictures.json) – not in the app. Cataclysm Arcade (his order, 28 Nov 2026): products as Mothership Games, distributors and the Kickstarter name them; no pictures yet; priced from the shared copy's weekly eBay sales (prices/watch.json). Korean Pokémon (28 Nov 2026, his rule: Pokémon of every country is Pokémon): booster boxes of the Korean releases, named by their sets as Korean shops list them (Terastal Festival ex, Battle Partners, Heat Wave Arena, The Glory of Team Rocket, Black Bolt, White Flare, Mega Brave, Mega Symphonia, Inferno X); priced weekly from eBay sales (prices/watch.json, game pokemon). Topps Pokémon sealed (29 Nov 2026): packs, boxes and the Squirtle tin from PriceCharting's lists (pictures from its picture store), three packs from Bulbapedia (Johto Series 1, Johto Series 3 Europe, Advanced Challenge); pictures on Minty's server. Topps products with no picture yet (placeholder): the other Series 1 tins and the five Series 2 tins (Elite Fourum's Topps Collecting Guide; Series 2 tins named by who is on them), Chrome Series 2 box, Johto Series 3 box, Advanced pack, Advanced Challenge box, Johto League Champions pack. More Topps (29 Nov 2026): small boxes and the Rainbow vs Silver foil boxes and packs (Elite Fourum's guide: the collectors logo marks Rainbow foil, price-tag packs are Silver), Johto League Champions box and pack, Advanced pack, Advanced Challenge box and Bonus Box, Chrome Series 2 box and blister pack, the Series 2 Ash/Misty/Brock tin; pictures from the guide, a shop page each for the Chrome Series 2 box and the tin. Pictures with a shop's watermark are not used. The Johto Series 3 box was taken out: no source shows one. One Piece Japan-only products (his order 13 Dec 2026, option 2: every Japanese special product sold in Japan only): from the official Japanese site's product list (onepiece-cardgame.com/products, その他) – products with cards that no price list carries yet; set 'Japanese Exclusives', year from the official release or delivery date (none where the site gives none), pictures from the official product pages (copied to Marty's storage); 'ebay': true – priced ahead of time on the shared eBay-sales list (prices/slabs.json), so a product has its price the moment it is added.",
  "products": [
   {
@@ -1902,7 +1902,26 @@
    ],
    "q": "One Piece Heroines Precious Box",
    "id": "onepiece|japanese exclusives|one piece heroines precious box",
-   "keyName": "ONE PIECE HEROINES PRECIOUS BOX"
+   "keyName": "ONE PIECE HEROINES PRECIOUS BOX",
+   "ja": {
+    "src": "Japanese seller wording tested on finished sales in Japan, 16 Dec 2026",
+    "q": "ヒロインズプレシャスボックス",
+    "need": [],
+    "any": [
+     [
+      "ヒロインズ",
+      "heroines"
+     ],
+     [
+      "プレシャス",
+      "precious"
+     ]
+    ],
+    "not": [
+     "ドン",
+     "スリーブ"
+    ]
+   }
   },
   {
    "game": "onepiece",
@@ -2007,7 +2026,15 @@
     }
    ],
    "id": "onepiece|japanese exclusives|official playmat card set flame flame fruit battle edition",
-   "keyName": "Official Playmat & Card Set -Flame-Flame Fruit Battle Edition-"
+   "keyName": "Official Playmat & Card Set -Flame-Flame Fruit Battle Edition-",
+   "ja": {
+    "src": "Japanese seller wording tested on finished sales in Japan, 16 Dec 2026",
+    "q": "メラメラの実争奪戦 プレイマット カードセット",
+    "need": [
+     "メラメラの実争奪戦",
+     "プレイマット"
+    ]
+   }
   },
   {
    "game": "onepiece",
@@ -2047,7 +2074,19 @@
     }
    ],
    "id": "onepiece|japanese exclusives|premium card collection flame flame fruit battle edition",
-   "keyName": "Premium Card Collection -Flame-Flame Fruit Battle Edition-"
+   "keyName": "Premium Card Collection -Flame-Flame Fruit Battle Edition-",
+   "ja": {
+    "src": "Japanese seller wording tested on finished sales in Japan, 16 Dec 2026",
+    "q": "メラメラの実争奪戦 プレミアムカードコレクション",
+    "need": [
+     "メラメラの実争奪戦",
+     "プレミアムカードコレクション"
+    ],
+    "not": [
+     "プレイマット",
+     "ベストセレクション"
+    ]
+   }
   },
   {
    "game": "onepiece",
@@ -2156,7 +2195,19 @@
     }
    ],
    "id": "onepiece|japanese exclusives|premium card collection best selection vol 7",
-   "keyName": "Premium Card Collection -Best Selection Vol.7-"
+   "keyName": "Premium Card Collection -Best Selection Vol.7-",
+   "ja": {
+    "src": "Japanese seller wording tested on finished sales in Japan, 16 Dec 2026",
+    "q": "ベストセレクション vol.7",
+    "need": [
+     "ベストセレクション",
+     "vol.7"
+    ],
+    "not": [
+     "メラメラ",
+     "assort"
+    ]
+   }
   },
   {
    "game": "onepiece",
@@ -2249,7 +2300,14 @@
     }
    ],
    "id": "onepiece|japanese exclusives|premium card collection kumamoto special",
-   "keyName": "Premium Card Collection -Kumamoto Special-"
+   "keyName": "Premium Card Collection -Kumamoto Special-",
+   "ja": {
+    "src": "Japanese seller wording tested on finished sales in Japan, 16 Dec 2026",
+    "q": "熊本県スペシャル",
+    "need": [
+     "熊本県スペシャル"
+    ]
+   }
   },
   {
    "game": "onepiece",
@@ -2316,7 +2374,18 @@
     }
    ],
    "id": "onepiece|japanese exclusives|base shop limited card collection vol 1",
-   "keyName": "BASE SHOP Limited Card Collection vol.1"
+   "keyName": "BASE SHOP Limited Card Collection vol.1",
+   "ja": {
+    "src": "Japanese seller wording tested on finished sales in Japan, 16 Dec 2026",
+    "q": "リミテッドカードコレクション vol.1",
+    "need": [
+     "リミテッドカードコレクション",
+     "vol.1"
+    ],
+    "not": [
+     "vol.2"
+    ]
+   }
   },
   {
    "game": "onepiece",
@@ -2337,7 +2406,20 @@
     }
    ],
    "id": "onepiece|japanese exclusives|official playmat card set whole cake island arc",
-   "keyName": "Official Playmat & Card Set -Whole Cake Island Arc-"
+   "keyName": "Official Playmat & Card Set -Whole Cake Island Arc-",
+   "ja": {
+    "src": "Japanese seller wording tested on finished sales in Japan, 16 Dec 2026",
+    "q": "ホールケーキアイランド プレイマット カードセット",
+    "need": [
+     "プレイマット"
+    ],
+    "any": [
+     [
+      "ホールケーキ",
+      "whole cake"
+     ]
+    ]
+   }
   },
   {
    "game": "onepiece",
@@ -2367,7 +2449,27 @@
     }
    ],
    "id": "onepiece|japanese exclusives|premium card collection one piece day 25",
-   "keyName": "Premium Card Collection -ONE PIECE DAY'25-"
+   "keyName": "Premium Card Collection -ONE PIECE DAY'25-",
+   "ja": {
+    "src": "Japanese seller wording tested on finished sales in Japan, 16 Dec 2026",
+    "q": "プレミアムカードコレクション ONE PIECE DAY25",
+    "need": [
+     "プレミアムカードコレクション"
+    ],
+    "any": [
+     [
+      "day'25",
+      "day25",
+      "day 25"
+     ]
+    ],
+    "not": [
+     "day'24",
+     "day24",
+     "day 24",
+     "film"
+    ]
+   }
   },
   {
    "game": "onepiece",
@@ -2397,7 +2499,26 @@
     }
    ],
    "id": "onepiece|japanese exclusives|premium card collection one piece day 24",
-   "keyName": "Premium Card Collection -ONE PIECE DAY'24-"
+   "keyName": "Premium Card Collection -ONE PIECE DAY'24-",
+   "ja": {
+    "src": "Japanese seller wording tested on finished sales in Japan, 16 Dec 2026",
+    "q": "プレミアムカードコレクション ONE PIECE DAY24",
+    "need": [
+     "プレミアムカードコレクション"
+    ],
+    "any": [
+     [
+      "day'24",
+      "day24",
+      "day 24"
+     ]
+    ],
+    "not": [
+     "day'25",
+     "day25",
+     "day 25"
+    ]
+   }
   },
   {
    "game": "onepiece",
@@ -2437,7 +2558,21 @@
     }
    ],
    "id": "onepiece|japanese exclusives|one piece japanese version 1st anniversary set",
-   "keyName": "One Piece Japanese Version 1st Anniversary Set"
+   "keyName": "One Piece Japanese Version 1st Anniversary Set",
+   "ja": {
+    "src": "Japanese seller wording tested on finished sales in Japan, 16 Dec 2026",
+    "q": "ワンピース 1st ANNIVERSARY SET",
+    "need": [
+     "1st",
+     "anniversary",
+     "set"
+    ],
+    "not": [
+     "2nd",
+     "中国",
+     "英語"
+    ]
+   }
   },
   {
    "game": "onepiece",
@@ -2585,7 +2720,18 @@
    "imgSrc": "Bandai Spirits press release (atpress.ne.jp/news/421074): the set box as sold",
    "q": "One Piece THE BEST Storage Box Set",
    "id": "onepiece|japanese exclusives|premium booster one piece card the best storage box set",
-   "keyName": "Premium Booster ONE PIECE CARD THE BEST Storage Box Set"
+   "keyName": "Premium Booster ONE PIECE CARD THE BEST Storage Box Set",
+   "ja": {
+    "src": "Japanese seller wording tested on finished sales in Japan, 16 Dec 2026",
+    "q": "THE BEST ストレージボックスセット",
+    "need": [
+     "the best",
+     "ストレージボックスセット"
+    ],
+    "not": [
+     "ボーナスパック"
+    ]
+   }
   },
   {
    "game": "onepiece",
@@ -2607,7 +2753,20 @@
     }
    ],
    "id": "onepiece|japanese exclusives|championship set 2023 former four emperors",
-   "keyName": "Championship Set 2023 (Former Four Emperors)"
+   "keyName": "Championship Set 2023 (Former Four Emperors)",
+   "ja": {
+    "src": "Japanese seller wording tested on finished sales in Japan, 16 Dec 2026",
+    "q": "チャンピオンシップセット2023 旧四皇",
+    "need": [
+     "チャンピオンシップセット",
+     "2023",
+     "旧四皇"
+    ],
+    "not": [
+     "エース",
+     "ベストセレクション"
+    ]
+   }
   },
   {
    "game": "onepiece",
@@ -2629,7 +2788,18 @@
     }
    ],
    "id": "onepiece|japanese exclusives|championship set 2023 ace sabo luffy",
-   "keyName": "Championship Set 2023 (Ace, Sabo & Luffy)"
+   "keyName": "Championship Set 2023 (Ace, Sabo & Luffy)",
+   "ja": {
+    "src": "Japanese seller wording tested on finished sales in Japan, 16 Dec 2026",
+    "q": "チャンピオンシップセット2023 エース サボ ルフィ",
+    "need": [
+     "チャンピオンシップセット",
+     "2023",
+     "エース",
+     "サボ",
+     "ルフィ"
+    ]
+   }
   },
   {
    "game": "onepiece",
@@ -2651,7 +2821,26 @@
     }
    ],
    "id": "onepiece|japanese exclusives|championship set 2022 eustass kid",
-   "keyName": "Championship Set 2022 (Eustass Kid)"
+   "keyName": "Championship Set 2022 (Eustass Kid)",
+   "ja": {
+    "src": "Japanese seller wording tested on finished sales in Japan, 16 Dec 2026",
+    "q": "チャンピオンシップセット2022 キッド",
+    "need": [
+     "チャンピオンシップセット",
+     "2022",
+     "キッド"
+    ],
+    "not": [
+     "ロー",
+     "シャンクス",
+     "ナミ",
+     "ヤマト",
+     "エース",
+     "ルフィ",
+     "5種",
+     "他"
+    ]
+   }
   },
   {
    "game": "onepiece",
@@ -2673,7 +2862,26 @@
     }
    ],
    "id": "onepiece|japanese exclusives|championship set 2022 trafalgar law",
-   "keyName": "Championship Set 2022 (Trafalgar Law)"
+   "keyName": "Championship Set 2022 (Trafalgar Law)",
+   "ja": {
+    "src": "Japanese seller wording tested on finished sales in Japan, 16 Dec 2026",
+    "q": "チャンピオンシップセット2022 ロー",
+    "need": [
+     "チャンピオンシップセット",
+     "2022",
+     "ロー"
+    ],
+    "not": [
+     "シャンクス",
+     "ナミ",
+     "キッド",
+     "ヤマト",
+     "エース",
+     "ルフィ",
+     "5種",
+     "他"
+    ]
+   }
   },
   {
    "game": "onepiece",
@@ -2695,7 +2903,26 @@
     }
    ],
    "id": "onepiece|japanese exclusives|championship set 2022 shanks",
-   "keyName": "Championship Set 2022 (Shanks)"
+   "keyName": "Championship Set 2022 (Shanks)",
+   "ja": {
+    "src": "Japanese seller wording tested on finished sales in Japan, 16 Dec 2026",
+    "q": "チャンピオンシップセット2022 シャンクス",
+    "need": [
+     "チャンピオンシップセット",
+     "2022",
+     "シャンクス"
+    ],
+    "not": [
+     "ロー",
+     "ナミ",
+     "キッド",
+     "ヤマト",
+     "エース",
+     "ルフィ",
+     "5種",
+     "他"
+    ]
+   }
   },
   {
    "game": "onepiece",
@@ -2717,7 +2944,26 @@
     }
    ],
    "id": "onepiece|japanese exclusives|championship set 2022 nami",
-   "keyName": "Championship Set 2022 (Nami)"
+   "keyName": "Championship Set 2022 (Nami)",
+   "ja": {
+    "src": "Japanese seller wording tested on finished sales in Japan, 16 Dec 2026",
+    "q": "チャンピオンシップセット2022 ナミ",
+    "need": [
+     "チャンピオンシップセット",
+     "2022",
+     "ナミ"
+    ],
+    "not": [
+     "ロー",
+     "シャンクス",
+     "キッド",
+     "ヤマト",
+     "エース",
+     "ルフィ",
+     "5種",
+     "他"
+    ]
+   }
   },
   {
    "game": "onepiece",
@@ -2739,7 +2985,26 @@
     }
    ],
    "id": "onepiece|japanese exclusives|championship set 2022 portgas d ace",
-   "keyName": "Championship Set 2022 (Portgas D. Ace)"
+   "keyName": "Championship Set 2022 (Portgas D. Ace)",
+   "ja": {
+    "src": "Japanese seller wording tested on finished sales in Japan, 16 Dec 2026",
+    "q": "チャンピオンシップセット2022 エース",
+    "need": [
+     "チャンピオンシップセット",
+     "2022",
+     "エース"
+    ],
+    "not": [
+     "ロー",
+     "シャンクス",
+     "ナミ",
+     "キッド",
+     "ヤマト",
+     "ルフィ",
+     "5種",
+     "他"
+    ]
+   }
   },
   {
    "game": "onepiece",
@@ -2760,7 +3025,26 @@
     }
    ],
    "id": "onepiece|japanese exclusives|championship set 2022 yamato",
-   "keyName": "Championship Set 2022 (Yamato)"
+   "keyName": "Championship Set 2022 (Yamato)",
+   "ja": {
+    "src": "Japanese seller wording tested on finished sales in Japan, 16 Dec 2026",
+    "q": "チャンピオンシップセット2022 ヤマト",
+    "need": [
+     "チャンピオンシップセット",
+     "2022",
+     "ヤマト"
+    ],
+    "not": [
+     "ロー",
+     "シャンクス",
+     "ナミ",
+     "キッド",
+     "エース",
+     "ルフィ",
+     "5種",
+     "他"
+    ]
+   }
   },
   {
    "game": "onepiece",
@@ -2853,7 +3137,16 @@
     }
    ],
    "id": "onepiece|japanese exclusives|storage box don card set",
-   "keyName": "Storage Box × DON!! Card Set"
+   "keyName": "Storage Box × DON!! Card Set",
+   "ja": {
+    "src": "Japanese seller wording tested on finished sales in Japan, 16 Dec 2026",
+    "q": "ストレージボックス ドン カードセット",
+    "need": [
+     "ストレージボックス",
+     "ドン",
+     "カードセット"
+    ]
+   }
   }
  ],
  "rejectedImages": [
