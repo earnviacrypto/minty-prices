@@ -1,0 +1,37 @@
+name: List set pages
+# Writes only the list sets' pages with their card sets (marty-app server/pricebook.js listCardPages) – the same pages the Prices
+# run writes each hour, without waiting for it (16 Dec 2026: the Gem Pack 7 box opened a page of one product). By hand.
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: earnviacrypto/marty-app, token: '${{ secrets.JOBS_TOKEN }}', path: app, sparse-checkout: "lib\nrenderer\nserver\npackage.json", sparse-checkout-cone-mode: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Build the pages
+        run: |
+          cd app && mkdir -p out/sets && node -e '
+          const { Sources } = require("./lib/sources2"), { listCardPages } = require("./server/pricebook"), path = require("path"), os = require("os"), fs = require("fs");
+          const s = new Sources({ direct: true, fetch, cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), "c-")), dataDir: path.join(process.cwd(), "lib", "data") });
+          const gh = { put: async (t, name, buf) => { fs.mkdirSync(path.dirname(path.join("out", name)), { recursive: true }); fs.writeFileSync(path.join("out", name), buf); } };
+          listCardPages(s, gh, "out", fetch, console.log).then(n => { console.log("pages", n); for (const f of fs.readdirSync("out/sets")) { const d = JSON.parse(fs.readFileSync("out/sets/" + f)); console.log(f, d.set, d.results.length, JSON.stringify(d.tabs)); } });'
+      - name: Save them where the app reads them
+        run: |
+          clean() { node -e 'const s=process.argv[1]||"";const m=s.match(/Bearer\s+([A-Za-z0-9_.-]+)/);process.stdout.write(m?m[1]:s.replace(/\s+/g,""))' "$1"; }
+          CLOUDFLARE_API_TOKEN=$(clean "$CLOUDFLARE_API_TOKEN"); CLOUDFLARE_ACCOUNT_ID=$(clean "$CLOUDFLARE_ACCOUNT_ID")
+          echo "::add-mask::$CLOUDFLARE_API_TOKEN"
+          v=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/tokens/verify" || curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/user/tokens/verify")
+          id=$(printf %s "$v" | node -pe 'JSON.parse(require("fs").readFileSync(0)).result.id')
+          export AWS_ACCESS_KEY_ID="$id"
+          export AWS_SECRET_ACCESS_KEY=$(printf %s "$CLOUDFLARE_API_TOKEN" | sha256sum | cut -d' ' -f1)
+          echo "::add-mask::$AWS_SECRET_ACCESS_KEY"
+          export AWS_DEFAULT_REGION=auto AWS_REQUEST_CHECKSUM_CALCULATION=when_required AWS_RESPONSE_CHECKSUM_VALIDATION=when_required
+          for dst in prices/sets m/prices/sets; do aws s3 cp app/out/sets "s3://marty-files/$dst/" --recursive --content-type application/json --endpoint-url "https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com" --only-show-errors; done
+          echo saved
