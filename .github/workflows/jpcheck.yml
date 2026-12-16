@@ -1,27 +1,23 @@
-name: Japan sales reach check
-# Can the server read completed sales in Japan (16 Dec 2026, his OK: a Japan-only product with no US sale is priced from sales in
-# Japan, marked with the country, replaced by a US price as soon as one is found)? Shows how a closed-auction page is built.
+name: Japan sales check
+# Sales in Japan for the Japan-only list products (his OK 16 Dec 2026): what build/jpsales.js finds for each, sales and price –
+# no keys, nothing saved.
 on: { workflow_dispatch: {} }
 permissions: { contents: read }
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - name: Yahoo Auctions closed search – the first items
+      - name: Job code (private project)
+        uses: actions/checkout@v4
+        with: { repository: earnviacrypto/minty-jobs, token: '${{ secrets.JOBS_TOKEN }}', path: jobs }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Every list product with a Japanese search phrase
         run: |
-          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36'
-          q=$(python3 -c "import urllib.parse;print(urllib.parse.quote('ワンピースカード THE BEST ストレージボックスセット'))")
-          curl -sL -A "$UA" -o /tmp/p.html "https://auctions.yahoo.co.jp/closedsearch/closedsearch?p=$q&va=$q&b=1&n=50"
-          cat > /tmp/x.py <<'PY'
-          import re,json
-          s=open('/tmp/p.html',encoding='utf-8',errors='ignore').read()
-          m=re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>',s,re.S); d=json.loads(m.group(1))
-          def walk(o,path,depth=0):
-              if depth>9: return
-              if isinstance(o,list) and o and isinstance(o[0],dict) and len(o)>=5:
-                  print('LIST',path,len(o),sorted(o[0].keys())[40:]); [print('T',x.get('title'),x.get('price'),x.get('endTime'),x.get('itemCondition'),x.get('isFleamarketItem')) for x in o[:12]]; return
-              if isinstance(o,dict):
-                  for k,v in o.items(): walk(v,path+'.'+k,depth+1)
-          walk(d,'')
-          PY
-          sed -i 's/^          //' /tmp/x.py && python3 /tmp/x.py
+          cd jobs && node -e '
+          (async () => { const L = (await (await fetch("https://files.martytcg.com/m/prices/list-indie-sealed.json")).json()).products || [];
+            const J = require("./build/jpsales"); const w = L.filter(p => p.ja).map(p => ({ k: p.name, c: {}, ja: p.ja }));
+            console.log("products with Japanese wording:", w.length);
+            const m = await J.japanPrices(w, fetch, console.log);
+            for (const [k, x] of m) { console.log("\n" + k + " → $" + x.price + " from " + x.n + " sales"); for (const s of x.sales) console.log("   ", s.d, "¥" + s.yen, "$" + s.v, s.t); }
+          })().catch(e => { console.error(e); process.exit(1); });'
