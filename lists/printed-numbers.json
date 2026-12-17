@@ -1,6 +1,6 @@
 {
- "rev": "2026-12-17T14:30",
- "about": "Numbers printed on the card that the card list writes otherwise (his find, 17 Dec 2026). The price job searches and matches eBay sales by the printed number (the card keeps its list key); the app shows the printed number. Each entry: game, the card list's name and number, the printed number, and where the printed number was seen. version: the version words sales must name (\"\" = none); anyFinish: the card is made one way only, so a sale saying Foil counts.",
+ "rev": "2026-12-17T16:45",
+ "about": "Search fixes for cards whose sales the price job cannot find or match by the card list's own words (17 Dec 2026). printed: the number printed on the card when the list writes it otherwise (the app shows it, the job searches by it). version: the version words a sale must name (\"\" = none). anyFinish: made one way only. q: the search words. anyNumber: sales need not name the number. need: words every sale must name. not: words that make a sale another card.",
  "cards": [
   {
    "game": "magic",
@@ -19,6 +19,34 @@
    "version": "",
    "anyFinish": true,
    "source": "the same card as TCGplayer lists it (product 725290): printed \"P 0001 Promo PRM\"; foil only (Scryfall 91a7f124…: finishes foil); no seller writes \"Borderless\""
+  },
+  {
+   "game": "magic",
+   "name": "Black Lotus",
+   "set": "30th Anniversary Edition",
+   "no": "228",
+   "q": "Black Lotus 30th Anniversary",
+   "anyNumber": true,
+   "need": [
+    "30th"
+   ],
+   "not": [
+    "retro",
+    "525",
+    "old border"
+   ],
+   "source": "sellers write \"30th Anniversary Black Lotus\", rarely 228 (the search 'Black Lotus 228' found 1 sale). 228 is the modern frame (Scryfall 30a 228, frame 2015); the retro frame is 525 (frame 1997, ~3x the price) – never counted"
+  },
+  {
+   "game": "magic",
+   "name": "Multiversal High Council (Black Lotus Unknown Planechase)",
+   "set": "Oversize Cards",
+   "no": "",
+   "q": "Black Lotus Multiversal High Council Planechase",
+   "need": [
+    "planechase"
+   ],
+   "source": "the full list name found 0 sales; sellers name the plane card and the Black Lotus art"
   }
  ]
 }
