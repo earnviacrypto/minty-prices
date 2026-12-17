@@ -1,0 +1,188 @@
+{
+ "rev": "2026-12-17T14:40",
+ "about": "Oversize (jumbo) cards of every game whose price-list photo carries the \"OVERSIZE CARD\" sash (his find, 17 Dec 2026). Each names the oversize card and the regular-size card with the same art (checked by eye 17 Dec 2026) by its name and set in the price list; the app shows the regular card's picture (from our server) with Marty's OVERSIZE band. tcg: the TCGplayer numbers, for reference. image: a clean picture on our server instead of a twin.",
+ "cards": [
+  {
+   "cat": 2,
+   "name": "Dance Princess of the Ice Barrier (Oversized)",
+   "set": "Miscellaneous Promotional Cards",
+   "twin": {
+    "name": "Dance Princess of the Ice Barrier",
+    "set": "Starstrike Blast"
+   },
+   "tcg": [
+    605078,
+    38567
+   ]
+  },
+  {
+   "cat": 2,
+   "name": "Odd-Eyes Vortex Dragon (Oversized)",
+   "set": "Miscellaneous Promotional Cards",
+   "twin": {
+    "name": "Odd-Eyes Vortex Dragon",
+    "set": "Dimension of Chaos"
+   },
+   "tcg": [
+    605079,
+    107677
+   ]
+  },
+  {
+   "cat": 2,
+   "name": "Dragunity Arma Leyvaten (Oversized)",
+   "set": "Miscellaneous Promotional Cards",
+   "twin": {
+    "name": "Dragunity Arma Leyvaten",
+    "set": "Structure Deck: Dragunity Legion"
+   },
+   "tcg": [
+    605080,
+    39346
+   ]
+  },
+  {
+   "cat": 71,
+   "name": "Stitch - Covert Agent (Oversized)",
+   "set": "Into the Inklands",
+   "twin": {
+    "name": "Stitch - Covert Agent",
+    "set": "Into the Inklands"
+   },
+   "tcg": [
+    539145,
+    539083
+   ]
+  },
+  {
+   "cat": 71,
+   "name": "Tinker Bell - Very Clever Fairy (Oversized)",
+   "set": "Into the Inklands",
+   "twin": {
+    "name": "Tinker Bell - Very Clever Fairy",
+    "set": "Into the Inklands"
+   },
+   "tcg": [
+    539148,
+    536268
+   ]
+  },
+  {
+   "cat": 71,
+   "name": "Hades - King of Olympus (Oversized)",
+   "set": "The First Chapter",
+   "twin": {
+    "name": "Hades - King of Olympus",
+    "set": "The First Chapter"
+   },
+   "tcg": [
+    516775,
+    485364
+   ]
+  },
+  {
+   "cat": 71,
+   "name": "Mulan - Imperial Soldier (Oversized)",
+   "set": "The First Chapter",
+   "twin": {
+    "name": "Mulan - Imperial Soldier",
+    "set": "The First Chapter"
+   },
+   "tcg": [
+    516778,
+    485365
+   ]
+  },
+  {
+   "cat": 89,
+   "name": "Bandle Tree (Oversized)",
+   "set": "Riftbound Bundles",
+   "twin": {
+    "name": "Bandle Tree",
+    "set": "Riftbound Bundles"
+   },
+   "tcg": [
+    722659,
+    672073
+   ]
+  },
+  {
+   "cat": 89,
+   "name": "Aspirant's Climb (Oversized)",
+   "set": "Riftbound Bundles",
+   "twin": {
+    "name": "Aspirant's Climb",
+    "set": "Riftbound Bundles"
+   },
+   "tcg": [
+    722660,
+    672088
+   ]
+  },
+  {
+   "cat": 89,
+   "name": "The Grand Plaza (Oversized)",
+   "set": "Riftbound Bundles",
+   "twin": {
+    "name": "The Grand Plaza",
+    "set": "Riftbound Bundles"
+   },
+   "tcg": [
+    722662,
+    672083
+   ]
+  },
+  {
+   "cat": 89,
+   "name": "Fortified Position (Oversized)",
+   "set": "Origins: Proving Grounds",
+   "twin": {
+    "name": "Fortified Position",
+    "set": "Origins"
+   },
+   "tcg": [
+    664567,
+    653073
+   ]
+  },
+  {
+   "cat": 89,
+   "name": "Startipped Peak (Oversized)",
+   "set": "Origins: Proving Grounds",
+   "twin": {
+    "name": "Startipped Peak",
+    "set": "Origins"
+   },
+   "tcg": [
+    664569,
+    653082
+   ]
+  },
+  {
+   "cat": 89,
+   "name": "Trifarian War Camp (Oversized)",
+   "set": "Origins: Proving Grounds",
+   "twin": {
+    "name": "Trifarian War Camp",
+    "set": "Origins"
+   },
+   "tcg": [
+    664570,
+    653088
+   ]
+  },
+  {
+   "cat": 89,
+   "name": "Void Gate (Oversized)",
+   "set": "Origins: Proving Grounds",
+   "twin": {
+    "name": "Void Gate",
+    "set": "Origins"
+   },
+   "tcg": [
+    664571,
+    653090
+   ]
+  }
+ ]
+}
