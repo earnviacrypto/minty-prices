@@ -1,0 +1,11 @@
+name: CardCorpus probe
+# One-off: Korean set names and release dates (16 Dec 2026) – prints only.
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -sS -H "User-Agent: MartyTCG/1.0 (+https://martytcg.com)" -o ko.json https://pokemon.cardcorpus.com/v1/sets/korean.json
+          node -e 'const s=require("./ko.json"); for (const x of s.sets||[]) if (/terastal festival|battle partners|heat wave|glory of team rocket|black bolt|white flare|mega brave|mega symphonia|inferno x/i.test((x.englishName||"")+" "+(x.name||""))) console.log("KO", x.code, "|", x.englishName, "|", x.name, "|", (x.released||{}).date);'
