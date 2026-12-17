@@ -1,7 +1,24 @@
-{"rev":"2026-12-17T13:40",
- "about": "Numbers printed on the card that the card list writes otherwise (his find, 17 Dec 2026). The price job searches and matches eBay sales by the printed number (the card keeps its list key); the app shows the printed number. Each entry: game, the card list's name and number, the printed number, and where the printed number was seen.",
+{
+ "rev": "2026-12-17T14:30",
+ "about": "Numbers printed on the card that the card list writes otherwise (his find, 17 Dec 2026). The price job searches and matches eBay sales by the printed number (the card keeps its list key); the app shows the printed number. Each entry: game, the card list's name and number, the printed number, and where the printed number was seen. version: the version words sales must name (\"\" = none); anyFinish: the card is made one way only, so a sale saying Foil counts.",
  "cards": [
-  { "game": "magic", "name": "Doctor Doom, King of Latveria", "set": "Media and Collaboration Promos", "no": "2026-26", "printed": "P 0001",
-    "source": "printed on the card: \"P 0001 Promo PRM\" (photos in eBay listings 17 Dec 2026, e.g. \"Avengers Doomsday MAGIC The Gathering Doctor Doom, King of Latveria Promo P 0001\"); Scryfall card 91a7f124-79af-45c2-a43d-7004bbda3045 numbers it 2026-26" }
+  {
+   "game": "magic",
+   "name": "Doctor Doom, King of Latveria",
+   "set": "Media and Collaboration Promos",
+   "no": "2026-26",
+   "printed": "P 0001",
+   "source": "printed on the card: \"P 0001 Promo PRM\" (photos in eBay listings 17 Dec 2026, e.g. \"Avengers Doomsday MAGIC The Gathering Doctor Doom, King of Latveria Promo P 0001\"); Scryfall card 91a7f124-79af-45c2-a43d-7004bbda3045 numbers it 2026-26"
+  },
+  {
+   "game": "magic",
+   "name": "Doctor Doom, King of Latveria (Borderless) (0001)",
+   "set": "Unique and Miscellaneous Promos",
+   "no": "1",
+   "printed": "P 0001",
+   "version": "",
+   "anyFinish": true,
+   "source": "the same card as TCGplayer lists it (product 725290): printed \"P 0001 Promo PRM\"; foil only (Scryfall 91a7f124…: finishes foil); no seller writes \"Borderless\""
+  }
  ]
 }
