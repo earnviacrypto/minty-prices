@@ -1,6 +1,6 @@
 {
- "rev": "2026-12-17T16:45",
- "about": "Search fixes for cards whose sales the price job cannot find or match by the card list's own words (17 Dec 2026). printed: the number printed on the card when the list writes it otherwise (the app shows it, the job searches by it). version: the version words a sale must name (\"\" = none). anyFinish: made one way only. q: the search words. anyNumber: sales need not name the number. need: words every sale must name. not: words that make a sale another card.",
+ "rev": "2026-12-17T22:15",
+ "about": "Search fixes for cards whose sales the price job cannot find or match by the card list's own words (17 Dec 2026). printed: the number printed on the card when the list writes it otherwise (the app shows it, the job searches by it). version: the version words a sale must name (\"\" = none). anyFinish: made one way only. q: the search words. anyNumber: sales need not name the number. need: words every sale must name. not: words that make a sale another card. rename: the name the app shows for the card (set here on the server, no installer); the card keeps its price key.",
  "cards": [
   {
    "game": "magic",
@@ -18,7 +18,8 @@
    "printed": "P 0001",
    "version": "",
    "anyFinish": true,
-   "source": "the same card as TCGplayer lists it (product 725290): printed \"P 0001 Promo PRM\"; foil only (Scryfall 91a7f124…: finishes foil); no seller writes \"Borderless\""
+   "source": "the same card as TCGplayer lists it (product 725290): printed \"P 0001 Promo PRM\"; foil only (Scryfall 91a7f124…: finishes foil); no seller writes \"Borderless\"",
+   "rename": "Doctor Doom, King of Latveria (Borderless) (P 0001)"
   },
   {
    "game": "magic",
