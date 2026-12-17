@@ -1,5 +1,5 @@
 {
- "rev": "2026-12-16T21:00",
+ "rev": "2026-12-16T23:59",
  "note": "Sealed products of games no free source lists yet. Names and sets from the makers' own sites and Kickstarter pages; pictures from the makers' sites, their Kickstarter pages and the Game-O-Storus shop (gameostorus.com). No prices. Pokémon Chinese: products PokeInvest does not list yet, named as PokeInvest names them (set 'Chinese Gem Pack 7', 'Booster Box') so Minty links them to PokeInvest's price by itself once it lists them; pictures are the owner's own photos, kept on Minty's site (minty-tcg.pages.dev/pictures, list in pictures.json) – not in the app. Cataclysm Arcade (his order, 28 Nov 2026): products as Mothership Games, distributors and the Kickstarter name them; no pictures yet; priced from the shared copy's weekly eBay sales (prices/watch.json). Korean Pokémon (28 Nov 2026, his rule: Pokémon of every country is Pokémon): booster boxes of the Korean releases, named by their sets as Korean shops list them (Terastal Festival ex, Battle Partners, Heat Wave Arena, The Glory of Team Rocket, Black Bolt, White Flare, Mega Brave, Mega Symphonia, Inferno X); priced weekly from eBay sales (prices/watch.json, game pokemon). Topps Pokémon sealed (29 Nov 2026): packs, boxes and the Squirtle tin from PriceCharting's lists (pictures from its picture store), three packs from Bulbapedia (Johto Series 1, Johto Series 3 Europe, Advanced Challenge); pictures on Minty's server. Topps products with no picture yet (placeholder): the other Series 1 tins and the five Series 2 tins (Elite Fourum's Topps Collecting Guide; Series 2 tins named by who is on them), Chrome Series 2 box, Johto Series 3 box, Advanced pack, Advanced Challenge box, Johto League Champions pack. More Topps (29 Nov 2026): small boxes and the Rainbow vs Silver foil boxes and packs (Elite Fourum's guide: the collectors logo marks Rainbow foil, price-tag packs are Silver), Johto League Champions box and pack, Advanced pack, Advanced Challenge box and Bonus Box, Chrome Series 2 box and blister pack, the Series 2 Ash/Misty/Brock tin; pictures from the guide, a shop page each for the Chrome Series 2 box and the tin. Pictures with a shop's watermark are not used. The Johto Series 3 box was taken out: no source shows one. One Piece Japan-only products (his order 13 Dec 2026, option 2: every Japanese special product sold in Japan only): from the official Japanese site's product list (onepiece-cardgame.com/products, その他) – products with cards that no price list carries yet; set 'Japanese Exclusives', year from the official release or delivery date (none where the site gives none), pictures from the official product pages (copied to Marty's storage); 'ebay': true – priced ahead of time on the shared eBay-sales list (prices/slabs.json), so a product has its price the moment it is added.",
  "products": [
   {
@@ -217,7 +217,8 @@
    "aka": "CBB7C Vol. 7 VOL.7 Volume 7 Simplified Chinese Psyduck",
    "image": "https://minty-tcg.pages.dev/pictures/gem-pack-7-booster-box.jpg",
    "id": "pokemon|chinese gem pack 7|gem pack 7 booster box",
-   "keyName": "Gem Pack 7 Booster Box"
+   "keyName": "Gem Pack 7 Booster Box",
+   "year": "2026"
   },
   {
    "game": "cataclysm",
@@ -448,7 +449,8 @@
    "set": "Topps TV Animation Series 2",
    "image": "https://minty-data.pages.dev/media/tp-fx-pc7750396.webp",
    "id": "pokemon|topps tv animation series 2|topps tv animation series 2 booster pack",
-   "keyName": "Topps TV Animation Series 2 Booster Pack"
+   "keyName": "Topps TV Animation Series 2 Booster Pack",
+   "year": "2000"
   },
   {
    "game": "pokemon",
@@ -456,7 +458,8 @@
    "set": "Topps TV Animation Series 1",
    "image": "https://minty-data.pages.dev/media/tp-fx-pc13943488.webp",
    "id": "pokemon|topps tv animation series 1|topps tv animation series 1 squirtle tin",
-   "keyName": "Topps TV Animation Series 1 Squirtle Tin"
+   "keyName": "Topps TV Animation Series 1 Squirtle Tin",
+   "year": "1999"
   },
   {
    "game": "pokemon",
@@ -464,7 +467,8 @@
    "set": "Topps TV Animation Series 1",
    "image": "https://minty-data.pages.dev/media/tp-fx-pc9271217.webp",
    "id": "pokemon|topps tv animation series 1|topps tv animation series 1 booster pack blue logo",
-   "keyName": "Topps TV Animation Series 1 Booster Pack (Blue Logo)"
+   "keyName": "Topps TV Animation Series 1 Booster Pack (Blue Logo)",
+   "year": "1999"
   },
   {
    "game": "pokemon",
@@ -472,7 +476,8 @@
    "set": "Topps TV Animation Series 1",
    "image": "https://minty-data.pages.dev/media/tp-fc-tv1-box.webp",
    "id": "pokemon|topps tv animation series 1|topps tv animation series 1 booster box",
-   "keyName": "Topps TV Animation Series 1 Booster Box"
+   "keyName": "Topps TV Animation Series 1 Booster Box",
+   "year": "1999"
   },
   {
    "game": "pokemon",
@@ -480,7 +485,8 @@
    "set": "Topps Pokémon the First Movie",
    "image": "https://minty-data.pages.dev/media/tp-fx-pc6869856.webp",
    "id": "pokemon|topps pokemon the first movie|topps pokemon the first movie booster box",
-   "keyName": "Topps Pokémon the First Movie Booster Box"
+   "keyName": "Topps Pokémon the First Movie Booster Box",
+   "year": "1999"
   },
   {
    "game": "pokemon",
@@ -488,7 +494,8 @@
    "set": "Topps Pokémon the First Movie",
    "image": "https://minty-data.pages.dev/media/tp-bb2-mv1-pack-black.webp",
    "id": "pokemon|topps pokemon the first movie|topps pokemon the first movie booster pack",
-   "keyName": "Topps Pokémon the First Movie Booster Pack"
+   "keyName": "Topps Pokémon the First Movie Booster Pack",
+   "year": "1999"
   },
   {
    "game": "pokemon",
@@ -496,7 +503,8 @@
    "set": "Topps Pokémon the First Movie",
    "image": "https://minty-data.pages.dev/media/tp-bb2-mv1-box-black.webp",
    "id": "pokemon|topps pokemon the first movie|topps pokemon the first movie booster box black logo",
-   "keyName": "Topps Pokémon the First Movie Booster Box (Black Logo)"
+   "keyName": "Topps Pokémon the First Movie Booster Box (Black Logo)",
+   "year": "1999"
   },
   {
    "game": "pokemon",
@@ -504,7 +512,8 @@
    "set": "Topps TV Animation Series 3",
    "image": "https://minty-data.pages.dev/media/tp-own-tv3-pack.webp",
    "id": "pokemon|topps tv animation series 3|topps tv animation series 3 booster pack",
-   "keyName": "Topps TV Animation Series 3 Booster Pack"
+   "keyName": "Topps TV Animation Series 3 Booster Pack",
+   "year": "2000"
   },
   {
    "game": "pokemon",
@@ -512,7 +521,8 @@
    "set": "Topps TV Animation Series 2",
    "image": "https://minty-data.pages.dev/media/tp-fx-pc8059457.webp",
    "id": "pokemon|topps tv animation series 2|topps tv animation series 2 booster box",
-   "keyName": "Topps TV Animation Series 2 Booster Box"
+   "keyName": "Topps TV Animation Series 2 Booster Box",
+   "year": "2000"
   },
   {
    "game": "pokemon",
@@ -520,7 +530,8 @@
    "set": "Topps TV Animation Series 3",
    "image": "https://minty-data.pages.dev/media/tp-gd-tv3-box.webp",
    "id": "pokemon|topps tv animation series 3|topps tv animation series 3 booster box",
-   "keyName": "Topps TV Animation Series 3 Booster Box"
+   "keyName": "Topps TV Animation Series 3 Booster Box",
+   "year": "2000"
   },
   {
    "game": "pokemon",
@@ -528,7 +539,8 @@
    "set": "Topps Pokémon the Movie 2000",
    "image": "https://minty-data.pages.dev/media/tp-bb2-mv2-pack.webp",
    "id": "pokemon|topps pokemon the movie 2000|topps pokemon the movie 2000 booster pack",
-   "keyName": "Topps Pokémon the Movie 2000 Booster Pack"
+   "keyName": "Topps Pokémon the Movie 2000 Booster Pack",
+   "year": "2000"
   },
   {
    "game": "pokemon",
@@ -536,7 +548,8 @@
    "set": "Topps Pokémon the Movie 2000",
    "image": "https://minty-data.pages.dev/media/tp-bb2-mv2-box.webp",
    "id": "pokemon|topps pokemon the movie 2000|topps pokemon the movie 2000 booster box",
-   "keyName": "Topps Pokémon the Movie 2000 Booster Box"
+   "keyName": "Topps Pokémon the Movie 2000 Booster Box",
+   "year": "2000"
   },
   {
    "game": "pokemon",
@@ -544,7 +557,8 @@
    "set": "Topps Johto Series 1",
    "image": "https://minty-data.pages.dev/media/tp-fx-pc11282671.webp",
    "id": "pokemon|topps johto series 1|topps johto series 1 booster box",
-   "keyName": "Topps Johto Series 1 Booster Box"
+   "keyName": "Topps Johto Series 1 Booster Box",
+   "year": "2001"
   },
   {
    "game": "pokemon",
@@ -552,7 +566,8 @@
    "set": "Topps Advanced",
    "image": "https://minty-data.pages.dev/media/tp-bb2-adv-box.webp",
    "id": "pokemon|topps advanced|topps advanced booster box",
-   "keyName": "Topps Advanced Booster Box"
+   "keyName": "Topps Advanced Booster Box",
+   "year": "2003"
   },
   {
    "game": "pokemon",
@@ -560,7 +575,8 @@
    "set": "Topps Johto Series 1",
    "image": "https://minty-data.pages.dev/media/tp-fx-bp-johto1-pack.webp",
    "id": "pokemon|topps johto series 1|topps johto series 1 booster pack",
-   "keyName": "Topps Johto Series 1 Booster Pack"
+   "keyName": "Topps Johto Series 1 Booster Pack",
+   "year": "2001"
   },
   {
    "game": "pokemon",
@@ -576,7 +592,8 @@
    "set": "Topps Advanced Challenge",
    "image": "https://minty-cards.pages.dev/cards/tp-bp-advch-pack.png",
    "id": "pokemon|topps advanced challenge|topps advanced challenge booster pack",
-   "keyName": "Topps Advanced Challenge Booster Pack"
+   "keyName": "Topps Advanced Challenge Booster Pack",
+   "year": "2004"
   },
   {
    "game": "pokemon",
@@ -584,7 +601,8 @@
    "set": "Topps Chrome Series 1",
    "image": "https://minty-data.pages.dev/media/tp-fx-pc10332476.webp",
    "id": "pokemon|topps chrome series 1|topps chrome series 1 booster box",
-   "keyName": "Topps Chrome Series 1 Booster Box"
+   "keyName": "Topps Chrome Series 1 Booster Box",
+   "year": "2000"
   },
   {
    "game": "pokemon",
@@ -592,7 +610,8 @@
    "set": "Topps Chrome Series 1",
    "image": "https://minty-data.pages.dev/media/tp-fx-pc7907443.webp",
    "id": "pokemon|topps chrome series 1|topps chrome series 1 booster pack",
-   "keyName": "Topps Chrome Series 1 Booster Pack"
+   "keyName": "Topps Chrome Series 1 Booster Pack",
+   "year": "2000"
   },
   {
    "game": "pokemon",
@@ -600,7 +619,8 @@
    "set": "Topps Chrome Series 2",
    "image": "https://minty-data.pages.dev/media/tp-fx-pc9745134.webp",
    "id": "pokemon|topps chrome series 2|topps chrome series 2 booster pack",
-   "keyName": "Topps Chrome Series 2 Booster Pack"
+   "keyName": "Topps Chrome Series 2 Booster Pack",
+   "year": "2000"
   },
   {
    "game": "pokemon",
@@ -608,7 +628,8 @@
    "set": "Topps TV Animation Series 1",
    "image": "https://minty-data.pages.dev/media/tp-gd-tv1-tin-pikachu.webp",
    "id": "pokemon|topps tv animation series 1|topps tv animation series 1 pikachu tin",
-   "keyName": "Topps TV Animation Series 1 Pikachu Tin"
+   "keyName": "Topps TV Animation Series 1 Pikachu Tin",
+   "year": "1999"
   },
   {
    "game": "pokemon",
@@ -616,7 +637,8 @@
    "set": "Topps TV Animation Series 1",
    "image": "https://minty-data.pages.dev/media/tp-gd-tv1-tin-bulbasaur.webp",
    "id": "pokemon|topps tv animation series 1|topps tv animation series 1 bulbasaur tin",
-   "keyName": "Topps TV Animation Series 1 Bulbasaur Tin"
+   "keyName": "Topps TV Animation Series 1 Bulbasaur Tin",
+   "year": "1999"
   },
   {
    "game": "pokemon",
@@ -624,7 +646,8 @@
    "set": "Topps TV Animation Series 1",
    "image": "https://minty-data.pages.dev/media/tp-nk-tv1-tin-charmander.webp",
    "id": "pokemon|topps tv animation series 1|topps tv animation series 1 charmander tin",
-   "keyName": "Topps TV Animation Series 1 Charmander Tin"
+   "keyName": "Topps TV Animation Series 1 Charmander Tin",
+   "year": "1999"
   },
   {
    "game": "pokemon",
@@ -632,7 +655,8 @@
    "set": "Topps TV Animation Series 1",
    "image": "https://minty-data.pages.dev/media/tp-gd-tv1-tin-meowth.webp",
    "id": "pokemon|topps tv animation series 1|topps tv animation series 1 meowth tin",
-   "keyName": "Topps TV Animation Series 1 Meowth Tin"
+   "keyName": "Topps TV Animation Series 1 Meowth Tin",
+   "year": "1999"
   },
   {
    "game": "pokemon",
@@ -640,7 +664,8 @@
    "set": "Topps TV Animation Series 2",
    "image": "https://minty-data.pages.dev/media/tp-own-tv2-tin-group.webp",
    "id": "pokemon|topps tv animation series 2|topps tv animation series 2 tin pokemon group",
-   "keyName": "Topps TV Animation Series 2 Tin (Pokémon group)"
+   "keyName": "Topps TV Animation Series 2 Tin (Pokémon group)",
+   "year": "2000"
   },
   {
    "game": "pokemon",
@@ -648,7 +673,8 @@
    "set": "Topps TV Animation Series 2",
    "image": "https://minty-data.pages.dev/media/tp-ho-tv2-tin-ash.webp",
    "id": "pokemon|topps tv animation series 2|topps tv animation series 2 tin ash misty and brock",
-   "keyName": "Topps TV Animation Series 2 Tin (Ash, Misty and Brock)"
+   "keyName": "Topps TV Animation Series 2 Tin (Ash, Misty and Brock)",
+   "year": "2000"
   },
   {
    "game": "pokemon",
@@ -656,7 +682,8 @@
    "set": "Topps TV Animation Series 2",
    "image": "https://minty-data.pages.dev/media/tp-own-tv2-tin-rocket.webp",
    "id": "pokemon|topps tv animation series 2|topps tv animation series 2 tin team rocket",
-   "keyName": "Topps TV Animation Series 2 Tin (Team Rocket)"
+   "keyName": "Topps TV Animation Series 2 Tin (Team Rocket)",
+   "year": "2000"
   },
   {
    "game": "pokemon",
@@ -664,7 +691,8 @@
    "set": "Topps TV Animation Series 2",
    "image": "https://minty-data.pages.dev/media/tp-own-tv2-tin-pikachu.webp",
    "id": "pokemon|topps tv animation series 2|topps tv animation series 2 tin flying pikachu",
-   "keyName": "Topps TV Animation Series 2 Tin (Flying Pikachu)"
+   "keyName": "Topps TV Animation Series 2 Tin (Flying Pikachu)",
+   "year": "2000"
   },
   {
    "game": "pokemon",
@@ -672,7 +700,8 @@
    "set": "Topps TV Animation Series 2",
    "image": "https://minty-data.pages.dev/media/tp-ho-tv2-tin-charizard.webp",
    "id": "pokemon|topps tv animation series 2|topps tv animation series 2 tin charizard",
-   "keyName": "Topps TV Animation Series 2 Tin (Charizard)"
+   "keyName": "Topps TV Animation Series 2 Tin (Charizard)",
+   "year": "2000"
   },
   {
    "game": "pokemon",
@@ -680,7 +709,8 @@
    "set": "Topps Chrome Series 2",
    "image": "https://minty-data.pages.dev/media/tp-gd-tc2-box.webp",
    "id": "pokemon|topps chrome series 2|topps chrome series 2 booster box",
-   "keyName": "Topps Chrome Series 2 Booster Box"
+   "keyName": "Topps Chrome Series 2 Booster Box",
+   "year": "2000"
   },
   {
    "game": "pokemon",
@@ -688,7 +718,8 @@
    "set": "Topps Advanced",
    "image": "https://minty-data.pages.dev/media/tp-lp-adv-pack.webp",
    "id": "pokemon|topps advanced|topps advanced booster pack",
-   "keyName": "Topps Advanced Booster Pack"
+   "keyName": "Topps Advanced Booster Pack",
+   "year": "2003"
   },
   {
    "game": "pokemon",
@@ -696,7 +727,8 @@
    "set": "Topps Advanced Challenge",
    "image": "https://minty-data.pages.dev/media/tp-lp-adc-box.webp",
    "id": "pokemon|topps advanced challenge|topps advanced challenge booster box",
-   "keyName": "Topps Advanced Challenge Booster Box"
+   "keyName": "Topps Advanced Challenge Booster Box",
+   "year": "2004"
   },
   {
    "game": "pokemon",
@@ -704,7 +736,8 @@
    "set": "Topps Johto League Champions",
    "image": "https://minty-data.pages.dev/media/tp-kis-jlc-pack.webp",
    "id": "pokemon|topps johto league champions|topps johto league champions booster pack",
-   "keyName": "Topps Johto League Champions Booster Pack"
+   "keyName": "Topps Johto League Champions Booster Pack",
+   "year": "2001"
   },
   {
    "game": "pokemon",
@@ -712,7 +745,8 @@
    "set": "Topps TV Animation Series 1",
    "image": "https://minty-data.pages.dev/media/tp-fc-tv1-smallbox.webp",
    "id": "pokemon|topps tv animation series 1|topps tv animation series 1 small box bonus 1 extra pack",
-   "keyName": "Topps TV Animation Series 1 Small Box (Bonus 1 Extra Pack)"
+   "keyName": "Topps TV Animation Series 1 Small Box (Bonus 1 Extra Pack)",
+   "year": "1999"
   },
   {
    "game": "pokemon",
@@ -720,7 +754,8 @@
    "set": "Topps TV Animation Series 2",
    "image": "https://minty-data.pages.dev/media/tp-gd-tv2-box-rainbow.webp",
    "id": "pokemon|topps tv animation series 2|topps tv animation series 2 booster box rainbow foil",
-   "keyName": "Topps TV Animation Series 2 Booster Box (Rainbow Foil)"
+   "keyName": "Topps TV Animation Series 2 Booster Box (Rainbow Foil)",
+   "year": "2000"
   },
   {
    "game": "pokemon",
@@ -728,7 +763,8 @@
    "set": "Topps TV Animation Series 2",
    "image": "https://minty-data.pages.dev/media/tp-pc-tv2-box-silver.webp",
    "id": "pokemon|topps tv animation series 2|topps tv animation series 2 booster box silver foil",
-   "keyName": "Topps TV Animation Series 2 Booster Box (Silver Foil)"
+   "keyName": "Topps TV Animation Series 2 Booster Box (Silver Foil)",
+   "year": "2000"
   },
   {
    "game": "pokemon",
@@ -736,7 +772,8 @@
    "set": "Topps TV Animation Series 2",
    "image": "https://minty-data.pages.dev/media/tp-fx-ef-tv2-pack-rainbow.webp",
    "id": "pokemon|topps tv animation series 2|topps tv animation series 2 booster pack rainbow foil",
-   "keyName": "Topps TV Animation Series 2 Booster Pack (Rainbow Foil)"
+   "keyName": "Topps TV Animation Series 2 Booster Pack (Rainbow Foil)",
+   "year": "2000"
   },
   {
    "game": "pokemon",
@@ -744,7 +781,8 @@
    "set": "Topps TV Animation Series 2",
    "image": "https://minty-data.pages.dev/media/tp-fx-ef-tv2-pack-silver.webp",
    "id": "pokemon|topps tv animation series 2|topps tv animation series 2 booster pack silver foil",
-   "keyName": "Topps TV Animation Series 2 Booster Pack (Silver Foil)"
+   "keyName": "Topps TV Animation Series 2 Booster Pack (Silver Foil)",
+   "year": "2000"
   },
   {
    "game": "pokemon",
@@ -752,7 +790,8 @@
    "set": "Topps TV Animation Series 2",
    "image": "https://minty-data.pages.dev/media/tp-fc-tv2-smallbox.webp",
    "id": "pokemon|topps tv animation series 2|topps tv animation series 2 small box bonus 1 extra pack",
-   "keyName": "Topps TV Animation Series 2 Small Box (Bonus 1 Extra Pack)"
+   "keyName": "Topps TV Animation Series 2 Small Box (Bonus 1 Extra Pack)",
+   "year": "2000"
   },
   {
    "game": "pokemon",
@@ -760,7 +799,8 @@
    "set": "Topps TV Animation Series 3",
    "image": "https://minty-data.pages.dev/media/tp-fx-ef-tv3-box-rainbow.webp",
    "id": "pokemon|topps tv animation series 3|topps tv animation series 3 booster box rainbow foil",
-   "keyName": "Topps TV Animation Series 3 Booster Box (Rainbow Foil)"
+   "keyName": "Topps TV Animation Series 3 Booster Box (Rainbow Foil)",
+   "year": "2000"
   },
   {
    "game": "pokemon",
@@ -768,7 +808,8 @@
    "set": "Topps TV Animation Series 3",
    "image": "https://minty-data.pages.dev/media/tp-ml-tv3-box-silver.webp",
    "id": "pokemon|topps tv animation series 3|topps tv animation series 3 booster box silver foil",
-   "keyName": "Topps TV Animation Series 3 Booster Box (Silver Foil)"
+   "keyName": "Topps TV Animation Series 3 Booster Box (Silver Foil)",
+   "year": "2000"
   },
   {
    "game": "pokemon",
@@ -776,7 +817,8 @@
    "set": "Topps TV Animation Series 3",
    "image": "https://minty-data.pages.dev/media/tp-ef-tv3-pack-rainbow.webp",
    "id": "pokemon|topps tv animation series 3|topps tv animation series 3 booster pack rainbow foil",
-   "keyName": "Topps TV Animation Series 3 Booster Pack (Rainbow Foil)"
+   "keyName": "Topps TV Animation Series 3 Booster Pack (Rainbow Foil)",
+   "year": "2000"
   },
   {
    "game": "pokemon",
@@ -784,7 +826,8 @@
    "set": "Topps TV Animation Series 3",
    "image": "https://minty-data.pages.dev/media/tp-own-tv3-pack-silver.webp",
    "id": "pokemon|topps tv animation series 3|topps tv animation series 3 booster pack silver foil",
-   "keyName": "Topps TV Animation Series 3 Booster Pack (Silver Foil)"
+   "keyName": "Topps TV Animation Series 3 Booster Pack (Silver Foil)",
+   "year": "2000"
   },
   {
    "game": "pokemon",
@@ -792,7 +835,8 @@
    "set": "Topps TV Animation Series 3",
    "image": "https://minty-data.pages.dev/media/tp-fx-ef-tv3-smallbox.webp",
    "id": "pokemon|topps tv animation series 3|topps tv animation series 3 small box bonus 1 extra pack",
-   "keyName": "Topps TV Animation Series 3 Small Box (Bonus 1 Extra Pack)"
+   "keyName": "Topps TV Animation Series 3 Small Box (Bonus 1 Extra Pack)",
+   "year": "2000"
   },
   {
    "game": "pokemon",
@@ -800,7 +844,8 @@
    "set": "Topps Pokémon the First Movie",
    "image": "https://minty-data.pages.dev/media/tp-fx-ef-mv1-smallbox.webp",
    "id": "pokemon|topps pokemon the first movie|topps pokemon the first movie small box bonus 1 extra pack",
-   "keyName": "Topps Pokémon the First Movie Small Box (Bonus 1 Extra Pack)"
+   "keyName": "Topps Pokémon the First Movie Small Box (Bonus 1 Extra Pack)",
+   "year": "1999"
   },
   {
    "game": "pokemon",
@@ -808,7 +853,8 @@
    "set": "Topps Pokémon the Movie 2000",
    "image": "https://minty-data.pages.dev/media/tp-da-mv2-box-silver.webp",
    "id": "pokemon|topps pokemon the movie 2000|topps pokemon the movie 2000 booster box silver foil",
-   "keyName": "Topps Pokémon the Movie 2000 Booster Box (Silver Foil)"
+   "keyName": "Topps Pokémon the Movie 2000 Booster Box (Silver Foil)",
+   "year": "2000"
   },
   {
    "game": "pokemon",
@@ -816,7 +862,8 @@
    "set": "Topps Pokémon the Movie 2000",
    "image": "https://minty-data.pages.dev/media/tp-bb-mv2-box-rainbow.webp",
    "id": "pokemon|topps pokemon the movie 2000|topps pokemon the movie 2000 booster box rainbow foil",
-   "keyName": "Topps Pokémon the Movie 2000 Booster Box (Rainbow Foil)"
+   "keyName": "Topps Pokémon the Movie 2000 Booster Box (Rainbow Foil)",
+   "year": "2000"
   },
   {
    "game": "pokemon",
@@ -824,7 +871,8 @@
    "set": "Topps Pokémon the Movie 2000",
    "image": "https://minty-data.pages.dev/media/tp-fc-mv2-pack-rainbow.webp",
    "id": "pokemon|topps pokemon the movie 2000|topps pokemon the movie 2000 booster pack rainbow foil",
-   "keyName": "Topps Pokémon the Movie 2000 Booster Pack (Rainbow Foil)"
+   "keyName": "Topps Pokémon the Movie 2000 Booster Pack (Rainbow Foil)",
+   "year": "2000"
   },
   {
    "game": "pokemon",
@@ -832,7 +880,8 @@
    "set": "Topps Pokémon the Movie 2000",
    "image": "https://minty-data.pages.dev/media/tp-fc-mv2-pack-silver-h.webp",
    "id": "pokemon|topps pokemon the movie 2000|topps pokemon the movie 2000 booster pack silver foil",
-   "keyName": "Topps Pokémon the Movie 2000 Booster Pack (Silver Foil)"
+   "keyName": "Topps Pokémon the Movie 2000 Booster Pack (Silver Foil)",
+   "year": "2000"
   },
   {
    "game": "pokemon",
@@ -840,7 +889,8 @@
    "set": "Topps Chrome Series 2",
    "image": "https://minty-data.pages.dev/media/tp-sc-tc2-blister.webp",
    "id": "pokemon|topps chrome series 2|topps chrome series 2 blister pack",
-   "keyName": "Topps Chrome Series 2 Blister Pack"
+   "keyName": "Topps Chrome Series 2 Blister Pack",
+   "year": "2000"
   },
   {
    "game": "pokemon",
@@ -848,7 +898,8 @@
    "set": "Topps Johto League Champions",
    "image": "https://minty-data.pages.dev/media/tp-gd-jlc-box.webp",
    "id": "pokemon|topps johto league champions|topps johto league champions booster box",
-   "keyName": "Topps Johto League Champions Booster Box"
+   "keyName": "Topps Johto League Champions Booster Box",
+   "year": "2001"
   },
   {
    "game": "pokemon",
@@ -856,7 +907,8 @@
    "set": "Topps Advanced Challenge",
    "image": "https://minty-data.pages.dev/media/tp-fx-ef-adc-bonusbox.webp",
    "id": "pokemon|topps advanced challenge|topps advanced challenge bonus box 1 extra pack",
-   "keyName": "Topps Advanced Challenge Bonus Box (1 Extra Pack)"
+   "keyName": "Topps Advanced Challenge Bonus Box (1 Extra Pack)",
+   "year": "2004"
   },
   {
    "game": "pokemon",
@@ -864,7 +916,8 @@
    "set": "Topps TV Animation Series 1",
    "image": "https://minty-data.pages.dev/media/tp-ca-tv1-box.webp",
    "id": "pokemon|topps tv animation series 1|topps tv animation series 1 booster box canadian",
-   "keyName": "Topps TV Animation Series 1 Booster Box (Canadian)"
+   "keyName": "Topps TV Animation Series 1 Booster Box (Canadian)",
+   "year": "1999"
   },
   {
    "game": "pokemon",
@@ -872,7 +925,8 @@
    "set": "Topps TV Animation Series 1",
    "image": "https://minty-data.pages.dev/media/tp-ef-ca-tv1-pack.webp",
    "id": "pokemon|topps tv animation series 1|topps tv animation series 1 booster pack canadian",
-   "keyName": "Topps TV Animation Series 1 Booster Pack (Canadian)"
+   "keyName": "Topps TV Animation Series 1 Booster Pack (Canadian)",
+   "year": "1999"
   },
   {
    "game": "pokemon",
@@ -880,7 +934,8 @@
    "set": "Topps TV Animation Series 2",
    "image": "https://minty-data.pages.dev/media/tp-ca-tv2-box.webp",
    "id": "pokemon|topps tv animation series 2|topps tv animation series 2 booster box canadian",
-   "keyName": "Topps TV Animation Series 2 Booster Box (Canadian)"
+   "keyName": "Topps TV Animation Series 2 Booster Box (Canadian)",
+   "year": "2000"
   },
   {
    "game": "pokemon",
@@ -888,7 +943,8 @@
    "set": "Topps Pokémon the First Movie",
    "image": "https://minty-data.pages.dev/media/tp-ca-mv1-box.webp",
    "id": "pokemon|topps pokemon the first movie|topps pokemon the first movie booster box canadian",
-   "keyName": "Topps Pokémon the First Movie Booster Box (Canadian)"
+   "keyName": "Topps Pokémon the First Movie Booster Box (Canadian)",
+   "year": "1999"
   },
   {
    "game": "pokemon",
@@ -896,7 +952,8 @@
    "set": "Topps Pokémon the First Movie",
    "image": "https://minty-data.pages.dev/media/tp-mj-ca-mv1-pack.webp",
    "id": "pokemon|topps pokemon the first movie|topps pokemon the first movie booster pack canadian",
-   "keyName": "Topps Pokémon the First Movie Booster Pack (Canadian)"
+   "keyName": "Topps Pokémon the First Movie Booster Pack (Canadian)",
+   "year": "1999"
   },
   {
    "game": "pokemon",
@@ -904,7 +961,8 @@
    "set": "Topps Pokémon the Movie 2000",
    "image": "https://minty-data.pages.dev/media/tp-da-ca-mv2-box.webp",
    "id": "pokemon|topps pokemon the movie 2000|topps pokemon the movie 2000 booster box canadian",
-   "keyName": "Topps Pokémon the Movie 2000 Booster Box (Canadian)"
+   "keyName": "Topps Pokémon the Movie 2000 Booster Box (Canadian)",
+   "year": "2000"
   },
   {
    "game": "pokemon",
@@ -912,7 +970,8 @@
    "set": "Topps Pokémon the Movie 2000",
    "image": "https://minty-data.pages.dev/media/tp-ca-mv2-pack.webp",
    "id": "pokemon|topps pokemon the movie 2000|topps pokemon the movie 2000 booster pack canadian",
-   "keyName": "Topps Pokémon the Movie 2000 Booster Pack (Canadian)"
+   "keyName": "Topps Pokémon the Movie 2000 Booster Pack (Canadian)",
+   "year": "2000"
   },
   {
    "game": "onepiece",
