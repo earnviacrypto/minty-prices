@@ -1,5 +1,5 @@
 {
- "rev": "2026-12-16T23:59",
+ "rev": "2026-12-17T00:05",
  "note": "Sealed products of games no free source lists yet. Names and sets from the makers' own sites and Kickstarter pages; pictures from the makers' sites, their Kickstarter pages and the Game-O-Storus shop (gameostorus.com). No prices. Pokémon Chinese: products PokeInvest does not list yet, named as PokeInvest names them (set 'Chinese Gem Pack 7', 'Booster Box') so Minty links them to PokeInvest's price by itself once it lists them; pictures are the owner's own photos, kept on Minty's site (minty-tcg.pages.dev/pictures, list in pictures.json) – not in the app. Cataclysm Arcade (his order, 28 Nov 2026): products as Mothership Games, distributors and the Kickstarter name them; no pictures yet; priced from the shared copy's weekly eBay sales (prices/watch.json). Korean Pokémon (28 Nov 2026, his rule: Pokémon of every country is Pokémon): booster boxes of the Korean releases, named by their sets as Korean shops list them (Terastal Festival ex, Battle Partners, Heat Wave Arena, The Glory of Team Rocket, Black Bolt, White Flare, Mega Brave, Mega Symphonia, Inferno X); priced weekly from eBay sales (prices/watch.json, game pokemon). Topps Pokémon sealed (29 Nov 2026): packs, boxes and the Squirtle tin from PriceCharting's lists (pictures from its picture store), three packs from Bulbapedia (Johto Series 1, Johto Series 3 Europe, Advanced Challenge); pictures on Minty's server. Topps products with no picture yet (placeholder): the other Series 1 tins and the five Series 2 tins (Elite Fourum's Topps Collecting Guide; Series 2 tins named by who is on them), Chrome Series 2 box, Johto Series 3 box, Advanced pack, Advanced Challenge box, Johto League Champions pack. More Topps (29 Nov 2026): small boxes and the Rainbow vs Silver foil boxes and packs (Elite Fourum's guide: the collectors logo marks Rainbow foil, price-tag packs are Silver), Johto League Champions box and pack, Advanced pack, Advanced Challenge box and Bonus Box, Chrome Series 2 box and blister pack, the Series 2 Ash/Misty/Brock tin; pictures from the guide, a shop page each for the Chrome Series 2 box and the tin. Pictures with a shop's watermark are not used. The Johto Series 3 box was taken out: no source shows one. One Piece Japan-only products (his order 13 Dec 2026, option 2: every Japanese special product sold in Japan only): from the official Japanese site's product list (onepiece-cardgame.com/products, その他) – products with cards that no price list carries yet; set 'Japanese Exclusives', year from the official release or delivery date (none where the site gives none), pictures from the official product pages (copied to Marty's storage); 'ebay': true – priced ahead of time on the shared eBay-sales list (prices/slabs.json), so a product has its price the moment it is added.",
  "products": [
   {
@@ -369,7 +369,8 @@
    "aka": "SV8a KOR",
    "image": "https://cdn.myikas.com/images/a768c6e9-b09d-4142-ba0e-9bad446bcc11/9f9fd8de-cd67-4ee1-b85d-85ac60d595d1/3840/s-l1600.webp",
    "id": "pokemon|korean terastal festival ex|terastal festival ex booster box korean",
-   "keyName": "Terastal Festival ex Booster Box (Korean)"
+   "keyName": "Terastal Festival ex Booster Box (Korean)",
+   "year": "2025"
   },
   {
    "game": "pokemon",
@@ -378,7 +379,8 @@
    "aka": "KOR",
    "image": "https://pokemerchandise.com/id-images/korean-modern-boxes-temporal-kit-20261016/kr-sv9-booster-box.jpg",
    "id": "pokemon|korean battle partners|battle partners booster box korean",
-   "keyName": "Battle Partners Booster Box (Korean)"
+   "keyName": "Battle Partners Booster Box (Korean)",
+   "year": "2025"
   },
   {
    "game": "pokemon",
@@ -396,7 +398,8 @@
    "aka": "SV10 KOR",
    "image": "",
    "id": "pokemon|korean the glory of team rocket|the glory of team rocket booster box korean",
-   "keyName": "The Glory of Team Rocket Booster Box (Korean)"
+   "keyName": "The Glory of Team Rocket Booster Box (Korean)",
+   "year": "2025"
   },
   {
    "game": "pokemon",
@@ -405,7 +408,8 @@
    "aka": "SV11B KOR",
    "image": "https://pokemerchandise.com/id-images/korean-modern-boxes-temporal-kit-20261016/kr-sv11b-booster-box.jpg",
    "id": "pokemon|korean black bolt|black bolt booster box korean",
-   "keyName": "Black Bolt Booster Box (Korean)"
+   "keyName": "Black Bolt Booster Box (Korean)",
+   "year": "2025"
   },
   {
    "game": "pokemon",
@@ -414,7 +418,8 @@
    "aka": "SV11W KOR",
    "image": "https://pokemerchandise.com/id-images/korean-modern-boxes-temporal-kit-20261016/kr-sv11w-booster-box.jpg",
    "id": "pokemon|korean white flare|white flare booster box korean",
-   "keyName": "White Flare Booster Box (Korean)"
+   "keyName": "White Flare Booster Box (Korean)",
+   "year": "2025"
   },
   {
    "game": "pokemon",
@@ -423,7 +428,8 @@
    "aka": "KOR",
    "image": "https://pokemerchandise.com/id-images/korean-modern-boxes-temporal-kit-20261016/kr-m1l-booster-box.jpg",
    "id": "pokemon|korean mega brave|mega brave booster box korean",
-   "keyName": "Mega Brave Booster Box (Korean)"
+   "keyName": "Mega Brave Booster Box (Korean)",
+   "year": "2025"
   },
   {
    "game": "pokemon",
@@ -432,7 +438,8 @@
    "aka": "KOR",
    "image": "",
    "id": "pokemon|korean mega symphonia|mega symphonia booster box korean",
-   "keyName": "Mega Symphonia Booster Box (Korean)"
+   "keyName": "Mega Symphonia Booster Box (Korean)",
+   "year": "2025"
   },
   {
    "game": "pokemon",
@@ -441,7 +448,8 @@
    "aka": "M2 KOR",
    "image": "https://pokemerchandise.com/id-images/korean-modern-boxes-temporal-kit-20261016/kr-m2-booster-box.jpg",
    "id": "pokemon|korean inferno x|inferno x booster box korean",
-   "keyName": "Inferno X Booster Box (Korean)"
+   "keyName": "Inferno X Booster Box (Korean)",
+   "year": "2025"
   },
   {
    "game": "pokemon",
