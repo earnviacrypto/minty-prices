@@ -1,0 +1,19 @@
+name: App price audit (daily)
+# The app's own price audit (marty-app tools/audit/prices.js: checks A–K on the real server price book), run here every day
+# (17 Dec 2026: its daily schedule in marty-app never fired – scheduled jobs there are not started; the last run was 8 Dec).
+on:
+  workflow_dispatch:
+  schedule: [{ cron: '41 11 * * *' }]
+permissions: { contents: read }
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: earnviacrypto/marty-app, token: '${{ secrets.JOBS_TOKEN }}', path: app }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: cd app && node tools/audit/prices.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: app-price-audit, path: app/out/audit/ }
