@@ -1,5 +1,5 @@
 {
- "rev": "2026-12-17T00:20",
+ "rev": "2026-12-17T01:15",
  "note": "Sealed products of games no free source lists yet. Names and sets from the makers' own sites and Kickstarter pages; pictures from the makers' sites, their Kickstarter pages and the Game-O-Storus shop (gameostorus.com). No prices. Pokémon Chinese: products PokeInvest does not list yet, named as PokeInvest names them (set 'Chinese Gem Pack 7', 'Booster Box') so Minty links them to PokeInvest's price by itself once it lists them; pictures are the owner's own photos, kept on Minty's site (minty-tcg.pages.dev/pictures, list in pictures.json) – not in the app. Cataclysm Arcade (his order, 28 Nov 2026): products as Mothership Games, distributors and the Kickstarter name them; no pictures yet; priced from the shared copy's weekly eBay sales (prices/watch.json). Korean Pokémon (28 Nov 2026, his rule: Pokémon of every country is Pokémon): booster boxes of the Korean releases, named by their sets as Korean shops list them (Terastal Festival ex, Battle Partners, Heat Wave Arena, The Glory of Team Rocket, Black Bolt, White Flare, Mega Brave, Mega Symphonia, Inferno X); priced weekly from eBay sales (prices/watch.json, game pokemon). Topps Pokémon sealed (29 Nov 2026): packs, boxes and the Squirtle tin from PriceCharting's lists (pictures from its picture store), three packs from Bulbapedia (Johto Series 1, Johto Series 3 Europe, Advanced Challenge); pictures on Minty's server. Topps products with no picture yet (placeholder): the other Series 1 tins and the five Series 2 tins (Elite Fourum's Topps Collecting Guide; Series 2 tins named by who is on them), Chrome Series 2 box, Johto Series 3 box, Advanced pack, Advanced Challenge box, Johto League Champions pack. More Topps (29 Nov 2026): small boxes and the Rainbow vs Silver foil boxes and packs (Elite Fourum's guide: the collectors logo marks Rainbow foil, price-tag packs are Silver), Johto League Champions box and pack, Advanced pack, Advanced Challenge box and Bonus Box, Chrome Series 2 box and blister pack, the Series 2 Ash/Misty/Brock tin; pictures from the guide, a shop page each for the Chrome Series 2 box and the tin. Pictures with a shop's watermark are not used. The Johto Series 3 box was taken out: no source shows one. One Piece Japan-only products (his order 13 Dec 2026, option 2: every Japanese special product sold in Japan only): from the official Japanese site's product list (onepiece-cardgame.com/products, その他) – products with cards that no price list carries yet; set 'Japanese Exclusives', year from the official release or delivery date (none where the site gives none), pictures from the official product pages (copied to Marty's storage); 'ebay': true – priced ahead of time on the shared eBay-sales list (prices/slabs.json), so a product has its price the moment it is added.",
  "products": [
   {
@@ -8,7 +8,8 @@
    "set": "The Bug-inning: 1st Edition",
    "image": "https://i.kickstarter.com/assets/048/594/271/499c5e43eb6782ca10822d3d27d59c33_original.png?fit=scale-down&origin=ugc&q=80&v=1742453481&width=600&sig=gmbmc3YMJa14sQAY6JT2pm2RpMVl8bmVoJOpWHB%2F2xQ%3D",
    "id": "shardbugs|the bug inning 1st edition|the bug inning booster box 1st edition",
-   "keyName": "The Bug-inning Booster Box (1st Edition)"
+   "keyName": "The Bug-inning Booster Box (1st Edition)",
+   "year": "2025"
   },
   {
    "game": "shardbugs",
@@ -16,7 +17,8 @@
    "set": "The Bug-inning: Standard Edition",
    "image": "https://cdn.shopify.com/s/files/1/0836/1931/6002/files/SBGSBB003.jpg",
    "id": "shardbugs|the bug inning standard edition|the bug inning booster box standard edition",
-   "keyName": "The Bug-inning Booster Box (Standard Edition)"
+   "keyName": "The Bug-inning Booster Box (Standard Edition)",
+   "year": "2025"
   },
   {
    "game": "shardbugs",
@@ -24,7 +26,8 @@
    "set": "The Bug-inning: 1st Edition",
    "image": "",
    "id": "shardbugs|the bug inning 1st edition|the bug inning booster pack 1st edition",
-   "keyName": "The Bug-inning Booster Pack (1st Edition)"
+   "keyName": "The Bug-inning Booster Pack (1st Edition)",
+   "year": "2025"
   },
   {
    "game": "shardbugs",
@@ -32,7 +35,8 @@
    "set": "The Bug-inning: Standard Edition",
    "image": "",
    "id": "shardbugs|the bug inning standard edition|the bug inning booster pack standard edition",
-   "keyName": "The Bug-inning Booster Pack (Standard Edition)"
+   "keyName": "The Bug-inning Booster Pack (Standard Edition)",
+   "year": "2025"
   },
   {
    "game": "shardbugs",
@@ -40,7 +44,8 @@
    "set": "The Bug-inning: 1st Edition",
    "image": "https://cdn.shopify.com/s/files/1/0836/1931/6002/files/splatbox-1_45bb8f37-01ce-4812-adc0-aa662cad14ce.png",
    "id": "shardbugs|the bug inning 1st edition|bug inner splat box 1st edition",
-   "keyName": "Bug-Inner Splat Box (1st Edition)"
+   "keyName": "Bug-Inner Splat Box (1st Edition)",
+   "year": "2025"
   },
   {
    "game": "shardbugs",
@@ -48,7 +53,8 @@
    "set": "The Bug-inning: Standard Edition",
    "image": "https://i.kickstarter.com/assets/048/604/482/448a4744adb8f54f9f85c72be840faae_original.png?fit=scale-down&origin=ugc&q=80&v=1742514996&width=600&sig=XLcfXJfWhrlXqZeRuUlWh4rw0kPYXtpbXo0R1ERdSDs%3D",
    "id": "shardbugs|the bug inning standard edition|the bug inning splat box standard edition",
-   "keyName": "The Bug-inning Splat Box (Standard Edition)"
+   "keyName": "The Bug-inning Splat Box (Standard Edition)",
+   "year": "2025"
   },
   {
    "game": "shardbugs",
@@ -56,7 +62,8 @@
    "set": "Pre-KickStarter",
    "image": "",
    "id": "shardbugs|pre kickstarter|pre kickstarter sample pack",
-   "keyName": "Pre-Kickstarter Sample Pack"
+   "keyName": "Pre-Kickstarter Sample Pack",
+   "year": "2024"
   },
   {
    "game": "shardbugs",
@@ -64,7 +71,8 @@
    "set": "KickStarter",
    "image": "",
    "id": "shardbugs|kickstarter|kickstarter exclusive promos set of 3",
-   "keyName": "Kickstarter Exclusive Promos (set of 3)"
+   "keyName": "Kickstarter Exclusive Promos (set of 3)",
+   "year": "2025"
   },
   {
    "game": "shardbugs",
@@ -72,7 +80,8 @@
    "set": "First Bounty - 1st Edition",
    "image": "https://cdn.shopify.com/s/files/1/0836/1931/6002/files/set2-booster-display.png",
    "id": "shardbugs|first bounty 1st edition|first bounty booster box 1st edition",
-   "keyName": "First Bounty Booster Box (1st Edition)"
+   "keyName": "First Bounty Booster Box (1st Edition)",
+   "year": "2025"
   },
   {
    "game": "shardbugs",
@@ -80,7 +89,8 @@
    "set": "First Bounty - Standard Edition",
    "image": "https://cdn.shopify.com/s/files/1/0836/1931/6002/files/shared-bugs-tcg-first-bounty-booster-box-standard-edition-view.webp",
    "id": "shardbugs|first bounty standard edition|first bounty booster box standard edition",
-   "keyName": "First Bounty Booster Box (Standard Edition)"
+   "keyName": "First Bounty Booster Box (Standard Edition)",
+   "year": "2026"
   },
   {
    "game": "shardbugs",
@@ -88,7 +98,8 @@
    "set": "Infestation",
    "image": "https://cdn.shopify.com/s/files/1/0836/1931/6002/files/SBGSBB005_bb9c0372-7eec-4a56-b85e-1aa86030d2f8.jpg",
    "id": "shardbugs|infestation|infestation booster box",
-   "keyName": "Infestation Booster Box"
+   "keyName": "Infestation Booster Box",
+   "year": "2026"
   },
   {
    "game": "shardbugs",
@@ -96,7 +107,8 @@
    "set": "Infestation",
    "image": "https://cdn.shopify.com/s/files/1/0836/1931/6002/files/ca748ea6-31c2-403a-b7c1-60f4a05b79d5.png",
    "id": "shardbugs|infestation|infestation booster pack",
-   "keyName": "Infestation Booster Pack"
+   "keyName": "Infestation Booster Pack",
+   "year": "2026"
   },
   {
    "game": "shardbugs",
@@ -104,7 +116,8 @@
    "set": "Infestation",
    "image": "https://cdn.shopify.com/s/files/1/0836/1931/6002/files/SBGPDG003.jpg",
    "id": "shardbugs|infestation|infestation battle bundle",
-   "keyName": "Infestation Battle Bundle"
+   "keyName": "Infestation Battle Bundle",
+   "year": "2026"
   },
   {
    "game": "shardbugs",
@@ -112,7 +125,8 @@
    "set": "Terraform",
    "image": "https://cdn.shopify.com/s/files/1/0836/1931/6002/files/SBGSBB006.jpg",
    "id": "shardbugs|terraform|terraform booster box",
-   "keyName": "Terraform Booster Box"
+   "keyName": "Terraform Booster Box",
+   "year": "2026"
   },
   {
    "game": "shardbugs",
@@ -120,7 +134,8 @@
    "set": "Terraform",
    "image": "",
    "id": "shardbugs|terraform|terraform booster pack",
-   "keyName": "Terraform Booster Pack"
+   "keyName": "Terraform Booster Pack",
+   "year": "2026"
   },
   {
    "game": "shardbugs",
@@ -128,7 +143,8 @@
    "set": "Terraform",
    "image": "https://cdn.shopify.com/s/files/1/0836/1931/6002/files/SBGPDG004_bc819b2f-116a-4f30-98dd-dd033ee8e64a.jpg",
    "id": "shardbugs|terraform|terraform pre con deck",
-   "keyName": "Terraform Pre-Con Deck"
+   "keyName": "Terraform Pre-Con Deck",
+   "year": "2026"
   },
   {
    "game": "shardbugs",
@@ -136,7 +152,8 @@
    "set": "Terraform",
    "image": "",
    "id": "shardbugs|terraform|terraform premium deck",
-   "keyName": "Terraform Premium Deck"
+   "keyName": "Terraform Premium Deck",
+   "year": "2026"
   },
   {
    "game": "shardbugs",
@@ -144,7 +161,8 @@
    "set": "Terraform",
    "image": "https://cdn.shopify.com/s/files/1/0836/1931/6002/files/SBGSPL004.jpg",
    "id": "shardbugs|terraform|terraform quad chaos splat box",
-   "keyName": "Terraform Quad Chaos Splat Box"
+   "keyName": "Terraform Quad Chaos Splat Box",
+   "year": "2026"
   },
   {
    "game": "deadworld",
@@ -152,7 +170,8 @@
    "set": "Demo Edition",
    "image": "",
    "id": "deadworld|demo edition|demo edition booster pack",
-   "keyName": "Demo Edition Booster Pack"
+   "keyName": "Demo Edition Booster Pack",
+   "year": "2024"
   },
   {
    "game": "deadworld",
@@ -160,7 +179,8 @@
    "set": "Kickstarter Edition",
    "image": "https://i.kickstarter.com/assets/049/134/845/8339ac187214eec1bb516223530f8840_original.jpg?fit=scale-down&origin=ugc&q=80&v=1746223965&width=600&sig=Wtd51lvVL2Gq0pz1dkfL4dnV2eHt72ubujqxlQnbGRE%3D",
    "id": "deadworld|kickstarter edition|kickstarter booster box 36 packs",
-   "keyName": "Kickstarter Booster Box (36 packs)"
+   "keyName": "Kickstarter Booster Box (36 packs)",
+   "year": "2026"
   },
   {
    "game": "deadworld",
@@ -168,7 +188,8 @@
    "set": "Kickstarter Edition",
    "image": "https://i.kickstarter.com/assets/048/907/890/a30dc6b969507a6b70edb37f6efbd7c5_original.jpg?fit=scale-down&origin=ugc&q=80&v=1744676942&width=600&sig=pdbdviDb5%2FkM0CwlE0SIkQ5GSPHnn7U%2BBZwCnK6LDbk%3D",
    "id": "deadworld|kickstarter edition|light energy starter deck kickstarter",
-   "keyName": "Light Energy Starter Deck (Kickstarter)"
+   "keyName": "Light Energy Starter Deck (Kickstarter)",
+   "year": "2026"
   },
   {
    "game": "deadworld",
@@ -176,7 +197,8 @@
    "set": "Kickstarter Edition",
    "image": "https://i.kickstarter.com/assets/048/907/891/129922aa69e931a1a71294edb09fadad_original.jpg?fit=scale-down&origin=ugc&q=80&v=1744676951&width=600&sig=jbxMqCzCi%2F%2BPTOm0QuS%2B%2F%2BvAFMp8m%2Ftz3mL4pryenN4%3D",
    "id": "deadworld|kickstarter edition|dark energy starter deck kickstarter",
-   "keyName": "Dark Energy Starter Deck (Kickstarter)"
+   "keyName": "Dark Energy Starter Deck (Kickstarter)",
+   "year": "2026"
   },
   {
    "game": "deadworld",
@@ -184,7 +206,8 @@
    "set": "1st Edition",
    "image": "",
    "id": "deadworld|1st edition|1st edition booster box",
-   "keyName": "1st Edition Booster Box"
+   "keyName": "1st Edition Booster Box",
+   "year": "2026"
   },
   {
    "game": "deadworld",
@@ -192,7 +215,8 @@
    "set": "1st Edition",
    "image": "",
    "id": "deadworld|1st edition|1st edition booster pack",
-   "keyName": "1st Edition Booster Pack"
+   "keyName": "1st Edition Booster Pack",
+   "year": "2026"
   },
   {
    "game": "deadworld",
@@ -208,7 +232,8 @@
    "set": "Afterlife",
    "image": "https://deadworldtcg.com/assets/af-box.webp",
    "id": "deadworld|afterlife|afterlife limited edition pre release booster box all hallows eve",
-   "keyName": "Afterlife Limited Edition Pre-Release Booster Box (All Hallows' Eve)"
+   "keyName": "Afterlife Limited Edition Pre-Release Booster Box (All Hallows' Eve)",
+   "year": "2026"
   },
   {
    "game": "pokemon",
@@ -226,7 +251,8 @@
    "set": "Demo 2026",
    "image": "",
    "id": "cataclysm|demo 2026|demo booster 2026 15 card pack",
-   "keyName": "Demo Booster 2026 (15-card pack)"
+   "keyName": "Demo Booster 2026 (15-card pack)",
+   "year": "2026"
   },
   {
    "game": "cataclysm",
@@ -235,7 +261,8 @@
    "image": "",
    "id": "cataclysm|gama expo 2026|demo tape gama edition",
    "keyName": "Demo Tape, GAMA Edition",
-   "cardSet": "mk-cataclysm-demo-tape-gama-edition"
+   "cardSet": "mk-cataclysm-demo-tape-gama-edition",
+   "year": "2026"
   },
   {
    "game": "cataclysm",
@@ -400,7 +427,8 @@
    "aka": "KOR",
    "image": "https://pokemerchandise.com/id-images/korean-modern-boxes-temporal-kit-20261016/kr-sv9a-booster-box.jpg",
    "id": "pokemon|korean heat wave arena|heat wave arena booster box korean",
-   "keyName": "Heat Wave Arena Booster Box (Korean)"
+   "keyName": "Heat Wave Arena Booster Box (Korean)",
+   "year": "2025"
   },
   {
    "game": "pokemon",
@@ -603,7 +631,8 @@
    "set": "Topps Johto Series 3",
    "image": "https://minty-data.pages.dev/media/tp-fx-bp-johto3-pack.webp",
    "id": "pokemon|topps johto series 3|topps johto series 3 booster pack europe",
-   "keyName": "Topps Johto Series 3 Booster Pack (Europe)"
+   "keyName": "Topps Johto Series 3 Booster Pack (Europe)",
+   "year": "2001"
   },
   {
    "game": "pokemon",
