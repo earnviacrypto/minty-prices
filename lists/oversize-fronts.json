@@ -1,5 +1,5 @@
 {
- "rev": "2026-12-17T14:40",
+ "rev": "2026-12-17T17:10",
  "about": "Oversize (jumbo) cards of every game whose price-list photo carries the \"OVERSIZE CARD\" sash (his find, 17 Dec 2026). Each names the oversize card and the regular-size card with the same art (checked by eye 17 Dec 2026) by its name and set in the price list; the app shows the regular card's picture (from our server) with Marty's OVERSIZE band. tcg: the TCGplayer numbers, for reference. image: a clean picture on our server instead of a twin.",
  "cards": [
   {
@@ -183,6 +183,16 @@
     664571,
     653090
    ]
+  },
+  {
+   "cat": 68,
+   "name": "Monkey.D.Luffy (Certificate of our crew) (Oversized)",
+   "set": "One Piece Promotion Cards",
+   "image": "https://i.ebayimg.com/images/g/XmMAAeSwblppBi-h/s-l1200.jpg",
+   "tcg": [
+    695310
+   ],
+   "source": "no regular-size card has this design; a clean photo of the card itself (eBay listing 317490782943, 900x1200), checked by eye 17 Dec 2026 – shown from our server's copy"
   }
  ]
 }
