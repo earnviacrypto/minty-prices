@@ -1,5 +1,5 @@
 {
- "rev": "2026-12-17T00:05",
+ "rev": "2026-12-17T00:20",
  "note": "Sealed products of games no free source lists yet. Names and sets from the makers' own sites and Kickstarter pages; pictures from the makers' sites, their Kickstarter pages and the Game-O-Storus shop (gameostorus.com). No prices. Pokémon Chinese: products PokeInvest does not list yet, named as PokeInvest names them (set 'Chinese Gem Pack 7', 'Booster Box') so Minty links them to PokeInvest's price by itself once it lists them; pictures are the owner's own photos, kept on Minty's site (minty-tcg.pages.dev/pictures, list in pictures.json) – not in the app. Cataclysm Arcade (his order, 28 Nov 2026): products as Mothership Games, distributors and the Kickstarter name them; no pictures yet; priced from the shared copy's weekly eBay sales (prices/watch.json). Korean Pokémon (28 Nov 2026, his rule: Pokémon of every country is Pokémon): booster boxes of the Korean releases, named by their sets as Korean shops list them (Terastal Festival ex, Battle Partners, Heat Wave Arena, The Glory of Team Rocket, Black Bolt, White Flare, Mega Brave, Mega Symphonia, Inferno X); priced weekly from eBay sales (prices/watch.json, game pokemon). Topps Pokémon sealed (29 Nov 2026): packs, boxes and the Squirtle tin from PriceCharting's lists (pictures from its picture store), three packs from Bulbapedia (Johto Series 1, Johto Series 3 Europe, Advanced Challenge); pictures on Minty's server. Topps products with no picture yet (placeholder): the other Series 1 tins and the five Series 2 tins (Elite Fourum's Topps Collecting Guide; Series 2 tins named by who is on them), Chrome Series 2 box, Johto Series 3 box, Advanced pack, Advanced Challenge box, Johto League Champions pack. More Topps (29 Nov 2026): small boxes and the Rainbow vs Silver foil boxes and packs (Elite Fourum's guide: the collectors logo marks Rainbow foil, price-tag packs are Silver), Johto League Champions box and pack, Advanced pack, Advanced Challenge box and Bonus Box, Chrome Series 2 box and blister pack, the Series 2 Ash/Misty/Brock tin; pictures from the guide, a shop page each for the Chrome Series 2 box and the tin. Pictures with a shop's watermark are not used. The Johto Series 3 box was taken out: no source shows one. One Piece Japan-only products (his order 13 Dec 2026, option 2: every Japanese special product sold in Japan only): from the official Japanese site's product list (onepiece-cardgame.com/products, その他) – products with cards that no price list carries yet; set 'Japanese Exclusives', year from the official release or delivery date (none where the site gives none), pictures from the official product pages (copied to Marty's storage); 'ebay': true – priced ahead of time on the shared eBay-sales list (prices/slabs.json), so a product has its price the moment it is added.",
  "products": [
   {
@@ -234,7 +234,8 @@
    "set": "GAMA Expo 2026",
    "image": "",
    "id": "cataclysm|gama expo 2026|demo tape gama edition",
-   "keyName": "Demo Tape, GAMA Edition"
+   "keyName": "Demo Tape, GAMA Edition",
+   "cardSet": "mk-cataclysm-demo-tape-gama-edition"
   },
   {
    "game": "cataclysm",
@@ -242,7 +243,8 @@
    "set": "Early Bird (EB1)",
    "image": "",
    "id": "cataclysm|early bird eb1|early bird limited edition booster pack",
-   "keyName": "Early Bird Limited Edition Booster Pack"
+   "keyName": "Early Bird Limited Edition Booster Pack",
+   "cardSet": "mk-cataclysm-early-bird"
   },
   {
    "game": "cataclysm",
@@ -250,7 +252,8 @@
    "set": "Crawling from the Wreckage: Founders' Edition",
    "image": "",
    "id": "cataclysm|crawling from the wreckage founders edition|crawling from the wreckage founders edition booster pack",
-   "keyName": "Crawling from the Wreckage Founders' Edition Booster Pack"
+   "keyName": "Crawling from the Wreckage Founders' Edition Booster Pack",
+   "cardSet": "mk-cataclysm-founder-s-edition"
   },
   {
    "game": "cataclysm",
@@ -258,7 +261,8 @@
    "set": "Crawling from the Wreckage: Founders' Edition",
    "image": "",
    "id": "cataclysm|crawling from the wreckage founders edition|crawling from the wreckage founders edition booster display 24 packs",
-   "keyName": "Crawling from the Wreckage Founders' Edition Booster Display (24 packs)"
+   "keyName": "Crawling from the Wreckage Founders' Edition Booster Display (24 packs)",
+   "cardSet": "mk-cataclysm-founder-s-edition"
   },
   {
    "game": "cataclysm",
@@ -283,7 +287,8 @@
    "image": "",
    "aka": "MSCA001C",
    "id": "cataclysm|crawling from the wreckage founders edition|crawling from the wreckage founders edition booster display case 6 displays",
-   "keyName": "Crawling from the Wreckage Founders' Edition Booster Display Case (6 displays)"
+   "keyName": "Crawling from the Wreckage Founders' Edition Booster Display Case (6 displays)",
+   "cardSet": "mk-cataclysm-founder-s-edition"
   },
   {
    "game": "cataclysm",
@@ -292,7 +297,8 @@
    "image": "",
    "aka": "MSCA001PM Packmaster",
    "id": "cataclysm|crawling from the wreckage founders edition|crawling from the wreckage founders edition pack master set",
-   "keyName": "Crawling from the Wreckage Founders' Edition Pack Master Set"
+   "keyName": "Crawling from the Wreckage Founders' Edition Pack Master Set",
+   "cardSet": "mk-cataclysm-founder-s-edition"
   },
   {
    "game": "cataclysm",
@@ -300,7 +306,8 @@
    "set": "Crawling from the Wreckage: Founders' Edition",
    "image": "",
    "id": "cataclysm|crawling from the wreckage founders edition|founders edition prize pack kickstarter exclusive",
-   "keyName": "Founders' Edition Prize Pack (Kickstarter Exclusive)"
+   "keyName": "Founders' Edition Prize Pack (Kickstarter Exclusive)",
+   "cardSet": "mk-cataclysm-founder-s-edition"
   },
   {
    "game": "cataclysm",
@@ -308,7 +315,8 @@
    "set": "Crawling from the Wreckage: Founders' Edition",
    "image": "",
    "id": "cataclysm|crawling from the wreckage founders edition|founder s edition retailer bundle",
-   "keyName": "Founder's Edition Retailer Bundle"
+   "keyName": "Founder's Edition Retailer Bundle",
+   "cardSet": "mk-cataclysm-founder-s-edition"
   },
   {
    "game": "cataclysm",
@@ -317,7 +325,8 @@
    "image": "",
    "aka": "OP kit",
    "id": "cataclysm|crawling from the wreckage founders edition|founder s edition organized play kit",
-   "keyName": "Founder's Edition Organized Play Kit"
+   "keyName": "Founder's Edition Organized Play Kit",
+   "cardSet": "mk-cataclysm-founder-s-edition"
   },
   {
    "game": "cataclysm",
@@ -326,7 +335,8 @@
    "image": "",
    "aka": "MSCA001CMP2",
    "id": "cataclysm|crawling from the wreckage founders edition|kickstarter promo pack scrapper backer",
-   "keyName": "Kickstarter Promo Pack: Scrapper Backer"
+   "keyName": "Kickstarter Promo Pack: Scrapper Backer",
+   "cardSet": "mk-cataclysm-founder-s-edition"
   },
   {
    "game": "cataclysm",
@@ -335,7 +345,8 @@
    "image": "",
    "aka": "MSCA001CMP3",
    "id": "cataclysm|crawling from the wreckage founders edition|kickstarter promo pack rising star backer",
-   "keyName": "Kickstarter Promo Pack: Rising Star Backer"
+   "keyName": "Kickstarter Promo Pack: Rising Star Backer",
+   "cardSet": "mk-cataclysm-founder-s-edition"
   },
   {
    "game": "cataclysm",
