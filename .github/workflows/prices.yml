@@ -80,6 +80,13 @@ jobs:
         run: node build/rankings-test.js && node build/rankings.js
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set check – cards a set page needs from another group
+        # 18 Dec 2026 ("fix this, and do not let this happen again" – 30th Celebration showed 161 of 199): counts every Pokémon
+        # set against TCGdex, joins a missing card found in exactly one other group, reports the rest → prices/list-set-joins.json
+        if: always()
+        run: node build/setsplit-test.js && node build/setsplit.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Watch list prices
         # Products no price list carries (Cataclysm Arcade, Korean Pokémon booster boxes): eBay sales read once a week through
         # Trawl, SoldComps when Trawl fails → prices/watch.json (figures only)
