@@ -80,6 +80,13 @@ jobs:
         run: node build/rankings-test.js && node build/rankings.js
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Pull odds check – sets with no pull odds
+        # 18 Dec 2026 (his "Why do we have to go like item by item every time with you?" – Delta Reign had none): every game's
+        # released sets that sell booster packs and have no odds yet → prices/pullodds-gaps.json, shown in Marty Support
+        if: always()
+        run: node build/pullgaps-test.js && node build/pullgaps.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Set check – cards a set page needs from another group
         # 18 Dec 2026 ("fix this, and do not let this happen again" – 30th Celebration showed 161 of 199): counts every Pokémon
         # set against TCGdex, joins a missing card found in exactly one other group, reports the rest → prices/list-set-joins.json
