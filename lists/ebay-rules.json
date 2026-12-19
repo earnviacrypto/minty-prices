@@ -1,0 +1,42 @@
+{
+ "rev": "2026-12-19",
+ "about": "eBay search rules (his order 19 Dec 2026: \"Shit like this should be solved on the server\"). The app builds every eBay search from this list; a fix here needs no installer. overrides: one card's exact words, keyed \"tcg:<TCGplayer product id>\".",
+ "maxMinus": 8,
+ "notSealed": [
+  "lot",
+  "empty",
+  "opened",
+  "code"
+ ],
+ "langs": [
+  "japanese",
+  "chinese",
+  "korean"
+ ],
+ "graders": [
+  "psa",
+  "bgs",
+  "cgc"
+ ],
+ "singlesMinus": [
+  "proxy",
+  "lot"
+ ],
+ "gameWords": {
+  "pokemoncn": "Pokemon Chinese",
+  "pokemon": "(Pokemon,Pokémon)",
+  "magic": "MTG",
+  "yugioh": "Yugioh",
+  "onepiece": "One Piece",
+  "lorcana": "Lorcana",
+  "riftbound": "Riftbound",
+  "swu": "Star Wars Unlimited",
+  "fab": "Flesh and Blood",
+  "gundam": "Gundam"
+ },
+ "labelsOutWithNumber": [
+  "magic"
+ ],
+ "numberBothWays": "^([A-Za-z]{1,4})\\s+(\\d+[a-z]?)$",
+ "overrides": {}
+}
