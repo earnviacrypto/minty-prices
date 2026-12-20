@@ -1,6 +1,6 @@
 {
- "rev": "2026-12-20T20:30",
- "about": "One corrections file, keyed by item (his order 20 Dec 2026: one system, not a patch list per kind). Each entry fixes one item wherever it is built: name, number, drop (another card filed under this one, its right number unknown). Keys: pi_<PokeInvest id> for Chinese cards. Applied once on the server when a page is built; the app reads the same file. Sources for each entry are in the app code history (lib/cnfacts.js, 12 and 20 Dec 2026: ChatGPT passes checked against card pictures and CardCorpus). Per set: \"sets\": { \"<set>\": { rarity: \"none printed\" | \"mixed\" } } – a set whose cards print no rarity mark (a blank rarity is right there, not a gap). eBay: an entry keyed \"tcg:<product id>\" with { ebay: { words, minus } } is that card's exact eBay search (moved from ebay-rules.json overrides, 20 Dec 2026). Per set, a blank number or rarity is right where the cards print none: number/rarity \"none printed\" for the whole set, numberBlankOk/rarityBlankOk – a pattern of names that print none, rarityBlankNumbers – the printed numbers that carry no rarity mark.",
+ "rev": "2026-12-20T22:10",
+ "about": "One corrections file, keyed by item (his order 20 Dec 2026: one system, not a patch list per kind). Each entry fixes one item wherever it is built: name, number, drop (another card filed under this one, its right number unknown). Keys: pi_<PokeInvest id> for Chinese cards. Applied once on the server when a page is built; the app reads the same file. Sources for each entry are in the app code history (lib/cnfacts.js, 12 and 20 Dec 2026: ChatGPT passes checked against card pictures and CardCorpus). Per set: \"sets\": { \"<set>\": { rarity: \"none printed\" | \"mixed\" } } – a set whose cards print no rarity mark (a blank rarity is right there, not a gap). eBay: an entry keyed \"tcg:<product id>\" with { ebay: { words, minus } } is that card's exact eBay search (moved from ebay-rules.json overrides, 20 Dec 2026). Per set, a blank number or rarity is right where the cards print none: number/rarity \"none printed\" for the whole set, numberBlankOk/rarityBlankOk – a pattern of names that print none, rarityBlankNumbers – the printed numbers that carry no rarity mark. \"games\": the same rules for every set of a game.",
  "items": {
   "pi_87866": {
    "number": "418/414"
@@ -271,9 +271,9 @@
    "why": "Pokémon World Championship decks carry the original set's number and rarity; their basic Energy cards are unnumbered with no rarity – ChatGPT pass 20 Dec 2026 – card scans and publisher databases"
   },
   "League & Championship Cards": {
-   "numberBlankOk": "^(Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal) Energy \\(2007-2008 League Promo\\)",
-   "rarityBlankOk": "^(Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal) Energy \\(2007-2008 League Promo\\)",
-   "why": "the 2007–2008 League Energy cards print no number or rarity; later League reprints keep their own – Bulbapedia; ChatGPT pass 20 Dec 2026 – card scans and publisher databases"
+   "numberBlankOk": "^(Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal) Energy \\(2007-2008 League Promo\\)|Energy \\(WotC (2002 )?League Promo\\)",
+   "rarityBlankOk": "^(Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal) Energy \\(2007-2008 League Promo\\)|Energy \\(WotC (2002 )?League Promo\\)",
+   "why": "the 2007–2008 League Energy cards print no number or rarity; later League reprints keep their own – Bulbapedia; ChatGPT pass 20 Dec 2026 – card scans and publisher databases; the WotC League Energy cards (2002 Energize Your Game, Rainbow) are unnumbered – Pokumon/PkmnList scans"
   },
   "One Piece Promotion Cards": {
    "numberBlankOk": "^DON!! Card",
@@ -319,7 +319,9 @@
     "124-126",
     "128-184"
    ],
-   "why": "Japanese VMAX Climax: ordinary cards print no rarity mark (144 of 285); RR/RRR/CHR/CSR/SR/UR on the rest; Morpeko V-UNION 056–059 none, 226–229 CSR – official Japanese database; ChatGPT pass 20 Dec 2026 – card scans and publisher databases"
+   "why": "Japanese VMAX Climax: ordinary cards print no rarity mark (144 of 285); RR/RRR/CHR/CSR/SR/UR on the rest; Morpeko V-UNION 056–059 none, 226–229 CSR – official Japanese database; ChatGPT pass 20 Dec 2026 – card scans and publisher databases; its eight basic Energy designs are unnumbered",
+   "numberBlankOk": "^(Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal|Fairy) Energy$",
+   "rarityBlankOk": "^(Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal|Fairy) Energy$"
   },
   "Media Promos": {
    "numberBlankOk": "^(Arena|Giant Badger|Mana Crypt|Sewers of Estark|Windseeker Centaur)$",
@@ -345,6 +347,13 @@
    "numberBlankOk": "Energy \\(Prize Pack Series [123]\\)",
    "rarityBlankOk": "Energy \\(Prize Pack Series",
    "why": "Prize Pack basic Energy cards print no rarity; the Sword & Shield-era ones (Series 1–3) no number – ChatGPT pass 20 Dec 2026 – card scans"
+  }
+ },
+ "games": {
+  "onepiece": {
+   "numberBlankOk": "^DON!! Card",
+   "rarityBlankOk": "^DON!! Card",
+   "why": "DON!! cards print no number or rarity in any set – Bandai"
   }
  }
 }
