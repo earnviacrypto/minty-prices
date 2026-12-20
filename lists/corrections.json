@@ -1,6 +1,6 @@
 {
- "rev": "2026-12-20T17:20",
- "about": "One corrections file, keyed by item (his order 20 Dec 2026: one system, not a patch list per kind). Each entry fixes one item wherever it is built: name, number, drop (another card filed under this one, its right number unknown). Keys: pi_<PokeInvest id> for Chinese cards. Applied once on the server when a page is built; the app reads the same file. Sources for each entry are in the app code history (lib/cnfacts.js, 12 and 20 Dec 2026: ChatGPT passes checked against card pictures and CardCorpus). Per set: \"sets\": { \"<set>\": { rarity: \"none printed\" | \"mixed\" } } – a set whose cards print no rarity mark (a blank rarity is right there, not a gap).",
+ "rev": "2026-12-20T17:50",
+ "about": "One corrections file, keyed by item (his order 20 Dec 2026: one system, not a patch list per kind). Each entry fixes one item wherever it is built: name, number, drop (another card filed under this one, its right number unknown). Keys: pi_<PokeInvest id> for Chinese cards. Applied once on the server when a page is built; the app reads the same file. Sources for each entry are in the app code history (lib/cnfacts.js, 12 and 20 Dec 2026: ChatGPT passes checked against card pictures and CardCorpus). Per set: \"sets\": { \"<set>\": { rarity: \"none printed\" | \"mixed\" } } – a set whose cards print no rarity mark (a blank rarity is right there, not a gap). eBay: an entry keyed \"tcg:<product id>\" with { ebay: { words, minus } } is that card's exact eBay search (moved from ebay-rules.json overrides, 20 Dec 2026).",
  "items": {
   "pi_87866": {
    "number": "418/414"
@@ -118,6 +118,44 @@
   },
   "pi_87825": {
    "drop": true
+  },
+  "tcg:MT-8XF9GH": {
+   "ebay": {
+    "words": "Cyberpunk Jackie Welles Mama's Favorite (B152,152,Iconic)",
+    "minus": [
+     "psa",
+     "bgs",
+     "cgc",
+     "tag",
+     "ace",
+     "sgc",
+     "beckett",
+     "graded",
+     "proxy",
+     "lot",
+     "japanese",
+     "chinese"
+    ]
+   }
+  },
+  "tcg:MT-Y1FJQR": {
+   "ebay": {
+    "words": "Cyberpunk Judy Alvarez Braindance Maestro (010,Pre-Release)",
+    "minus": [
+     "psa",
+     "bgs",
+     "cgc",
+     "tag",
+     "ace",
+     "sgc",
+     "beckett",
+     "graded",
+     "proxy",
+     "lot",
+     "japanese",
+     "chinese"
+    ]
+   }
   }
  },
  "sets": {
