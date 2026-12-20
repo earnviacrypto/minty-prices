@@ -1,0 +1,45 @@
+name: Set pages
+# Every set page of every game built on the server with the app's own code (his order 20 Dec 2026: "the server decides, the
+# app shows"). Runs after each price-list publish (when TCGplayer's lists change) – the app shows these pages and builds its own
+# only when the server has none or one more than a day old.
+on:
+  workflow_run:
+    workflows: [Marty-numbered data files]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: setpages
+  cancel-in-progress: true
+jobs:
+  setpages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: App code
+        uses: actions/checkout@v4
+        with: { repository: earnviacrypto/marty-app, token: '${{ secrets.JOBS_TOKEN }}', path: app, sparse-checkout: "lib\nrenderer\nserver\npackage.json", sparse-checkout-cone-mode: false }
+      - name: Build every set page
+        run: node app/server/setpages.js /tmp/setpages
+      - name: Upload to Marty's server
+        run: |
+          clean() { node -e 'const s=process.argv[1]||"";const m=s.match(/Bearer\s+([A-Za-z0-9_.-]+)/);process.stdout.write(m?m[1]:s.replace(/\s+/g,""))' "$1"; }
+          CLOUDFLARE_API_TOKEN=$(clean "$CLOUDFLARE_API_TOKEN"); CLOUDFLARE_ACCOUNT_ID=$(clean "$CLOUDFLARE_ACCOUNT_ID")
+          echo "::add-mask::$CLOUDFLARE_API_TOKEN"
+          # the storage key: checked at the account's address, else the user's (11 Dec 2026: this project's key is a user key –
+          # the account address answered 400 and the first hourly book was priced but not saved)
+          v=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/tokens/verify" || curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/user/tokens/verify")
+          id=$(printf %s "$v" | node -pe 'JSON.parse(require("fs").readFileSync(0)).result.id')
+          export AWS_ACCESS_KEY_ID="$id"
+          export AWS_SECRET_ACCESS_KEY=$(printf %s "$CLOUDFLARE_API_TOKEN" | sha256sum | cut -d' ' -f1)
+          echo "::add-mask::$AWS_SECRET_ACCESS_KEY"
+          export AWS_DEFAULT_REGION=auto AWS_REQUEST_CHECKSUM_CALCULATION=when_required AWS_RESPONSE_CHECKSUM_VALIDATION=when_required
+          for base in prices m/prices; do aws s3 cp /tmp/setpages/sets "s3://marty-files/$base/sets/" --recursive --content-type application/json --endpoint-url "https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com" --only-show-errors; done
+          echo "set pages uploaded: $(ls /tmp/setpages/sets | wc -l)"
