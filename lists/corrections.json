@@ -1,6 +1,6 @@
 {
- "rev": "2026-12-20T16:00",
- "about": "One corrections file, keyed by item (his order 20 Dec 2026: one system, not a patch list per kind). Each entry fixes one item wherever it is built: name, number, drop (another card filed under this one, its right number unknown). Keys: pi_<PokeInvest id> for Chinese cards. Applied once on the server when a page is built; the app reads the same file. Sources for each entry are in the app code history (lib/cnfacts.js, 12 and 20 Dec 2026: ChatGPT passes checked against card pictures and CardCorpus).",
+ "rev": "2026-12-20T16:40",
+ "about": "One corrections file, keyed by item (his order 20 Dec 2026: one system, not a patch list per kind). Each entry fixes one item wherever it is built: name, number, drop (another card filed under this one, its right number unknown). Keys: pi_<PokeInvest id> for Chinese cards. Applied once on the server when a page is built; the app reads the same file. Sources for each entry are in the app code history (lib/cnfacts.js, 12 and 20 Dec 2026: ChatGPT passes checked against card pictures and CardCorpus). Per set: \"sets\": { \"<set>\": { rarity: \"none printed\" | \"mixed\" } } – a set whose cards print no rarity mark (a blank rarity is right there, not a gap).",
  "items": {
   "pi_87866": {
    "number": "418/414"
@@ -118,6 +118,44 @@
   },
   "pi_87825": {
    "drop": true
+  }
+ },
+ "sets": {
+  "Chinese cs4DaC": {
+   "rarity": "none printed",
+   "why": "Start Deck 100 (起始卡组100): no rarity mark on any card – ChatGPT pass 20 Dec 2026, official card scans and pokemon.cn announcements; 52poke checklists for m2aF and sv4aF"
+  },
+  "Chinese Start Deck 100": {
+   "rarity": "none printed",
+   "why": "the same product as cs4DaC – ChatGPT pass 20 Dec 2026, official card scans and pokemon.cn announcements; 52poke checklists for m2aF and sv4aF"
+  },
+  "Chinese CSM2DC": {
+   "rarity": "none printed",
+   "why": "GX starter deck (起始卡组 交相辉映GX) – ChatGPT pass 20 Dec 2026, official card scans and pokemon.cn announcements; 52poke checklists for m2aF and sv4aF"
+  },
+  "Chinese csvL2C": {
+   "rarity": "none printed",
+   "why": "游历专题包, gift-box packs – ChatGPT pass 20 Dec 2026, official card scans and pokemon.cn announcements; 52poke checklists for m2aF and sv4aF"
+  },
+  "Chinese CSVL1C": {
+   "rarity": "none printed",
+   "why": "启程专题包, gift-box packs – ChatGPT pass 20 Dec 2026, official card scans and pokemon.cn announcements; 52poke checklists for m2aF and sv4aF"
+  },
+  "Chinese CSZC": {
+   "rarity": "none printed",
+   "why": "收藏周边礼盒 百变宝盒 – ChatGPT pass 20 Dec 2026, official card scans and pokemon.cn announcements; 52poke checklists for m2aF and sv4aF"
+  },
+  "Chinese CSMC": {
+   "rarity": "none printed",
+   "why": "宝可梦卡牌展示套礼盒（第二弹） – ChatGPT pass 20 Dec 2026, official card scans and pokemon.cn announcements; 52poke checklists for m2aF and sv4aF"
+  },
+  "Chinese m2aF": {
+   "rarity": "mixed",
+   "why": "Traditional Chinese; ordinary cards print no mark, the rest RR/AR/SR/MA/SAR/MUR – ChatGPT pass 20 Dec 2026, official card scans and pokemon.cn announcements; 52poke checklists for m2aF and sv4aF"
+  },
+  "Chinese sv4aF": {
+   "rarity": "mixed",
+   "why": "Traditional Chinese; ordinary cards print no mark, the rest RR/S/SSR/AR/SR/SAR/UR – ChatGPT pass 20 Dec 2026, official card scans and pokemon.cn announcements; 52poke checklists for m2aF and sv4aF"
   }
  }
 }
