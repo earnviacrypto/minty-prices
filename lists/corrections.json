@@ -1,0 +1,123 @@
+{
+ "rev": "2026-12-20T16:00",
+ "about": "One corrections file, keyed by item (his order 20 Dec 2026: one system, not a patch list per kind). Each entry fixes one item wherever it is built: name, number, drop (another card filed under this one, its right number unknown). Keys: pi_<PokeInvest id> for Chinese cards. Applied once on the server when a page is built; the app reads the same file. Sources for each entry are in the app code history (lib/cnfacts.js, 12 and 20 Dec 2026: ChatGPT passes checked against card pictures and CardCorpus).",
+ "items": {
+  "pi_87866": {
+   "number": "418/414"
+  },
+  "pi_87752": {
+   "number": "419/414"
+  },
+  "pi_87998": {
+   "number": "420/414"
+  },
+  "pi_87829": {
+   "number": "422/414"
+  },
+  "pi_87716": {
+   "number": "423/414"
+  },
+  "pi_87722": {
+   "number": "425/414"
+  },
+  "pi_90898": {
+   "number": "020/208"
+  },
+  "pi_90894": {
+   "number": "219/208"
+  },
+  "pi_98258": {
+   "number": "033/207"
+  },
+  "pi_87559": {
+   "number": "421/414"
+  },
+  "pi_87735": {
+   "number": "424/414"
+  },
+  "pi_71090": {
+   "name": "Trekking Shoes"
+  },
+  "pi_71089": {
+   "name": "Collapsed Stadium"
+  },
+  "pi_57020": {
+   "name": "Power Tablet"
+  },
+  "pi_56948": {
+   "name": "Professor's Research"
+  },
+  "pi_56949": {
+   "name": "Quick Ball"
+  },
+  "pi_94739": {
+   "name": "Team Rocket's Transceiver [Poke Ball]"
+  },
+  "pi_94733": {
+   "name": "Spiky Energy [Poke Ball]"
+  },
+  "pi_90825": {
+   "name": "Deluxe Bomb"
+  },
+  "pi_98107": {
+   "name": "Colress's Tenacity"
+  },
+  "pi_83545": {
+   "name": "Morty's Conviction"
+  },
+  "pi_83286": {
+   "name": "Wo-Chien ex"
+  },
+  "pi_97528": {
+   "name": "Aerodactyl-GX"
+  },
+  "pi_92208": {
+   "drop": true
+  },
+  "pi_90431": {
+   "drop": true
+  },
+  "pi_90430": {
+   "drop": true
+  },
+  "pi_92766": {
+   "drop": true
+  },
+  "pi_90819": {
+   "drop": true
+  },
+  "pi_101191": {
+   "drop": true
+  },
+  "pi_101197": {
+   "drop": true
+  },
+  "pi_81835": {
+   "drop": true
+  },
+  "pi_81832": {
+   "drop": true
+  },
+  "pi_81828": {
+   "drop": true
+  },
+  "pi_75402": {
+   "drop": true
+  },
+  "pi_56927": {
+   "drop": true
+  },
+  "pi_100719": {
+   "drop": true
+  },
+  "pi_80074": {
+   "drop": true
+  },
+  "pi_89498": {
+   "drop": true
+  },
+  "pi_87825": {
+   "drop": true
+  }
+ }
+}
