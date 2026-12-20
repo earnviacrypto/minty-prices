@@ -1,5 +1,5 @@
 {
- "rev": "2026-12-20T19:30",
+ "rev": "2026-12-20T20:30",
  "about": "One corrections file, keyed by item (his order 20 Dec 2026: one system, not a patch list per kind). Each entry fixes one item wherever it is built: name, number, drop (another card filed under this one, its right number unknown). Keys: pi_<PokeInvest id> for Chinese cards. Applied once on the server when a page is built; the app reads the same file. Sources for each entry are in the app code history (lib/cnfacts.js, 12 and 20 Dec 2026: ChatGPT passes checked against card pictures and CardCorpus). Per set: \"sets\": { \"<set>\": { rarity: \"none printed\" | \"mixed\" } } – a set whose cards print no rarity mark (a blank rarity is right there, not a gap). eBay: an entry keyed \"tcg:<product id>\" with { ebay: { words, minus } } is that card's exact eBay search (moved from ebay-rules.json overrides, 20 Dec 2026). Per set, a blank number or rarity is right where the cards print none: number/rarity \"none printed\" for the whole set, numberBlankOk/rarityBlankOk – a pattern of names that print none, rarityBlankNumbers – the printed numbers that carry no rarity mark.",
  "items": {
   "pi_87866": {
@@ -261,9 +261,9 @@
    "why": "Magic 1993 Collector's Edition reproduces Beta: no collector number, no rarity mark (numbers came with Exodus, 1998) – Wizards; ChatGPT pass 20 Dec 2026 – card scans and publisher databases"
   },
   "Oversize Cards": {
-   "numberBlankOk": "Arena League|1st Place|2nd Place|3rd Place|Prize|Champion",
-   "rarityBlankOk": "Arena League|1st Place|2nd Place|3rd Place|Prize|Champion",
-   "why": "Magic oversize: early Arena League and placement prizes print no number or rarity; Planechase, Archenemy and Commander oversize do – ChatGPT pass 20 Dec 2026 – card scans and publisher databases"
+   "numberBlankOk": "Arena League|1st Place|2nd Place|3rd Place|Prize|Champion|Magazine|MicroProse|Scrye|InQuest|Duelist|Convention|Prerelease",
+   "rarityBlankOk": "Arena League|1st Place|2nd Place|3rd Place|Prize|Champion|Magazine|MicroProse|Scrye|InQuest|Duelist|Convention|Prerelease",
+   "why": "Magic oversize: early Arena League and placement prizes print no number or rarity; Planechase, Archenemy and Commander oversize do – ChatGPT pass 20 Dec 2026 – card scans and publisher databases; magazine, computer-game and convention oversize promos print neither – ChatGPT pass 20 Dec 2026 – card scans"
   },
   "World Championship Decks": {
    "numberBlankOk": "^(Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal|Fairy) Energy\\b",
@@ -281,24 +281,24 @@
    "why": "DON!! cards print no number or rarity – Bandai's official DON!! card list; ChatGPT pass 20 Dec 2026 – card scans and publisher databases"
   },
   "Reign of Jafar": {
-   "numberBlankOk": "Puzzle Insert",
-   "rarityBlankOk": "Puzzle Insert",
+   "numberBlankOk": "Puzzle Insert|Insert|Lore Card",
+   "rarityBlankOk": "Puzzle Insert|Insert|Lore Card",
    "why": "Lorcana puzzle inserts print no collector number or rarity – Ravensburger; ChatGPT pass 20 Dec 2026 – card scans and publisher databases"
   },
   "Archazia's Island": {
-   "numberBlankOk": "Puzzle Insert",
-   "rarityBlankOk": "Puzzle Insert",
+   "numberBlankOk": "Puzzle Insert|Insert|Lore Card",
+   "rarityBlankOk": "Puzzle Insert|Insert|Lore Card",
    "why": "Lorcana puzzle inserts print no collector number or rarity – ChatGPT pass 20 Dec 2026 – card scans and publisher databases"
   },
   "Winterspell": {
-   "numberBlankOk": "Puzzle Insert",
-   "rarityBlankOk": "Puzzle Insert",
+   "numberBlankOk": "Puzzle Insert|Lore Card",
+   "rarityBlankOk": "Puzzle Insert|Lore Card",
    "why": "Lorcana puzzle inserts print no collector number or rarity – ChatGPT pass 20 Dec 2026 – card scans and publisher databases"
   },
   "Union Arena Promotion Cards": {
-   "numberBlankOk": "^Bp Counter",
-   "rarityBlankOk": "^Bp Counter",
-   "why": "BP Counters are game accessories with no collector number or rarity – Bandai; ChatGPT pass 20 Dec 2026 – card scans and publisher databases"
+   "numberBlankOk": "^(Bp Counter|Marker Card)",
+   "rarityBlankOk": "^(Bp Counter|Marker Card)",
+   "why": "BP Counters are game accessories with no collector number or rarity – Bandai; ChatGPT pass 20 Dec 2026 – card scans and publisher databases; Marker Cards likewise – Bandai"
   },
   "S8b: VMAX Climax": {
    "rarityBlankNumbers": [
@@ -320,6 +320,31 @@
     "128-184"
    ],
    "why": "Japanese VMAX Climax: ordinary cards print no rarity mark (144 of 285); RR/RRR/CHR/CSR/SR/UR on the rest; Morpeko V-UNION 056–059 none, 226–229 CSR – official Japanese database; ChatGPT pass 20 Dec 2026 – card scans and publisher databases"
+  },
+  "Media Promos": {
+   "numberBlankOk": "^(Arena|Giant Badger|Mana Crypt|Sewers of Estark|Windseeker Centaur)$",
+   "rarityBlankOk": "^(Arena|Giant Badger|Mana Crypt|Sewers of Estark|Windseeker Centaur)$",
+   "why": "the five HarperPrism book promos print no number or rarity; later media promos do – ChatGPT pass 20 Dec 2026 – card scans"
+  },
+  "Whispers in the Well": {
+   "numberBlankOk": "Case File Card",
+   "rarityBlankOk": "Case File Card",
+   "why": "Case File Cards print only their case-file sequence (shown in the name, 1 of 18), no collector number or rarity – ChatGPT pass 20 Dec 2026 – card scans"
+  },
+  "Fabled": {
+   "numberBlankOk": "Puzzle",
+   "rarityBlankOk": "Puzzle",
+   "why": "Lorcana puzzle inserts print no number or rarity – ChatGPT pass 20 Dec 2026 – card scans"
+  },
+  "The First Chapter": {
+   "numberBlankOk": "Puzzle",
+   "rarityBlankOk": "Puzzle",
+   "why": "Lorcana puzzle inserts print no number or rarity – ChatGPT pass 20 Dec 2026 – card scans"
+  },
+  "Prize Pack Series Cards": {
+   "numberBlankOk": "Energy \\(Prize Pack Series [123]\\)",
+   "rarityBlankOk": "Energy \\(Prize Pack Series",
+   "why": "Prize Pack basic Energy cards print no rarity; the Sword & Shield-era ones (Series 1–3) no number – ChatGPT pass 20 Dec 2026 – card scans"
   }
  }
 }
