@@ -1,5 +1,5 @@
 {
- "rev": "2026-12-20T16:40",
+ "rev": "2026-12-20T17:20",
  "about": "One corrections file, keyed by item (his order 20 Dec 2026: one system, not a patch list per kind). Each entry fixes one item wherever it is built: name, number, drop (another card filed under this one, its right number unknown). Keys: pi_<PokeInvest id> for Chinese cards. Applied once on the server when a page is built; the app reads the same file. Sources for each entry are in the app code history (lib/cnfacts.js, 12 and 20 Dec 2026: ChatGPT passes checked against card pictures and CardCorpus). Per set: \"sets\": { \"<set>\": { rarity: \"none printed\" | \"mixed\" } } – a set whose cards print no rarity mark (a blank rarity is right there, not a gap).",
  "items": {
   "pi_87866": {
@@ -156,6 +156,66 @@
   "Chinese sv4aF": {
    "rarity": "mixed",
    "why": "Traditional Chinese; ordinary cards print no mark, the rest RR/S/SSR/AR/SR/SAR/UR – ChatGPT pass 20 Dec 2026, official card scans and pokemon.cn announcements; 52poke checklists for m2aF and sv4aF"
+  },
+  "Chinese CSDC": {
+   "rarity": "none printed",
+   "why": "精灵球礼盒／超级球礼盒：皮卡丘传奇庆典: no rarity mark on the cards – ChatGPT pass 20 Dec 2026: card scans (Brick Church Cards catalogues), pokemon.cn announcements"
+  },
+  "Chinese CSUC": {
+   "rarity": "none printed",
+   "why": "卡牌展示套礼盒 第三弹: no rarity mark on the cards – ChatGPT pass 20 Dec 2026: card scans (Brick Church Cards catalogues), pokemon.cn announcements"
+  },
+  "Chinese CS41C": {
+   "rarity": "none printed",
+   "why": "辉耀能量专题包 第一弹: no rarity mark on the cards – ChatGPT pass 20 Dec 2026: card scans (Brick Church Cards catalogues), pokemon.cn announcements"
+  },
+  "Chinese CSJC": {
+   "rarity": "none printed",
+   "why": "宝可梦艺术插画庆典 景 gift boxes: no rarity mark on the cards – ChatGPT pass 20 Dec 2026: card scans (Brick Church Cards catalogues), pokemon.cn announcements"
+  },
+  "Chinese csHC": {
+   "rarity": "none printed",
+   "why": "伊布进阶礼盒: no rarity mark on the cards – ChatGPT pass 20 Dec 2026: card scans (Brick Church Cards catalogues), pokemon.cn announcements"
+  },
+  "Chinese CS6.1C": {
+   "rarity": "none printed",
+   "why": "辉耀能量专题包 第三弹: no rarity mark on the cards – ChatGPT pass 20 Dec 2026: card scans (Brick Church Cards catalogues), pokemon.cn announcements"
+  },
+  "Chinese CSMYC": {
+   "rarity": "none printed",
+   "why": "伊布GX套装礼盒: no rarity mark on the cards – ChatGPT pass 20 Dec 2026: card scans (Brick Church Cards catalogues), pokemon.cn announcements"
+  },
+  "Chinese CS5.1C": {
+   "rarity": "none printed",
+   "why": "辉耀能量专题包 第二弹: no rarity mark on the cards – ChatGPT pass 20 Dec 2026: card scans (Brick Church Cards catalogues), pokemon.cn announcements"
+  },
+  "Chinese CSFC": {
+   "rarity": "none printed",
+   "why": "龙之再临专题包: no rarity mark on the cards – ChatGPT pass 20 Dec 2026: card scans (Brick Church Cards catalogues), pokemon.cn announcements"
+  },
+  "Chinese csEC": {
+   "rarity": "none printed",
+   "why": "四方联结系列礼盒: no rarity mark on the cards – ChatGPT pass 20 Dec 2026: card scans (Brick Church Cards catalogues), pokemon.cn announcements"
+  },
+  "Chinese CSGC": {
+   "rarity": "none printed",
+   "why": "宝可梦卡牌展示套礼盒: no rarity mark on the cards – ChatGPT pass 20 Dec 2026: card scans (Brick Church Cards catalogues), pokemon.cn announcements"
+  },
+  "Chinese CSMPbC": {
+   "rarity": "none printed",
+   "why": "对战派对组合 火: no rarity mark on the cards – ChatGPT pass 20 Dec 2026: card scans (Brick Church Cards catalogues), pokemon.cn announcements"
+  },
+  "Chinese CSMPiC": {
+   "rarity": "none printed",
+   "why": "对战派对组合 奖赏包: no rarity mark on the cards – ChatGPT pass 20 Dec 2026: card scans (Brick Church Cards catalogues), pokemon.cn announcements"
+  },
+  "Chinese CSM2.1C": {
+   "rarity": "none printed",
+   "why": "辉金能量专题包: no rarity mark on the cards – ChatGPT pass 20 Dec 2026: card scans (Brick Church Cards catalogues), pokemon.cn announcements"
+  },
+  "Chinese s8a": {
+   "rarity": "mixed",
+   "why": "25週年收藏款, a Traditional Chinese edition: ordinary cards print no mark, the rest RR etc. – official card scans PDF, card25th.portal-pokemon.com"
   }
  }
 }
