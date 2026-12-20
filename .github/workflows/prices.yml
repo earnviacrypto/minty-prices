@@ -177,7 +177,7 @@ jobs:
         # 20 Dec 2026 (his "too many patches and no system in place"): one check after every build – each item on each Chinese set
         # page: picture on our own server, number, rarity, price → prices/pagecheck.json, shown in Marty Support. Run stays green.
         if: always()
-        run: node build/pagecheck-test.js && node build/pagecheck.js
+        run: node build/pagecheck-test.js && APP_DIR=/tmp/app node build/pagecheck.js
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Price audit (safety net for Minty Support)
