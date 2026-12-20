@@ -1,0 +1,14 @@
+{
+ "rev": "2026-12-19",
+ "about": "Rarities the price list gets wrong, put right here (no installer). cat: the game's price-list number; group: the list's group; from: the list's rarity; nameHas: words in the name; ids: Marty numbers; to: the rarity shown.",
+ "fixes": [
+  {
+   "cat": 3,
+   "group": "MEE: Mega Evolution Energies",
+   "from": "Futuristic Rare",
+   "nameHas": "(30th Celebration)",
+   "to": "Basic Energy",
+   "why": "30th Celebration's eight basic energies (009–016) come one in every pack (Bulbapedia: each pack has an additional Basic Energy card); TCGplayer lists them as Futuristic Rare, the set's true Futuristic Rares are its own two"
+  }
+ ]
+}
