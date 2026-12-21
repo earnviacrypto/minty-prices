@@ -1,5 +1,5 @@
 {
- "rev": "2026-12-20T23:40",
+ "rev": "2026-12-21T00:45",
  "about": "One corrections file, keyed by item (his order 20 Dec 2026: one system, not a patch list per kind). Each entry fixes one item wherever it is built: name, number, drop (another card filed under this one, its right number unknown). Keys: pi_<PokeInvest id> for Chinese cards. Applied once on the server when a page is built; the app reads the same file. Sources for each entry are in the app code history (lib/cnfacts.js, 12 and 20 Dec 2026: ChatGPT passes checked against card pictures and CardCorpus). Per set: \"sets\": { \"<set>\": { rarity: \"none printed\" | \"mixed\" } } – a set whose cards print no rarity mark (a blank rarity is right there, not a gap). eBay: an entry keyed \"tcg:<product id>\" with { ebay: { words, minus } } is that card's exact eBay search (moved from ebay-rules.json overrides, 20 Dec 2026). Per set, a blank number or rarity is right where the cards print none: number/rarity \"none printed\" for the whole set, numberBlankOk/rarityBlankOk – a pattern of names that print none, rarityBlankNumbers – the printed numbers that carry no rarity mark. \"games\": the same rules for every set of a game.",
  "items": {
   "pi_87866": {
@@ -156,6 +156,9 @@
      "chinese"
     ]
    }
+  },
+  "tcg:MT-Z9GB80": {
+   "number": "UEPR/RLY-AP01"
   }
  },
  "sets": {
@@ -276,9 +279,9 @@
    "why": "the 2007–2008 League Energy cards print no number or rarity; later League reprints keep their own – Bulbapedia; ChatGPT pass 20 Dec 2026 – card scans and publisher databases; the WotC League Energy cards (2002 Energize Your Game, Rainbow) are unnumbered – Pokumon/PkmnList scans; every League, Play! Pokémon and POP basic Energy promo is unnumbered (the League Energy printings checked on scans 20 Dec 2026)"
   },
   "One Piece Promotion Cards": {
-   "numberBlankOk": "^DON!! Card",
-   "rarityBlankOk": "^DON!! Card",
-   "why": "DON!! cards print no number or rarity – Bandai's official DON!! card list; ChatGPT pass 20 Dec 2026 – card scans and publisher databases"
+   "numberBlankOk": "^(DON!! Card|Monkey\\.D\\.Luffy \\((Leader Pack|Leader Pack - Live Action|Sealed Battle 2024 Vol\\. 2|4th Anniversary Leader Card)\\)|Flame-Flame Fruit Trophy Card)",
+   "rarityBlankOk": "^(DON!! Card|Flame-Flame Fruit Trophy Card)",
+   "why": "DON!! cards print no number or rarity – Bandai's official DON!! card list; ChatGPT pass 20 Dec 2026 – card scans and publisher databases; the Sealed Battle and 4th Anniversary Luffy leaders print P and the L mark but no number, the Flame-Flame Fruit trophy prints only a serial – ChatGPT pass 20 Dec 2026 (card scans, publisher databases), checked by eye on the Luffy, Buff, Frost Titan and Action Point scans"
   },
   "Reign of Jafar": {
    "numberBlankOk": "Puzzle Insert|Insert|Lore Card",
@@ -324,9 +327,9 @@
    "rarityBlankOk": "^(Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal|Fairy) Energy$"
   },
   "Media Promos": {
-   "numberBlankOk": "^(Arena|Giant Badger|Mana Crypt|Sewers of Estark|Windseeker Centaur)$",
+   "numberBlankOk": "^(Arena|Giant Badger|Mana Crypt|Sewers of Estark|Windseeker Centaur|Nalathni Dragon( \\(Redemption Program\\))?|Blue Elemental Blast|Fireball|Kor Skyfisher|Spined Wurm|Bloodthrone Vampire|Frost Titan|(Treasure|Human|Food|Blood|Beast) Token \\(JP Graphic Novel Insert\\))$",
    "rarityBlankOk": "^(Arena|Giant Badger|Mana Crypt|Sewers of Estark|Windseeker Centaur)$",
-   "why": "the five HarperPrism book promos print no number or rarity; later media promos do – ChatGPT pass 20 Dec 2026 – card scans"
+   "why": "the five HarperPrism book promos print no number or rarity; later media promos do – ChatGPT pass 20 Dec 2026 – card scans; the 1995–2012 book/magazine promos and the JP graphic novel tokens print no number either – ChatGPT pass 20 Dec 2026 (card scans, publisher databases), checked by eye on the Luffy, Buff, Frost Titan and Action Point scans"
   },
   "Whispers in the Well": {
    "numberBlankOk": "Case File Card",
@@ -347,6 +350,14 @@
    "numberBlankOk": "Energy \\(Prize Pack Series [123]\\)",
    "rarityBlankOk": "Energy \\(Prize Pack Series",
    "why": "Prize Pack basic Energy cards print no rarity; the Sword & Shield-era ones (Series 1–3) no number – ChatGPT pass 20 Dec 2026 – card scans"
+  },
+  "Unique and Miscellaneous Promos": {
+   "numberBlankOk": "^(Serra Angel|Rules Card \\(War Bundle\\)|Corpse Knight Reminder Card \\(Knights' Charge Brawl Deck\\)|(Elesh Norn|Jin-Gitaxias|Sheoldred|Urabrask|Vorinclex) Praetor Alignment Card|Construct Token \\((Left|Right)\\) \\(Kr Exclusive\\))$",
+   "why": "these print no collector number – ChatGPT pass 20 Dec 2026 (card scans, publisher databases), checked by eye on the Luffy, Buff, Frost Titan and Action Point scans"
+  },
+  "Origins": {
+   "numberBlankOk": "^Buff$",
+   "why": "the Buff token prints OGN and a Common mark, no number – ChatGPT pass 20 Dec 2026 (card scans, publisher databases), checked by eye on the Luffy, Buff, Frost Titan and Action Point scans"
   }
  },
  "games": {
