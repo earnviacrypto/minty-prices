@@ -1,24 +1,26 @@
 {
- "rev": "2026-12-17T17:30",
- "note": "Sealed products of games no free source lists yet. Names and sets from the makers' own sites and Kickstarter pages; pictures from the makers' sites, their Kickstarter pages and the Game-O-Storus shop (gameostorus.com). No prices. Pokémon Chinese: products PokeInvest does not list yet, named as PokeInvest names them (set 'Chinese Gem Pack 7', 'Booster Box') so Minty links them to PokeInvest's price by itself once it lists them; pictures are the owner's own photos, kept on Minty's site (minty-tcg.pages.dev/pictures, list in pictures.json) – not in the app. Cataclysm Arcade (his order, 28 Nov 2026): products as Mothership Games, distributors and the Kickstarter name them; no pictures yet; priced from the shared copy's weekly eBay sales (prices/watch.json). Korean Pokémon (28 Nov 2026, his rule: Pokémon of every country is Pokémon): booster boxes of the Korean releases, named by their sets as Korean shops list them (Terastal Festival ex, Battle Partners, Heat Wave Arena, The Glory of Team Rocket, Black Bolt, White Flare, Mega Brave, Mega Symphonia, Inferno X); priced weekly from eBay sales (prices/watch.json, game pokemon). Topps Pokémon sealed (29 Nov 2026): packs, boxes and the Squirtle tin from PriceCharting's lists (pictures from its picture store), three packs from Bulbapedia (Johto Series 1, Johto Series 3 Europe, Advanced Challenge); pictures on Minty's server. Topps products with no picture yet (placeholder): the other Series 1 tins and the five Series 2 tins (Elite Fourum's Topps Collecting Guide; Series 2 tins named by who is on them), Chrome Series 2 box, Johto Series 3 box, Advanced pack, Advanced Challenge box, Johto League Champions pack. More Topps (29 Nov 2026): small boxes and the Rainbow vs Silver foil boxes and packs (Elite Fourum's guide: the collectors logo marks Rainbow foil, price-tag packs are Silver), Johto League Champions box and pack, Advanced pack, Advanced Challenge box and Bonus Box, Chrome Series 2 box and blister pack, the Series 2 Ash/Misty/Brock tin; pictures from the guide, a shop page each for the Chrome Series 2 box and the tin. Pictures with a shop's watermark are not used. The Johto Series 3 box was taken out: no source shows one. One Piece Japan-only products (his order 13 Dec 2026, option 2: every Japanese special product sold in Japan only): from the official Japanese site's product list (onepiece-cardgame.com/products, その他) – products with cards that no price list carries yet; set 'Japanese Exclusives', year from the official release or delivery date (none where the site gives none), pictures from the official product pages (copied to Marty's storage); 'ebay': true – priced ahead of time on the shared eBay-sales list (prices/slabs.json), so a product has its price the moment it is added.",
+ "rev": "2026-12-21T04:10",
+ "note": "Sealed products of games no free source lists yet. Names and sets from the makers' own sites and Kickstarter pages; pictures from the makers' sites, their Kickstarter pages and the Game-O-Storus shop (gameostorus.com). No prices. Pokémon Chinese: products PokeInvest does not list yet, named as PokeInvest names them (set 'Chinese Gem Pack 7', 'Booster Box') so Minty links them to PokeInvest's price by itself once it lists them; pictures are the owner's own photos, kept on Minty's site (minty-tcg.pages.dev/pictures, list in pictures.json) – not in the app. Cataclysm Arcade (his order, 28 Nov 2026): products as Mothership Games, distributors and the Kickstarter name them; no pictures yet; priced from the shared copy's weekly eBay sales (prices/watch.json). Korean Pokémon (28 Nov 2026, his rule: Pokémon of every country is Pokémon): booster boxes of the Korean releases, named by their sets as Korean shops list them (Terastal Festival ex, Battle Partners, Heat Wave Arena, The Glory of Team Rocket, Black Bolt, White Flare, Mega Brave, Mega Symphonia, Inferno X); priced weekly from eBay sales (prices/watch.json, game pokemon). Topps Pokémon sealed (29 Nov 2026): packs, boxes and the Squirtle tin from PriceCharting's lists (pictures from its picture store), three packs from Bulbapedia (Johto Series 1, Johto Series 3 Europe, Advanced Challenge); pictures on Minty's server. Topps products with no picture yet (placeholder): the other Series 1 tins and the five Series 2 tins (Elite Fourum's Topps Collecting Guide; Series 2 tins named by who is on them), Chrome Series 2 box, Johto Series 3 box, Advanced pack, Advanced Challenge box, Johto League Champions pack. More Topps (29 Nov 2026): small boxes and the Rainbow vs Silver foil boxes and packs (Elite Fourum's guide: the collectors logo marks Rainbow foil, price-tag packs are Silver), Johto League Champions box and pack, Advanced pack, Advanced Challenge box and Bonus Box, Chrome Series 2 box and blister pack, the Series 2 Ash/Misty/Brock tin; pictures from the guide, a shop page each for the Chrome Series 2 box and the tin. Pictures with a shop's watermark are not used. The Johto Series 3 box was taken out: no source shows one. One Piece Japan-only products (his order 13 Dec 2026, option 2: every Japanese special product sold in Japan only): from the official Japanese site's product list (onepiece-cardgame.com/products, その他) – products with cards that no price list carries yet; set 'Japanese Exclusives', year from the official release or delivery date (none where the site gives none), pictures from the official product pages (copied to Marty's storage); 'ebay': true – priced ahead of time on the shared eBay-sales list (prices/slabs.json), so a product has its price the moment it is added. | 21 Dec 2026: pictures point at our own server copies (pics/x-…, the picture job copies them from imageSrc/imgSrc) – the app shows only our server's pictures (his order 20 Dec \"one system\"); 63 not copied yet keep the other site's address.",
  "products": [
   {
    "game": "shardbugs",
    "name": "The Bug-inning Booster Box (1st Edition)",
    "set": "The Bug-inning: 1st Edition",
-   "image": "https://i.kickstarter.com/assets/048/594/271/499c5e43eb6782ca10822d3d27d59c33_original.png?fit=scale-down&origin=ugc&q=80&v=1742453481&width=600&sig=gmbmc3YMJa14sQAY6JT2pm2RpMVl8bmVoJOpWHB%2F2xQ%3D",
+   "image": "https://files.martytcg.com/pics/x-f08ffcb1d3feebcd3b661417f65ce203dea346a9",
    "id": "shardbugs|the bug inning 1st edition|the bug inning booster box 1st edition",
    "keyName": "The Bug-inning Booster Box (1st Edition)",
-   "year": "2025"
+   "year": "2025",
+   "imageSrc": "https://i.kickstarter.com/assets/048/594/271/499c5e43eb6782ca10822d3d27d59c33_original.png?fit=scale-down&origin=ugc&q=80&v=1742453481&width=600&sig=gmbmc3YMJa14sQAY6JT2pm2RpMVl8bmVoJOpWHB%2F2xQ%3D"
   },
   {
    "game": "shardbugs",
    "name": "The Bug-inning Booster Box (Standard Edition)",
    "set": "The Bug-inning: Standard Edition",
-   "image": "https://cdn.shopify.com/s/files/1/0836/1931/6002/files/SBGSBB003.jpg",
+   "image": "https://files.martytcg.com/pics/x-4a7b8b2929ea6f99b5c19c20aa6cb6a3e7eaa9cc",
    "id": "shardbugs|the bug inning standard edition|the bug inning booster box standard edition",
    "keyName": "The Bug-inning Booster Box (Standard Edition)",
-   "year": "2025"
+   "year": "2025",
+   "imageSrc": "https://cdn.shopify.com/s/files/1/0836/1931/6002/files/SBGSBB003.jpg"
   },
   {
    "game": "shardbugs",
@@ -42,19 +44,21 @@
    "game": "shardbugs",
    "name": "Bug-Inner Splat Box (1st Edition)",
    "set": "The Bug-inning: 1st Edition",
-   "image": "https://cdn.shopify.com/s/files/1/0836/1931/6002/files/splatbox-1_45bb8f37-01ce-4812-adc0-aa662cad14ce.png",
+   "image": "https://files.martytcg.com/pics/x-83e6cb88f1b404c645d06c396cd608dab0377369",
    "id": "shardbugs|the bug inning 1st edition|bug inner splat box 1st edition",
    "keyName": "Bug-Inner Splat Box (1st Edition)",
-   "year": "2025"
+   "year": "2025",
+   "imageSrc": "https://cdn.shopify.com/s/files/1/0836/1931/6002/files/splatbox-1_45bb8f37-01ce-4812-adc0-aa662cad14ce.png"
   },
   {
    "game": "shardbugs",
    "name": "The Bug-inning Splat Box (Standard Edition)",
    "set": "The Bug-inning: Standard Edition",
-   "image": "https://i.kickstarter.com/assets/048/604/482/448a4744adb8f54f9f85c72be840faae_original.png?fit=scale-down&origin=ugc&q=80&v=1742514996&width=600&sig=XLcfXJfWhrlXqZeRuUlWh4rw0kPYXtpbXo0R1ERdSDs%3D",
+   "image": "https://files.martytcg.com/pics/x-f5e8ff031bfa934e5ba7321e34bf6b17a3a365a4",
    "id": "shardbugs|the bug inning standard edition|the bug inning splat box standard edition",
    "keyName": "The Bug-inning Splat Box (Standard Edition)",
-   "year": "2025"
+   "year": "2025",
+   "imageSrc": "https://i.kickstarter.com/assets/048/604/482/448a4744adb8f54f9f85c72be840faae_original.png?fit=scale-down&origin=ugc&q=80&v=1742514996&width=600&sig=XLcfXJfWhrlXqZeRuUlWh4rw0kPYXtpbXo0R1ERdSDs%3D"
   },
   {
    "game": "shardbugs",
@@ -87,10 +91,11 @@
    "game": "shardbugs",
    "name": "First Bounty Booster Box (Standard Edition)",
    "set": "First Bounty - Standard Edition",
-   "image": "https://cdn.shopify.com/s/files/1/0836/1931/6002/files/shared-bugs-tcg-first-bounty-booster-box-standard-edition-view.webp",
+   "image": "https://files.martytcg.com/pics/x-9781314d76503d2d3f9eccbf78f01ab45d61476a",
    "id": "shardbugs|first bounty standard edition|first bounty booster box standard edition",
    "keyName": "First Bounty Booster Box (Standard Edition)",
-   "year": "2026"
+   "year": "2026",
+   "imageSrc": "https://cdn.shopify.com/s/files/1/0836/1931/6002/files/shared-bugs-tcg-first-bounty-booster-box-standard-edition-view.webp"
   },
   {
    "game": "shardbugs",
@@ -114,19 +119,21 @@
    "game": "shardbugs",
    "name": "Infestation Battle Bundle",
    "set": "Infestation",
-   "image": "https://cdn.shopify.com/s/files/1/0836/1931/6002/files/SBGPDG003.jpg",
+   "image": "https://files.martytcg.com/pics/x-05de46b6b9de563c08d1e781bd8659f469576a2c",
    "id": "shardbugs|infestation|infestation battle bundle",
    "keyName": "Infestation Battle Bundle",
-   "year": "2026"
+   "year": "2026",
+   "imageSrc": "https://cdn.shopify.com/s/files/1/0836/1931/6002/files/SBGPDG003.jpg"
   },
   {
    "game": "shardbugs",
    "name": "Terraform Booster Box",
    "set": "Terraform",
-   "image": "https://cdn.shopify.com/s/files/1/0836/1931/6002/files/SBGSBB006.jpg",
+   "image": "https://files.martytcg.com/pics/x-11484164955eb20552700a7096e4a51834bc8e52",
    "id": "shardbugs|terraform|terraform booster box",
    "keyName": "Terraform Booster Box",
-   "year": "2026"
+   "year": "2026",
+   "imageSrc": "https://cdn.shopify.com/s/files/1/0836/1931/6002/files/SBGSBB006.jpg"
   },
   {
    "game": "shardbugs",
@@ -141,10 +148,11 @@
    "game": "shardbugs",
    "name": "Terraform Pre-Con Deck",
    "set": "Terraform",
-   "image": "https://cdn.shopify.com/s/files/1/0836/1931/6002/files/SBGPDG004_bc819b2f-116a-4f30-98dd-dd033ee8e64a.jpg",
+   "image": "https://files.martytcg.com/pics/x-ec1f64332c1d07989c7147a2fc757c9eb10f4130",
    "id": "shardbugs|terraform|terraform pre con deck",
    "keyName": "Terraform Pre-Con Deck",
-   "year": "2026"
+   "year": "2026",
+   "imageSrc": "https://cdn.shopify.com/s/files/1/0836/1931/6002/files/SBGPDG004_bc819b2f-116a-4f30-98dd-dd033ee8e64a.jpg"
   },
   {
    "game": "shardbugs",
@@ -159,10 +167,11 @@
    "game": "shardbugs",
    "name": "Terraform Quad Chaos Splat Box",
    "set": "Terraform",
-   "image": "https://cdn.shopify.com/s/files/1/0836/1931/6002/files/SBGSPL004.jpg",
+   "image": "https://files.martytcg.com/pics/x-65fc2f59000d166a4a35ed33890190935437905f",
    "id": "shardbugs|terraform|terraform quad chaos splat box",
    "keyName": "Terraform Quad Chaos Splat Box",
-   "year": "2026"
+   "year": "2026",
+   "imageSrc": "https://cdn.shopify.com/s/files/1/0836/1931/6002/files/SBGSPL004.jpg"
   },
   {
    "game": "deadworld",
@@ -177,28 +186,31 @@
    "game": "deadworld",
    "name": "Kickstarter Booster Box (36 packs)",
    "set": "Kickstarter Edition",
-   "image": "https://i.kickstarter.com/assets/049/134/845/8339ac187214eec1bb516223530f8840_original.jpg?fit=scale-down&origin=ugc&q=80&v=1746223965&width=600&sig=Wtd51lvVL2Gq0pz1dkfL4dnV2eHt72ubujqxlQnbGRE%3D",
+   "image": "https://files.martytcg.com/pics/x-0e3678ec968f05b10250f4dd8db1c0fb3b6e9bdd",
    "id": "deadworld|kickstarter edition|kickstarter booster box 36 packs",
    "keyName": "Kickstarter Booster Box (36 packs)",
-   "year": "2026"
+   "year": "2026",
+   "imageSrc": "https://i.kickstarter.com/assets/049/134/845/8339ac187214eec1bb516223530f8840_original.jpg?fit=scale-down&origin=ugc&q=80&v=1746223965&width=600&sig=Wtd51lvVL2Gq0pz1dkfL4dnV2eHt72ubujqxlQnbGRE%3D"
   },
   {
    "game": "deadworld",
    "name": "Light Energy Starter Deck (Kickstarter)",
    "set": "Kickstarter Edition",
-   "image": "https://i.kickstarter.com/assets/048/907/890/a30dc6b969507a6b70edb37f6efbd7c5_original.jpg?fit=scale-down&origin=ugc&q=80&v=1744676942&width=600&sig=pdbdviDb5%2FkM0CwlE0SIkQ5GSPHnn7U%2BBZwCnK6LDbk%3D",
+   "image": "https://files.martytcg.com/pics/x-cc9aa5b9c3919c61cda2f4843a99f726307872e5",
    "id": "deadworld|kickstarter edition|light energy starter deck kickstarter",
    "keyName": "Light Energy Starter Deck (Kickstarter)",
-   "year": "2026"
+   "year": "2026",
+   "imageSrc": "https://i.kickstarter.com/assets/048/907/890/a30dc6b969507a6b70edb37f6efbd7c5_original.jpg?fit=scale-down&origin=ugc&q=80&v=1744676942&width=600&sig=pdbdviDb5%2FkM0CwlE0SIkQ5GSPHnn7U%2BBZwCnK6LDbk%3D"
   },
   {
    "game": "deadworld",
    "name": "Dark Energy Starter Deck (Kickstarter)",
    "set": "Kickstarter Edition",
-   "image": "https://i.kickstarter.com/assets/048/907/891/129922aa69e931a1a71294edb09fadad_original.jpg?fit=scale-down&origin=ugc&q=80&v=1744676951&width=600&sig=jbxMqCzCi%2F%2BPTOm0QuS%2B%2F%2BvAFMp8m%2Ftz3mL4pryenN4%3D",
+   "image": "https://files.martytcg.com/pics/x-d503e95583f40e0d6bf278a9d3bdbf9265c71728",
    "id": "deadworld|kickstarter edition|dark energy starter deck kickstarter",
    "keyName": "Dark Energy Starter Deck (Kickstarter)",
-   "year": "2026"
+   "year": "2026",
+   "imageSrc": "https://i.kickstarter.com/assets/048/907/891/129922aa69e931a1a71294edb09fadad_original.jpg?fit=scale-down&origin=ugc&q=80&v=1744676951&width=600&sig=jbxMqCzCi%2F%2BPTOm0QuS%2B%2F%2BvAFMp8m%2Ftz3mL4pryenN4%3D"
   },
   {
    "game": "deadworld",
@@ -230,10 +242,11 @@
    "game": "deadworld",
    "name": "Afterlife Limited Edition Pre-Release Booster Box (All Hallows' Eve)",
    "set": "Afterlife",
-   "image": "https://deadworldtcg.com/assets/af-box.webp",
+   "image": "https://files.martytcg.com/pics/x-2995b549938901965fca977dbf919fb4e9a855e5",
    "id": "deadworld|afterlife|afterlife limited edition pre release booster box all hallows eve",
    "keyName": "Afterlife Limited Edition Pre-Release Booster Box (All Hallows' Eve)",
-   "year": "2026"
+   "year": "2026",
+   "imageSrc": "https://deadworldtcg.com/assets/af-box.webp"
   },
   {
    "game": "pokemon",
@@ -407,30 +420,33 @@
    "name": "Terastal Festival ex Booster Box (Korean)",
    "set": "Korean Terastal Festival ex",
    "aka": "SV8a KOR",
-   "image": "https://cdn.myikas.com/images/a768c6e9-b09d-4142-ba0e-9bad446bcc11/9f9fd8de-cd67-4ee1-b85d-85ac60d595d1/3840/s-l1600.webp",
+   "image": "https://files.martytcg.com/pics/x-83bf368590128ae77525f2cb6f97fdca09b9cc28",
    "id": "pokemon|korean terastal festival ex|terastal festival ex booster box korean",
    "keyName": "Terastal Festival ex Booster Box (Korean)",
-   "year": "2025"
+   "year": "2025",
+   "imageSrc": "https://cdn.myikas.com/images/a768c6e9-b09d-4142-ba0e-9bad446bcc11/9f9fd8de-cd67-4ee1-b85d-85ac60d595d1/3840/s-l1600.webp"
   },
   {
    "game": "pokemon",
    "name": "Battle Partners Booster Box (Korean)",
    "set": "Korean Battle Partners",
    "aka": "KOR",
-   "image": "https://pokemerchandise.com/id-images/korean-modern-boxes-temporal-kit-20261016/kr-sv9-booster-box.jpg",
+   "image": "https://files.martytcg.com/pics/x-81ee433bf683400aefe9218b13f18d518071e1bd",
    "id": "pokemon|korean battle partners|battle partners booster box korean",
    "keyName": "Battle Partners Booster Box (Korean)",
-   "year": "2025"
+   "year": "2025",
+   "imageSrc": "https://pokemerchandise.com/id-images/korean-modern-boxes-temporal-kit-20261016/kr-sv9-booster-box.jpg"
   },
   {
    "game": "pokemon",
    "name": "Heat Wave Arena Booster Box (Korean)",
    "set": "Korean Heat Wave Arena",
    "aka": "KOR",
-   "image": "https://pokemerchandise.com/id-images/korean-modern-boxes-temporal-kit-20261016/kr-sv9a-booster-box.jpg",
+   "image": "https://files.martytcg.com/pics/x-b31bca2d52c88e96bf0b3771ac55931862055c31",
    "id": "pokemon|korean heat wave arena|heat wave arena booster box korean",
    "keyName": "Heat Wave Arena Booster Box (Korean)",
-   "year": "2025"
+   "year": "2025",
+   "imageSrc": "https://pokemerchandise.com/id-images/korean-modern-boxes-temporal-kit-20261016/kr-sv9a-booster-box.jpg"
   },
   {
    "game": "pokemon",
@@ -447,30 +463,33 @@
    "name": "Black Bolt Booster Box (Korean)",
    "set": "Korean Black Bolt",
    "aka": "SV11B KOR",
-   "image": "https://pokemerchandise.com/id-images/korean-modern-boxes-temporal-kit-20261016/kr-sv11b-booster-box.jpg",
+   "image": "https://files.martytcg.com/pics/x-d1fdb31c59537727ee4eafa70c7b9c7a812ced73",
    "id": "pokemon|korean black bolt|black bolt booster box korean",
    "keyName": "Black Bolt Booster Box (Korean)",
-   "year": "2025"
+   "year": "2025",
+   "imageSrc": "https://pokemerchandise.com/id-images/korean-modern-boxes-temporal-kit-20261016/kr-sv11b-booster-box.jpg"
   },
   {
    "game": "pokemon",
    "name": "White Flare Booster Box (Korean)",
    "set": "Korean White Flare",
    "aka": "SV11W KOR",
-   "image": "https://pokemerchandise.com/id-images/korean-modern-boxes-temporal-kit-20261016/kr-sv11w-booster-box.jpg",
+   "image": "https://files.martytcg.com/pics/x-ce8495a40e364f24da47185101b8a87f7f6bcfec",
    "id": "pokemon|korean white flare|white flare booster box korean",
    "keyName": "White Flare Booster Box (Korean)",
-   "year": "2025"
+   "year": "2025",
+   "imageSrc": "https://pokemerchandise.com/id-images/korean-modern-boxes-temporal-kit-20261016/kr-sv11w-booster-box.jpg"
   },
   {
    "game": "pokemon",
    "name": "Mega Brave Booster Box (Korean)",
    "set": "Korean Mega Brave",
    "aka": "KOR",
-   "image": "https://pokemerchandise.com/id-images/korean-modern-boxes-temporal-kit-20261016/kr-m1l-booster-box.jpg",
+   "image": "https://files.martytcg.com/pics/x-1a62f145bb560994b9a2936acff2d70b31d4bd94",
    "id": "pokemon|korean mega brave|mega brave booster box korean",
    "keyName": "Mega Brave Booster Box (Korean)",
-   "year": "2025"
+   "year": "2025",
+   "imageSrc": "https://pokemerchandise.com/id-images/korean-modern-boxes-temporal-kit-20261016/kr-m1l-booster-box.jpg"
   },
   {
    "game": "pokemon",
@@ -487,10 +506,11 @@
    "name": "Inferno X Booster Box (Korean)",
    "set": "Korean Inferno X",
    "aka": "M2 KOR",
-   "image": "https://pokemerchandise.com/id-images/korean-modern-boxes-temporal-kit-20261016/kr-m2-booster-box.jpg",
+   "image": "https://files.martytcg.com/pics/x-7e3def6a95fe541ec2a7328801f77b01ab25f650",
    "id": "pokemon|korean inferno x|inferno x booster box korean",
    "keyName": "Inferno X Booster Box (Korean)",
-   "year": "2025"
+   "year": "2025",
+   "imageSrc": "https://pokemerchandise.com/id-images/korean-modern-boxes-temporal-kit-20261016/kr-m2-booster-box.jpg"
   },
   {
    "game": "pokemon",
@@ -1029,984 +1049,1082 @@
    "set": "Japanese Exclusives",
    "year": "2026",
    "aka": "公認店限定 ONE PIECE HEROINES PRECIOUS BOX Heroines Precious Box EB-05 EB05 Heroines Edition vol.2 Nami Robin",
-   "image": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/09/30/PcitEZAiKxxK3V1K/img_item01.webp",
+   "image": "https://files.martytcg.com/pics/x-ead2714250597d04de83061a42edf96109ef2f1e",
    "ebay": true,
    "cards": [
     {
      "no": "DON",
      "name": "DON!! Card (Nami & Robin)",
      "ra": "DON",
-     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/09/30/I4yZQiqP2zoXfyWk/img_item05.webp",
+     "img": "https://files.martytcg.com/pics/x-45975c83435071442603d0164573a7740e9d709c",
      "src": "onepiece-cardgame.com/products/heroines-box.html (特製ドン!!カード 1種10枚, 通常版かパラレル版)",
-     "keyName": "DON!! Card (Nami & Robin)"
+     "keyName": "DON!! Card (Nami & Robin)",
+     "imgSrc": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/09/30/I4yZQiqP2zoXfyWk/img_item05.webp"
     },
     {
      "no": "DON",
      "name": "DON!! Card (Nami & Robin) (Parallel)",
      "ra": "DON",
-     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/09/30/0iKSNaW3ksx9qhfy/img_item04.webp",
+     "img": "https://files.martytcg.com/pics/x-411b8db49a9c101e5e376713adcc6be40b637a21",
      "src": "onepiece-cardgame.com/products/heroines-box.html (特製ドン!!カード 1種10枚, 通常版かパラレル版)",
-     "keyName": "DON!! Card (Nami & Robin) (Parallel)"
+     "keyName": "DON!! Card (Nami & Robin) (Parallel)",
+     "imgSrc": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/09/30/0iKSNaW3ksx9qhfy/img_item04.webp"
     },
     {
      "no": "EB03-001",
      "name": "Nefeltari Vivi (Parallel)",
      "ra": "L",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB03-001_p2.png",
+     "img": "https://files.martytcg.com/pics/x-477dd46791f31d237c69692f9e82e70d62f534e8",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB03-001_p2",
-     "keyName": "Nefeltari Vivi (Parallel)"
+     "keyName": "Nefeltari Vivi (Parallel)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB03-001_p2.png"
     },
     {
      "no": "EB05-001",
      "name": "Jewelry Bonney",
      "ra": "SR",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-001.png",
+     "img": "https://files.martytcg.com/pics/x-3034d6ded707224e184fa0dfb479348a57335d8e",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-001",
-     "keyName": "Jewelry Bonney"
+     "keyName": "Jewelry Bonney",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-001.png"
     },
     {
      "no": "EB05-001",
      "name": "Jewelry Bonney (Parallel)",
      "ra": "SR",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-001_p1.png",
+     "img": "https://files.martytcg.com/pics/x-f52ca9e55e21b80fd5b19f3d0a744dd72c77a735",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-001_p1",
-     "keyName": "Jewelry Bonney (Parallel)"
+     "keyName": "Jewelry Bonney (Parallel)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-001_p1.png"
     },
     {
      "no": "EB05-002",
      "name": "Doll",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-002.png",
+     "img": "https://files.martytcg.com/pics/x-c69cf6d37cde38dc5dc916c58a831fb01523e5d9",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-002",
-     "keyName": "Doll"
+     "keyName": "Doll",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-002.png"
     },
     {
      "no": "EB05-003",
      "name": "Pasia",
      "ra": "C",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-003.png",
+     "img": "https://files.martytcg.com/pics/x-6cc36f2688356ecedc6bc4cd16a7b8ed789a3feb",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-003",
-     "keyName": "Pasia"
+     "keyName": "Pasia",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-003.png"
     },
     {
      "no": "EB05-004",
      "name": "Baby 5",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-004.png",
+     "img": "https://files.martytcg.com/pics/x-3da5336090181b5be90843b8af9faa2a734f0f74",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-004",
-     "keyName": "Baby 5"
+     "keyName": "Baby 5",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-004.png"
     },
     {
      "no": "EB05-004",
      "name": "Baby 5 (Parallel)",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-004_p1.png",
+     "img": "https://files.martytcg.com/pics/x-f4a59f06a04a2c284c1d1af9d839f0f8b169c25a",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-004_p1",
-     "keyName": "Baby 5 (Parallel)"
+     "keyName": "Baby 5 (Parallel)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-004_p1.png"
     },
     {
      "no": "EB05-005",
      "name": "Belo Betty",
      "ra": "C",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-005.png",
+     "img": "https://files.martytcg.com/pics/x-11f0ca0024afc33f45e0f9986afdd32de6b504ed",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-005",
-     "keyName": "Belo Betty"
+     "keyName": "Belo Betty",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-005.png"
     },
     {
      "no": "EB05-006",
      "name": "Miss Buckingham Stussy",
      "ra": "SR",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-006.png",
+     "img": "https://files.martytcg.com/pics/x-b5fab2878449ef6a5173458dbedf30e184d7d28e",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-006",
-     "keyName": "Miss Buckingham Stussy"
+     "keyName": "Miss Buckingham Stussy",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-006.png"
     },
     {
      "no": "EB05-006",
      "name": "Miss Buckingham Stussy (Parallel)",
      "ra": "SR",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-006_p1.png",
+     "img": "https://files.martytcg.com/pics/x-68cdc2b8a0a28708ed447dfb63d36473043a5176",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-006_p1",
-     "keyName": "Miss Buckingham Stussy (Parallel)"
+     "keyName": "Miss Buckingham Stussy (Parallel)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-006_p1.png"
     },
     {
      "no": "EB05-007",
      "name": "Monet",
      "ra": "C",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-007.png",
+     "img": "https://files.martytcg.com/pics/x-bd385fd209498d74ba785024e7b6890c2432d94f",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-007",
-     "keyName": "Monet"
+     "keyName": "Monet",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-007.png"
     },
     {
      "no": "EB05-008",
      "name": "Luffy, Now's Your Chance",
      "ra": "C",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-008.png",
+     "img": "https://files.martytcg.com/pics/x-1947b3bdfd4a17ab14a44191454e2ffb22d235cc",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-008",
-     "keyName": "Luffy, Now's Your Chance"
+     "keyName": "Luffy, Now's Your Chance",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-008.png"
     },
     {
      "no": "EB05-009",
      "name": "Fight and Die with Me!!!",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-009.png",
+     "img": "https://files.martytcg.com/pics/x-c9d6b71b7a86264c239c44a8f62e634d4f13d2ff",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-009",
-     "keyName": "Fight and Die with Me!!!"
+     "keyName": "Fight and Die with Me!!!",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-009.png"
     },
     {
      "no": "EB05-010",
      "name": "Nico Robin",
      "ra": "L",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-010.png",
+     "img": "https://files.martytcg.com/pics/x-910f5289c1c775158a327f483f37915b3d48a9ab",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-010",
-     "keyName": "Nico Robin"
+     "keyName": "Nico Robin",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-010.png"
     },
     {
      "no": "EB05-010",
      "name": "Nico Robin (Parallel)",
      "ra": "L",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-010_p1.png",
+     "img": "https://files.martytcg.com/pics/x-3556430e1399fe754ca39bd1af2c4d0654c97542",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-010_p1",
-     "keyName": "Nico Robin (Parallel)"
+     "keyName": "Nico Robin (Parallel)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-010_p1.png"
     },
     {
      "no": "EB05-010",
      "name": "Nico Robin (Parallel 2)",
      "ra": "L",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-010_p2.png",
+     "img": "https://files.martytcg.com/pics/x-48b6093f6f44808b95e3c5c24281e937bb5c7aca",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-010_p2",
-     "keyName": "Nico Robin (Parallel 2)"
+     "keyName": "Nico Robin (Parallel 2)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-010_p2.png"
     },
     {
      "no": "EB05-011",
      "name": "Otohime",
      "ra": "C",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-011.png",
+     "img": "https://files.martytcg.com/pics/x-c3d30e5dcf4c5ebd947c35016103a4362da4fa6d",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-011",
-     "keyName": "Otohime"
+     "keyName": "Otohime",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-011.png"
     },
     {
      "no": "EB05-012",
      "name": "Camie",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-012.png",
+     "img": "https://files.martytcg.com/pics/x-f1398acbfc21232054757efadc72ed2ef22c954b",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-012",
-     "keyName": "Camie"
+     "keyName": "Camie",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-012.png"
     },
     {
      "no": "EB05-013",
      "name": "Shirley",
      "ra": "C",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-013.png",
+     "img": "https://files.martytcg.com/pics/x-32c4b3c99529dc729447566a0ad4033e8e93fb67",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-013",
-     "keyName": "Shirley"
+     "keyName": "Shirley",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-013.png"
     },
     {
      "no": "EB05-014",
      "name": "Shirahoshi",
      "ra": "SR",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-014.png",
+     "img": "https://files.martytcg.com/pics/x-30f9e0be45d3d229fe7300a7eb298c1e7f6c7e87",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-014",
-     "keyName": "Shirahoshi"
+     "keyName": "Shirahoshi",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-014.png"
     },
     {
      "no": "EB05-014",
      "name": "Shirahoshi (Parallel)",
      "ra": "SR",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-014_p1.png",
+     "img": "https://files.martytcg.com/pics/x-abf49ba653cde9f29563fce03f3c1b8cce93cf38",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-014_p1",
-     "keyName": "Shirahoshi (Parallel)"
+     "keyName": "Shirahoshi (Parallel)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-014_p1.png"
     },
     {
      "no": "EB05-014",
      "name": "Shirahoshi (Parallel 2)",
      "ra": "SR",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-014_p2.png",
+     "img": "https://files.martytcg.com/pics/x-dd06bdc977e2f30ef3e29b5055291ec6dbfb66c7",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-014_p2",
-     "keyName": "Shirahoshi (Parallel 2)"
+     "keyName": "Shirahoshi (Parallel 2)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-014_p2.png"
     },
     {
      "no": "EB05-015",
      "name": "Tashigi",
      "ra": "C",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-015.png",
+     "img": "https://files.martytcg.com/pics/x-a5f04f2fb52cdc67245c1de1ab9642e0f92a0acf",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-015",
-     "keyName": "Tashigi"
+     "keyName": "Tashigi",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-015.png"
     },
     {
      "no": "EB05-016",
      "name": "Nico Robin",
      "ra": "SR",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-016.png",
+     "img": "https://files.martytcg.com/pics/x-e07148ca46594090a8afda1184d032e3fcb45f96",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-016",
-     "keyName": "Nico Robin"
+     "keyName": "Nico Robin",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-016.png"
     },
     {
      "no": "EB05-016",
      "name": "Nico Robin (Parallel)",
      "ra": "SR",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-016_p1.png",
+     "img": "https://files.martytcg.com/pics/x-a988e54a61c5fa09ec175de800892b5d57194103",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-016_p1",
-     "keyName": "Nico Robin (Parallel)"
+     "keyName": "Nico Robin (Parallel)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-016_p1.png"
     },
     {
      "no": "EB05-017",
      "name": "Mermaid Cafe Dancers",
      "ra": "C",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-017.png",
+     "img": "https://files.martytcg.com/pics/x-ab819322cd6b6ccf85793766f65e3ab1c8e0a718",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-017",
-     "keyName": "Mermaid Cafe Dancers"
+     "keyName": "Mermaid Cafe Dancers",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-017.png"
     },
     {
      "no": "EB05-018",
      "name": "Rebecca",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-018.png",
+     "img": "https://files.martytcg.com/pics/x-63501f235f6c74dab686fce7dc1959a8272f033e",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-018",
-     "keyName": "Rebecca"
+     "keyName": "Rebecca",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-018.png"
     },
     {
      "no": "EB05-018",
      "name": "Rebecca (Parallel)",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-018_p1.png",
+     "img": "https://files.martytcg.com/pics/x-5f49210f6021ab413cc3541991197d5fdbb95a02",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-018_p1",
-     "keyName": "Rebecca (Parallel)"
+     "keyName": "Rebecca (Parallel)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-018_p1.png"
     },
     {
      "no": "EB05-019",
      "name": "I Choose to Open This Country to the World!! I Want to Fight on Your Side!!!",
      "ra": "C",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-019.png",
+     "img": "https://files.martytcg.com/pics/x-37541b98047f2d6fc93c1c9f734fa156e346701d",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-019",
-     "keyName": "I Choose to Open This Country to the World!! I Want to Fight on Your Side!!!"
+     "keyName": "I Choose to Open This Country to the World!! I Want to Fight on Your Side!!!",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-019.png"
     },
     {
      "no": "EB05-020",
      "name": "My name is Shirahoshi!!",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-020.png",
+     "img": "https://files.martytcg.com/pics/x-752920df85ad0fd386b2807ae632bd9230b0ab09",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-020",
-     "keyName": "My name is Shirahoshi!!"
+     "keyName": "My name is Shirahoshi!!",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-020.png"
     },
     {
      "no": "EB05-021",
      "name": "Alvida",
      "ra": "SR",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-021.png",
+     "img": "https://files.martytcg.com/pics/x-6a2b49fd7a6a4fe3642a7e612076867de26fef4f",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-021",
-     "keyName": "Alvida"
+     "keyName": "Alvida",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-021.png"
     },
     {
      "no": "EB05-021",
      "name": "Alvida (Parallel)",
      "ra": "SR",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-021_p1.png",
+     "img": "https://files.martytcg.com/pics/x-0616d6ccdcbcc66f34261bbba418c828e9105c7c",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-021_p1",
-     "keyName": "Alvida (Parallel)"
+     "keyName": "Alvida (Parallel)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-021_p1.png"
     },
     {
      "no": "EB05-022",
      "name": "Octopako",
      "ra": "C",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-022.png",
+     "img": "https://files.martytcg.com/pics/x-e1c4331f4808e9526388849f485e59e08a5f03dc",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-022",
-     "keyName": "Octopako"
+     "keyName": "Octopako",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-022.png"
     },
     {
      "no": "EB05-023",
      "name": "Osome",
      "ra": "C",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-023.png",
+     "img": "https://files.martytcg.com/pics/x-a94d90a53b8ecdbddc40dc1e9d418ec9d888220c",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-023",
-     "keyName": "Osome"
+     "keyName": "Osome",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-023.png"
     },
     {
      "no": "EB05-024",
      "name": "Little Sadi",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-024.png",
+     "img": "https://files.martytcg.com/pics/x-390a94c73518ed2c132e72e4c4d31c5a2e828e05",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-024",
-     "keyName": "Little Sadi"
+     "keyName": "Little Sadi",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-024.png"
     },
     {
      "no": "EB05-025",
      "name": "Domino",
      "ra": "C",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-025.png",
+     "img": "https://files.martytcg.com/pics/x-cc0143e782b81de1c47ba10951feb6eb1bd02999",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-025",
-     "keyName": "Domino"
+     "keyName": "Domino",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-025.png"
     },
     {
      "no": "EB05-026",
      "name": "Hina",
      "ra": "C",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-026.png",
+     "img": "https://files.martytcg.com/pics/x-15f598de157fc72fc63c52485a3af0ebe6c21e58",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-026",
-     "keyName": "Hina"
+     "keyName": "Hina",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-026.png"
     },
     {
      "no": "EB05-027",
      "name": "Hibari",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-027.png",
+     "img": "https://files.martytcg.com/pics/x-6de51cdcc83b8d7f2f92f99f7af7a813c2c3535d",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-027",
-     "keyName": "Hibari"
+     "keyName": "Hibari",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-027.png"
     },
     {
      "no": "EB05-028",
      "name": "Boa Hancock",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-028.png",
+     "img": "https://files.martytcg.com/pics/x-93f65fe85ccec90ca38fe1fbb49a0b781a324036",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-028",
-     "keyName": "Boa Hancock"
+     "keyName": "Boa Hancock",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-028.png"
     },
     {
      "no": "EB05-028",
      "name": "Boa Hancock (Parallel)",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-028_p1.png",
+     "img": "https://files.martytcg.com/pics/x-3975e7d8f5ff3bb8d190a7428e570f9b383efa29",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-028_p1",
-     "keyName": "Boa Hancock (Parallel)"
+     "keyName": "Boa Hancock (Parallel)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-028_p1.png"
     },
     {
      "no": "EB05-029",
      "name": "Kimono Sleeve Cage",
      "ra": "C",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-029.png",
+     "img": "https://files.martytcg.com/pics/x-f49098eb02b31755cd5e9d3f6e15620df5cff639",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-029",
-     "keyName": "Kimono Sleeve Cage"
+     "keyName": "Kimono Sleeve Cage",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-029.png"
     },
     {
      "no": "EB05-030",
      "name": "Take Care, Everybody.",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-030.png",
+     "img": "https://files.martytcg.com/pics/x-a6d5dfe425bf1d7fafdc4f975626b9693991ebc2",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-030",
-     "keyName": "Take Care, Everybody."
+     "keyName": "Take Care, Everybody.",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-030.png"
     },
     {
      "no": "EB05-031",
      "name": "Vinsmoke Reiju",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-031.png",
+     "img": "https://files.martytcg.com/pics/x-8c6d629f92d4684d230c8670c14a90e45ec342e1",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-031",
-     "keyName": "Vinsmoke Reiju"
+     "keyName": "Vinsmoke Reiju",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-031.png"
     },
     {
      "no": "EB05-032",
      "name": "Ulti",
      "ra": "C",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-032.png",
+     "img": "https://files.martytcg.com/pics/x-f5f2b8134cc571c40988226acd95387fbab0af8e",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-032",
-     "keyName": "Ulti"
+     "keyName": "Ulti",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-032.png"
     },
     {
      "no": "EB05-033",
      "name": "Nico Robin",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-033.png",
+     "img": "https://files.martytcg.com/pics/x-4cc3e8b595a15aa9c96a53a5c21f9780fc38f15a",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-033",
-     "keyName": "Nico Robin"
+     "keyName": "Nico Robin",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-033.png"
     },
     {
      "no": "EB05-034",
      "name": "Sugar",
      "ra": "SR",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-034.png",
+     "img": "https://files.martytcg.com/pics/x-9c8e54f3283271ec5a6f1a8d1c00ce1217e4a863",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-034",
-     "keyName": "Sugar"
+     "keyName": "Sugar",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-034.png"
     },
     {
      "no": "EB05-034",
      "name": "Sugar (Parallel)",
      "ra": "SR",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-034_p1.png",
+     "img": "https://files.martytcg.com/pics/x-727dad7d8885be364de384aceb0aee37fdff66cd",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-034_p1",
-     "keyName": "Sugar (Parallel)"
+     "keyName": "Sugar (Parallel)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-034_p1.png"
     },
     {
      "no": "EB05-035",
      "name": "Speed",
      "ra": "C",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-035.png",
+     "img": "https://files.martytcg.com/pics/x-765bfe8bbab8ad9f168b97058ffc4bd9620942a0",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-035",
-     "keyName": "Speed"
+     "keyName": "Speed",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-035.png"
     },
     {
      "no": "EB05-036",
      "name": "Tsuru",
      "ra": "C",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-036.png",
+     "img": "https://files.martytcg.com/pics/x-05662a2aa31c6f45ee26547b0536dd0c4f090cbe",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-036",
-     "keyName": "Tsuru"
+     "keyName": "Tsuru",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-036.png"
     },
     {
      "no": "EB05-037",
      "name": "Black Maria",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-037.png",
+     "img": "https://files.martytcg.com/pics/x-b5917931fe32c200d82dfe5d8af983af3a80e221",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-037",
-     "keyName": "Black Maria"
+     "keyName": "Black Maria",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-037.png"
     },
     {
      "no": "EB05-037",
      "name": "Black Maria (Parallel)",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-037_p1.png",
+     "img": "https://files.martytcg.com/pics/x-5301191abb9c1f99dbd1b4143dc847543a5ca4f7",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-037_p1",
-     "keyName": "Black Maria (Parallel)"
+     "keyName": "Black Maria (Parallel)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-037_p1.png"
     },
     {
      "no": "EB05-038",
      "name": "Russian",
      "ra": "C",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-038.png",
+     "img": "https://files.martytcg.com/pics/x-74ce4e83506e5c3c562a54ed0186c709b26b3e4b",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-038",
-     "keyName": "Russian"
+     "keyName": "Russian",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-038.png"
     },
     {
      "no": "EB05-039",
      "name": "Pink Hornet",
      "ra": "C",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-039.png",
+     "img": "https://files.martytcg.com/pics/x-db5963fa269f30b8108d363a4e03ad33f71a0e22",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-039",
-     "keyName": "Pink Hornet"
+     "keyName": "Pink Hornet",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-039.png"
     },
     {
      "no": "EB05-040",
      "name": "You Need Me, Don't You?!!",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-040.png",
+     "img": "https://files.martytcg.com/pics/x-d9fc14bb70105e8137c308cdecabff57c1bc1c7b",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-040",
-     "keyName": "You Need Me, Don't You?!!"
+     "keyName": "You Need Me, Don't You?!!",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-040.png"
     },
     {
      "no": "EB05-041",
      "name": "Koala",
      "ra": "C",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-041.png",
+     "img": "https://files.martytcg.com/pics/x-f42763a782b967122cb03e867ec72442eba4c64c",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-041",
-     "keyName": "Koala"
+     "keyName": "Koala",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-041.png"
     },
     {
      "no": "EB05-042",
      "name": "Shinobu",
      "ra": "C",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-042.png",
+     "img": "https://files.martytcg.com/pics/x-ad6047bcff1c7837cdc22643028f5a3427b40b67",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-042",
-     "keyName": "Shinobu"
+     "keyName": "Shinobu",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-042.png"
     },
     {
      "no": "EB05-043",
      "name": "Perona",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-043.png",
+     "img": "https://files.martytcg.com/pics/x-0e051aeeb5bf290b29706a62defce1c7b1a04afd",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-043",
-     "keyName": "Perona"
+     "keyName": "Perona",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-043.png"
     },
     {
      "no": "EB05-043",
      "name": "Perona (Parallel)",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-043_p1.png",
+     "img": "https://files.martytcg.com/pics/x-cea4bbb8439708fa30e71f4d451c355728ee8332",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-043_p1",
-     "keyName": "Perona (Parallel)"
+     "keyName": "Perona (Parallel)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-043_p1.png"
     },
     {
      "no": "EB05-044",
      "name": "Ms. Father's Day",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-044.png",
+     "img": "https://files.martytcg.com/pics/x-a6f71d7e059421e721f16fa2740d25b2deea98b1",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-044",
-     "keyName": "Ms. Father's Day"
+     "keyName": "Ms. Father's Day",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-044.png"
     },
     {
      "no": "EB05-045",
      "name": "Ms. Monday",
      "ra": "C",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-045.png",
+     "img": "https://files.martytcg.com/pics/x-fc6a0eed59f47d83395c87e9980d65a450839c29",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-045",
-     "keyName": "Ms. Monday"
+     "keyName": "Ms. Monday",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-045.png"
     },
     {
      "no": "EB05-046",
      "name": "Yamato",
      "ra": "SR",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-046.png",
+     "img": "https://files.martytcg.com/pics/x-31fead81963f1b91d679a6d070008ce37ae4bb51",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-046",
-     "keyName": "Yamato"
+     "keyName": "Yamato",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-046.png"
     },
     {
      "no": "EB05-046",
      "name": "Yamato (Parallel)",
      "ra": "SR",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-046_p1.png",
+     "img": "https://files.martytcg.com/pics/x-aa33f76d3c7e829352aa3454c74099cbdf1d88fe",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-046_p1",
-     "keyName": "Yamato (Parallel)"
+     "keyName": "Yamato (Parallel)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-046_p1.png"
     },
     {
      "no": "EB05-047",
      "name": "Ripley",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-047.png",
+     "img": "https://files.martytcg.com/pics/x-9b579cb495220ed9ed159670d2f9f49bbab8e0e4",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-047",
-     "keyName": "Ripley"
+     "keyName": "Ripley",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-047.png"
     },
     {
      "no": "EB05-048",
      "name": "Hedgehog Stinger",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-048.png",
+     "img": "https://files.martytcg.com/pics/x-eece96053b41ee1edd1c3a2d04aede0d0cf822d3",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-048",
-     "keyName": "Hedgehog Stinger"
+     "keyName": "Hedgehog Stinger",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-048.png"
     },
     {
      "no": "EB05-049",
      "name": "Special Hollow",
      "ra": "C",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-049.png",
+     "img": "https://files.martytcg.com/pics/x-094241a2e85bd93d8c1d393457a7d9fff9c25ebb",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-049",
-     "keyName": "Special Hollow"
+     "keyName": "Special Hollow",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-049.png"
     },
     {
      "no": "EB05-050",
      "name": "Atlas",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-050.png",
+     "img": "https://files.martytcg.com/pics/x-25839e18912759a1d9ea0bec8d122d1b48bc9a40",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-050",
-     "keyName": "Atlas"
+     "keyName": "Atlas",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-050.png"
     },
     {
      "no": "EB05-051",
      "name": "Ahiru",
      "ra": "C",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-051.png",
+     "img": "https://files.martytcg.com/pics/x-6c7cf1d4d1e7039e8dca7eedb3d5be1029d587fd",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-051",
-     "keyName": "Ahiru"
+     "keyName": "Ahiru",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-051.png"
     },
     {
      "no": "EB05-052",
      "name": "Gloriosa",
      "ra": "SR",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-052.png",
+     "img": "https://files.martytcg.com/pics/x-4c6236f4db671cef87622538ce50214f6856f1f0",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-052",
-     "keyName": "Gloriosa"
+     "keyName": "Gloriosa",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-052.png"
     },
     {
      "no": "EB05-052",
      "name": "Gloriosa (Parallel)",
      "ra": "SR",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-052_p1.png",
+     "img": "https://files.martytcg.com/pics/x-556ff997fc25c44b8dbb9a495bf2cbad0d7db66b",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-052_p1",
-     "keyName": "Gloriosa (Parallel)"
+     "keyName": "Gloriosa (Parallel)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-052_p1.png"
     },
     {
      "no": "EB05-053",
      "name": "Charlotte Praline",
      "ra": "C",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-053.png",
+     "img": "https://files.martytcg.com/pics/x-ff3b0c5c16b63fe7b1726378909a18d7faaf838c",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-053",
-     "keyName": "Charlotte Praline"
+     "keyName": "Charlotte Praline",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-053.png"
     },
     {
      "no": "EB05-054",
      "name": "Charlotte Brulee",
      "ra": "C",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-054.png",
+     "img": "https://files.martytcg.com/pics/x-dd7f29599a400ad7c6a397ff156849226b4d6a12",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-054",
-     "keyName": "Charlotte Brulee"
+     "keyName": "Charlotte Brulee",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-054.png"
     },
     {
      "no": "EB05-055",
      "name": "Nami",
      "ra": "SR",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-055.png",
+     "img": "https://files.martytcg.com/pics/x-e670e67e39227b074ac73f432bf992a820f3db8e",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-055",
-     "keyName": "Nami"
+     "keyName": "Nami",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-055.png"
     },
     {
      "no": "EB05-055",
      "name": "Nami (Parallel)",
      "ra": "SR",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-055_p1.png",
+     "img": "https://files.martytcg.com/pics/x-0125d4cb368330a1094ff0a7778945359eca507a",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-055_p1",
-     "keyName": "Nami (Parallel)"
+     "keyName": "Nami (Parallel)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-055_p1.png"
     },
     {
      "no": "EB05-055",
      "name": "Nami (Parallel 2)",
      "ra": "SR",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-055_p2.png",
+     "img": "https://files.martytcg.com/pics/x-fb63e844e1ee6dc552f4ea937a7f69158a59142c",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-055_p2",
-     "keyName": "Nami (Parallel 2)"
+     "keyName": "Nami (Parallel 2)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-055_p2.png"
     },
     {
      "no": "EB05-055",
      "name": "Nami (Parallel 3)",
      "ra": "SR",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-055_p3.png",
+     "img": "https://files.martytcg.com/pics/x-cd42669b3db7e27a1eb4855166bc9b7c6abc9c22",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-055_p3",
-     "keyName": "Nami (Parallel 3)"
+     "keyName": "Nami (Parallel 3)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-055_p3.png"
     },
     {
      "no": "EB05-056",
      "name": "Nico Olvia",
      "ra": "C",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-056.png",
+     "img": "https://files.martytcg.com/pics/x-6b8cc6e69665e55d2baa05750888d2c729909160",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-056",
-     "keyName": "Nico Olvia"
+     "keyName": "Nico Olvia",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-056.png"
     },
     {
      "no": "EB05-057",
      "name": "Nojiko",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-057.png",
+     "img": "https://files.martytcg.com/pics/x-7f37694570010ce7e9b99989235857f1aec4841e",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-057",
-     "keyName": "Nojiko"
+     "keyName": "Nojiko",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-057.png"
     },
     {
      "no": "EB05-057",
      "name": "Nojiko (Parallel)",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-057_p1.png",
+     "img": "https://files.martytcg.com/pics/x-14a0f2637cbb7a6dca78bbe361fea85d7c4ca416",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-057_p1",
-     "keyName": "Nojiko (Parallel)"
+     "keyName": "Nojiko (Parallel)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-057_p1.png"
     },
     {
      "no": "EB05-058",
      "name": "Bell-mere",
      "ra": "C",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-058.png",
+     "img": "https://files.martytcg.com/pics/x-aaaca5e37c6cb0ca5001d195a34ba99bfcbde60a",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-058",
-     "keyName": "Bell-mere"
+     "keyName": "Bell-mere",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-058.png"
     },
     {
      "no": "EB05-059",
      "name": "Charlotte Pudding!!",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-059.png",
+     "img": "https://files.martytcg.com/pics/x-092e4070bd9239eb37d72df099ddecead2044b3f",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-059",
-     "keyName": "Charlotte Pudding!!"
+     "keyName": "Charlotte Pudding!!",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-059.png"
     },
     {
      "no": "EB05-060",
      "name": "Take Care of Lilith!!!",
      "ra": "C",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-060.png",
+     "img": "https://files.martytcg.com/pics/x-7737a2858c3848b3f76ab2fd0c99025f4d32a8e3",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-060",
-     "keyName": "Take Care of Lilith!!!"
+     "keyName": "Take Care of Lilith!!!",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-060.png"
     },
     {
      "no": "EB05-061",
      "name": "Nami",
      "ra": "SEC",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-061.png",
+     "img": "https://files.martytcg.com/pics/x-1fcbaf058b2e1271d2dae7297a041934e864735f",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-061",
-     "keyName": "Nami"
+     "keyName": "Nami",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-061.png"
     },
     {
      "no": "EB05-061",
      "name": "Nami (Parallel)",
      "ra": "SEC",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-061_p1.png",
+     "img": "https://files.martytcg.com/pics/x-9bcc41a18d981e907c47e9d28e5a1be974afe4fc",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-061_p1",
-     "keyName": "Nami (Parallel)"
+     "keyName": "Nami (Parallel)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-061_p1.png"
     },
     {
      "no": "OP11-022",
      "name": "Shirahoshi (Parallel)",
      "ra": "L",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP11-022_p2.png",
+     "img": "https://files.martytcg.com/pics/x-6ace8c61673fd1e2f4f199ea6fe43d919cd0ac6a",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card OP11-022_p2",
-     "keyName": "Shirahoshi (Parallel)"
+     "keyName": "Shirahoshi (Parallel)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/OP11-022_p2.png"
     },
     {
      "no": "OP11-041",
      "name": "Nami (Parallel)",
      "ra": "L",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP11-041_p2.png",
+     "img": "https://files.martytcg.com/pics/x-594f2420bc49dd7bf3f1825a73aaacddf94fee94",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card OP11-041_p2",
-     "keyName": "Nami (Parallel)"
+     "keyName": "Nami (Parallel)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/OP11-041_p2.png"
     },
     {
      "no": "OP13-100",
      "name": "Jewelry Bonney (Parallel)",
      "ra": "L",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP13-100_p2.png",
+     "img": "https://files.martytcg.com/pics/x-a167dc2b3093d979b73e6171b0ca4d32dbeb6191",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card OP13-100_p2",
-     "keyName": "Jewelry Bonney (Parallel)"
+     "keyName": "Jewelry Bonney (Parallel)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/OP13-100_p2.png"
     },
     {
      "no": "OP14-041",
      "name": "Boa Hancock (Parallel)",
      "ra": "L",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP14-041_p2.png",
+     "img": "https://files.martytcg.com/pics/x-e791832497d8d4e18abba9f2f90517d48b612f03",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card OP14-041_p2",
-     "keyName": "Boa Hancock (Parallel)"
+     "keyName": "Boa Hancock (Parallel)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/OP14-041_p2.png"
     },
     {
      "no": "OP15-039",
      "name": "Rebecca (Parallel)",
      "ra": "L",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP15-039_p3.png",
+     "img": "https://files.martytcg.com/pics/x-28351f99219bb96be8b02ecdd0979f87fdc50177",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card OP15-039_p3",
-     "keyName": "Rebecca (Parallel)"
+     "keyName": "Rebecca (Parallel)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/OP15-039_p3.png"
     },
     {
      "no": "EB05-006",
      "name": "Miss Buckingham Stussy (SP)",
      "ra": "SP",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-006_p2.png",
+     "img": "https://files.martytcg.com/pics/x-172ba1403a38b532c6eaa81e200d00c6e460f5a8",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-006_p2",
-     "keyName": "Miss Buckingham Stussy (SP)"
+     "keyName": "Miss Buckingham Stussy (SP)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-006_p2.png"
     },
     {
      "no": "EB05-016",
      "name": "Nico Robin (SP)",
      "ra": "SP",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-016_p2.png",
+     "img": "https://files.martytcg.com/pics/x-7ec510ada4ecf8aba0f13b3d42dc61fc895ace5e",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-016_p2",
-     "keyName": "Nico Robin (SP)"
+     "keyName": "Nico Robin (SP)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-016_p2.png"
     },
     {
      "no": "EB05-031",
      "name": "Vinsmoke Reiju (SP)",
      "ra": "SP",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-031_p1.png",
+     "img": "https://files.martytcg.com/pics/x-f0bc982f055780b442afd40ed206cc67b1eea0d0",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card EB05-031_p1",
-     "keyName": "Vinsmoke Reiju (SP)"
+     "keyName": "Vinsmoke Reiju (SP)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB05-031_p1.png"
     },
     {
      "no": "OP01-016",
      "name": "Nami (SP)",
      "ra": "SP",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-016_p9.png",
+     "img": "https://files.martytcg.com/pics/x-fb49699db69b26af3e1b4478faeb67aaa15ccb52",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card OP01-016_p9",
-     "keyName": "Nami (SP)"
+     "keyName": "Nami (SP)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-016_p9.png"
     },
     {
      "no": "OP14-033",
      "name": "Perona (SP)",
      "ra": "SP",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP14-033_p3.png",
+     "img": "https://files.martytcg.com/pics/x-17f12aa3703ed64be50ee6b84eac0290c3c42377",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card OP14-033_p3",
-     "keyName": "Perona (SP)"
+     "keyName": "Perona (SP)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/OP14-033_p3.png"
     },
     {
      "no": "OP17-081",
      "name": "Gerd (SP)",
      "ra": "SP",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP17-081_p1.png",
+     "img": "https://files.martytcg.com/pics/x-e027805922fb3368f2ff109c51dc41abecb9501b",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card OP17-081_p1",
-     "keyName": "Gerd (SP)"
+     "keyName": "Gerd (SP)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/OP17-081_p1.png"
     },
     {
      "no": "OP17-109",
      "name": "Charlotte Pudding (SP)",
      "ra": "SP",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP17-109_p1.png",
+     "img": "https://files.martytcg.com/pics/x-78f81f6173ee77faaa50f4a2b955000975b1c711",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card OP17-109_p1",
-     "keyName": "Charlotte Pudding (SP)"
+     "keyName": "Charlotte Pudding (SP)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/OP17-109_p1.png"
     },
     {
      "no": "ST17-004",
      "name": "Boa Hancock (SP)",
      "ra": "SP",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/ST17-004_p3.png",
+     "img": "https://files.martytcg.com/pics/x-b6e672c0a0c2c578b0a1e11e78e7320212cbf739",
      "set": "Japanese EB-05 Heroines Edition Vol. 2",
      "tag": "",
      "src": "onepiece-cardgame.com cardlist, series 550205 (EB-05), card ST17-004_p3",
-     "keyName": "Boa Hancock (SP)"
+     "keyName": "Boa Hancock (SP)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/ST17-004_p3.png"
     }
    ],
    "q": "One Piece Heroines Precious Box",
@@ -2030,7 +2148,8 @@
      "ドン",
      "スリーブ"
     ]
-   }
+   },
+   "imageSrc": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/09/30/PcitEZAiKxxK3V1K/img_item01.webp"
   },
   {
    "game": "onepiece",
@@ -2038,60 +2157,67 @@
    "set": "Japanese Exclusives",
    "year": "2026",
    "aka": "プレミアムカードコレクション 6 assort vol.2 BANDAI CARD GAMES Fest 26-27",
-   "image": "https://media.karousell.com/media/photos/products/2026/12/1/one_piece_premium_card_collect_1796108266_d66a6cde_progressive.jpg",
+   "image": "https://files.martytcg.com/pics/x-33b8168a164fd99eb667131d5afa649ebdd7e3cd",
    "ebay": true,
    "cards": [
     {
      "no": "EB03-052",
      "name": "Shirahoshi",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/asia-en/product/2026/09/02/I9COa7UEL5P7ixk0/img_EB03-052.webp",
+     "img": "https://files.martytcg.com/pics/x-45da7709f52cc86726e9b1be448be90fc3882eeb",
      "src": "onepiece-cardgame.com/products/collection-6assort-vol2.html",
-     "keyName": "Shirahoshi"
+     "keyName": "Shirahoshi",
+     "imgSrc": "https://www.onepiece-cardgame.com/onepiececg/bccard/asia-en/product/2026/09/02/I9COa7UEL5P7ixk0/img_EB03-052.webp"
     },
     {
      "no": "EB04-032",
      "name": "Queen",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/asia-en/product/2026/09/02/tNM4PmRMiVAWK9uw/img_EB04-032.webp",
+     "img": "https://files.martytcg.com/pics/x-36d99043d699e442630d3a573b85184634a07e45",
      "src": "onepiece-cardgame.com/products/collection-6assort-vol2.html",
-     "keyName": "Queen"
+     "keyName": "Queen",
+     "imgSrc": "https://www.onepiece-cardgame.com/onepiececg/bccard/asia-en/product/2026/09/02/tNM4PmRMiVAWK9uw/img_EB04-032.webp"
     },
     {
      "no": "OP13-027",
      "name": "Sanji",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/asia-en/product/2026/09/02/XXrOzCqaejIWki4u/img_OP13-027.webp",
+     "img": "https://files.martytcg.com/pics/x-f59245b04dafa33a65b9da5740e716f237a1c08d",
      "src": "onepiece-cardgame.com/products/collection-6assort-vol2.html",
-     "keyName": "Sanji"
+     "keyName": "Sanji",
+     "imgSrc": "https://www.onepiece-cardgame.com/onepiececg/bccard/asia-en/product/2026/09/02/XXrOzCqaejIWki4u/img_OP13-027.webp"
     },
     {
      "no": "OP15-020",
      "name": "Fire Fist",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/asia-en/product/2026/09/02/tGsLuxZbeVOtat1R/img_OP15-020.webp",
+     "img": "https://files.martytcg.com/pics/x-e5e5178cc7c49a11607454f180b25ec06c0e10e3",
      "src": "onepiece-cardgame.com/products/collection-6assort-vol2.html",
-     "keyName": "Fire Fist"
+     "keyName": "Fire Fist",
+     "imgSrc": "https://www.onepiece-cardgame.com/onepiececg/bccard/asia-en/product/2026/09/02/tGsLuxZbeVOtat1R/img_OP15-020.webp"
     },
     {
      "no": "OP16-095",
      "name": "Monkey.D.Luffy",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/asia-en/product/2026/09/02/SBWqgNbxQ9cFsJMT/img_OP16-095.webp",
+     "img": "https://files.martytcg.com/pics/x-a5580e26dea2dd796539d0f2e3b839bdddfd472a",
      "src": "onepiece-cardgame.com/products/collection-6assort-vol2.html",
-     "keyName": "Monkey.D.Luffy"
+     "keyName": "Monkey.D.Luffy",
+     "imgSrc": "https://www.onepiece-cardgame.com/onepiececg/bccard/asia-en/product/2026/09/02/SBWqgNbxQ9cFsJMT/img_OP16-095.webp"
     },
     {
      "no": "ST22-015",
      "name": "I Am Whitebeard!!",
      "ra": "C",
-     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/asia-en/product/2026/09/02/UMxsG1wJPiN73kNQ/img_ST22-015.webp",
+     "img": "https://files.martytcg.com/pics/x-b4894768733f8ff2f072ee85576ecb58cebd4ae9",
      "src": "onepiece-cardgame.com/products/collection-6assort-vol2.html",
-     "keyName": "I Am Whitebeard!!"
+     "keyName": "I Am Whitebeard!!",
+     "imgSrc": "https://www.onepiece-cardgame.com/onepiececg/bccard/asia-en/product/2026/09/02/UMxsG1wJPiN73kNQ/img_ST22-015.webp"
     }
    ],
    "id": "onepiece|japanese exclusives|premium card collection 6 assort vol 2",
-   "keyName": "Premium Card Collection -6 assort vol.2-"
+   "keyName": "Premium Card Collection -6 assort vol.2-",
+   "imageSrc": "https://media.karousell.com/media/photos/products/2026/12/1/one_piece_premium_card_collect_1796108266_d66a6cde_progressive.jpg"
   },
   {
    "game": "onepiece",
@@ -2099,7 +2225,7 @@
    "set": "Japanese Exclusives",
    "year": "2026",
    "aka": "オフィシャルプレイマット&カードセット ルフィ&ボニー BANDAI CARD GAMES Fest 26-27",
-   "image": "https://media.karousell.com/media/photos/products/2026/12/6/one_piece_card_game_playmat__c_1796546907_c04fb5cc_progressive.jpg",
+   "image": "https://files.martytcg.com/pics/x-7cfe1d29817eba1d36d2607cb3b919822213ca21",
    "ebay": true,
    "cards": [
     {
@@ -2107,14 +2233,16 @@
      "name": "Jewelry Bonney",
      "ja": "ジュエリー・ボニー",
      "ra": "L",
-     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/asia-en/product/2026/09/02/SJLthVZbpZvTzwCC/img_item03.webp",
+     "img": "https://files.martytcg.com/pics/x-a89c1c71a71fa02847f83e99f45bb881e8ef1b6c",
      "src": "onepiece-cardgame.com/products/playmat_liffy-bonney.html",
-     "keyName": "Jewelry Bonney"
+     "keyName": "Jewelry Bonney",
+     "imgSrc": "https://www.onepiece-cardgame.com/onepiececg/bccard/asia-en/product/2026/09/02/SJLthVZbpZvTzwCC/img_item03.webp"
     }
    ],
    "id": "onepiece|japanese exclusives|official playmat card set luffy bonney",
    "keyName": "Official Playmat & Card Set -Luffy & Bonney-",
-   "yearSource": "Bandai Jakarta product page and event 10-11 Oct 2026 (Japanese-language set sold overseas); Japan distribution 2027"
+   "yearSource": "Bandai Jakarta product page and event 10-11 Oct 2026 (Japanese-language set sold overseas); Japan distribution 2027",
+   "imageSrc": "https://media.karousell.com/media/photos/products/2026/12/6/one_piece_card_game_playmat__c_1796546907_c04fb5cc_progressive.jpg"
   },
   {
    "game": "onepiece",
@@ -2130,9 +2258,10 @@
      "name": "Portgas.D.Ace",
      "ja": "ポートガス・Ｄ・エース",
      "ra": "L",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP16-001_p2.png",
+     "img": "https://files.martytcg.com/pics/x-efc640342f96a079d8470fc5bc8121240b55151a",
      "src": "onepiece-cardgame.com card list",
-     "keyName": "Portgas.D.Ace"
+     "keyName": "Portgas.D.Ace",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/OP16-001_p2.png"
     }
    ],
    "id": "onepiece|japanese exclusives|official playmat card set flame flame fruit battle edition",
@@ -2160,27 +2289,30 @@
      "name": "Edward.Newgate",
      "ja": "エドワード・ニューゲート",
      "ra": "P",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/P-152_p1.png",
+     "img": "https://files.martytcg.com/pics/x-261cb78c3ed439be6df32a1165fa135d15585c8c",
      "src": "onepiece-cardgame.com card list",
-     "keyName": "Edward.Newgate"
+     "keyName": "Edward.Newgate",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/P-152_p1.png"
     },
     {
      "no": "P-153",
      "name": "Portgas.D.Ace",
      "ja": "ポートガス・D・エース",
      "ra": "P",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/P-153_p1.png",
+     "img": "https://files.martytcg.com/pics/x-0151acf696bb35b2bdf0162e369ce05dd272d5dd",
      "src": "onepiece-cardgame.com card list",
-     "keyName": "Portgas.D.Ace"
+     "keyName": "Portgas.D.Ace",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/P-153_p1.png"
     },
     {
      "no": "P-154",
      "name": "Monkey.D.Luffy",
      "ja": "モンキー・D・ルフィ",
      "ra": "P",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/P-154_p1.png",
+     "img": "https://files.martytcg.com/pics/x-427a8d2de74d8316a227af6592b55a0c4141a9c2",
      "src": "onepiece-cardgame.com card list",
-     "keyName": "Monkey.D.Luffy"
+     "keyName": "Monkey.D.Luffy",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/P-154_p1.png"
     }
    ],
    "id": "onepiece|japanese exclusives|premium card collection flame flame fruit battle edition",
@@ -2211,97 +2343,109 @@
      "no": "OP15-023",
      "name": "Arlong",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/uMG0pYEjpu1nLcoA/img_OP15-023.webp",
+     "img": "https://files.martytcg.com/pics/x-787f74c8ccd73205e0595aa3365879fe323a4474",
      "src": "onepiece-cardgame.com/products/card_collection_007.html",
-     "keyName": "Arlong"
+     "keyName": "Arlong",
+     "imgSrc": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/uMG0pYEjpu1nLcoA/img_OP15-023.webp"
     },
     {
      "no": "OP15-040",
      "name": "Viola",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/OWjAwwf6gkmhJpON/img_OP15-040.webp",
+     "img": "https://files.martytcg.com/pics/x-dd30e52ad2acf98399a595fdfd39004be1775172",
      "src": "onepiece-cardgame.com/products/card_collection_007.html",
-     "keyName": "Viola"
+     "keyName": "Viola",
+     "imgSrc": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/OWjAwwf6gkmhJpON/img_OP15-040.webp"
     },
     {
      "no": "OP15-067",
      "name": "Shura",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/lxh3Wb6QWjb8Svez/img_OP15-067.webp",
+     "img": "https://files.martytcg.com/pics/x-48703bf515c6d32fe35462d35f12fbdd007961d4",
      "src": "onepiece-cardgame.com/products/card_collection_007.html",
-     "keyName": "Shura"
+     "keyName": "Shura",
+     "imgSrc": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/lxh3Wb6QWjb8Svez/img_OP15-067.webp"
     },
     {
      "no": "OP15-076",
      "name": "Lightning Beast Kiten",
      "ra": "UC",
-     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/fFqrlSO1zFrtjLXz/img_OP15-076.webp",
+     "img": "https://files.martytcg.com/pics/x-ce41656255df3ffe80682d6b49fa17257bd3c76e",
      "src": "onepiece-cardgame.com/products/card_collection_007.html",
-     "keyName": "Lightning Beast Kiten"
+     "keyName": "Lightning Beast Kiten",
+     "imgSrc": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/fFqrlSO1zFrtjLXz/img_OP15-076.webp"
     },
     {
      "no": "OP16-011",
      "name": "Vista",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/euFqESPAKnjtLPpe/img_OP16-011.webp",
+     "img": "https://files.martytcg.com/pics/x-c8dc963e7db58af67fb85a8d61d960eaf73a9d7a",
      "src": "onepiece-cardgame.com/products/card_collection_007.html",
-     "keyName": "Vista"
+     "keyName": "Vista",
+     "imgSrc": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/euFqESPAKnjtLPpe/img_OP16-011.webp"
     },
     {
      "no": "OP16-027",
      "name": "Jinbe",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/IcZqGGkfM3HKvUVg/img_OP16-027.webp",
+     "img": "https://files.martytcg.com/pics/x-a949f92d021d56edc7ea3db18dc6cdeb352c0290",
      "src": "onepiece-cardgame.com/products/card_collection_007.html",
-     "keyName": "Jinbe"
+     "keyName": "Jinbe",
+     "imgSrc": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/IcZqGGkfM3HKvUVg/img_OP16-027.webp"
     },
     {
      "no": "OP16-054",
      "name": "Mr.1 (Daz.Bonez)",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/Cs0LgWuL1JvnSxfT/img_OP16-054.webp",
+     "img": "https://files.martytcg.com/pics/x-23a29555ac72169cd295c76506aedacd832b007f",
      "src": "onepiece-cardgame.com/products/card_collection_007.html",
-     "keyName": "Mr.1 (Daz.Bonez)"
+     "keyName": "Mr.1 (Daz.Bonez)",
+     "imgSrc": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/Cs0LgWuL1JvnSxfT/img_OP16-054.webp"
     },
     {
      "no": "OP16-091",
      "name": "Nami",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/VobqM1585Up1zpiQ/img_OP16-091.webp",
+     "img": "https://files.martytcg.com/pics/x-416c71f21646695cf19e34094e854a0b12eba1bc",
      "src": "onepiece-cardgame.com/products/card_collection_007.html",
-     "keyName": "Nami"
+     "keyName": "Nami",
+     "imgSrc": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/VobqM1585Up1zpiQ/img_OP16-091.webp"
     },
     {
      "no": "OP16-096",
      "name": "Yamato",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/Uht3WjlXuQ0TyIwG/img_OP16-096.webp",
+     "img": "https://files.martytcg.com/pics/x-6f010239b810290198b6c112388619fe89bea691",
      "src": "onepiece-cardgame.com/products/card_collection_007.html",
-     "keyName": "Yamato"
+     "keyName": "Yamato",
+     "imgSrc": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/Uht3WjlXuQ0TyIwG/img_OP16-096.webp"
     },
     {
      "no": "OP16-110",
      "name": "Vasco Shot",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/AcwbEqiLqRoXTU3u/img_OP16-110.webp",
+     "img": "https://files.martytcg.com/pics/x-369546f9dde7b93f7e150299330259f2547fe98c",
      "src": "onepiece-cardgame.com/products/card_collection_007.html",
-     "keyName": "Vasco Shot"
+     "keyName": "Vasco Shot",
+     "imgSrc": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/products/2026/06/18/AcwbEqiLqRoXTU3u/img_OP16-110.webp"
     },
     {
      "no": "OP17-016",
      "name": "Rakuyo",
      "ra": "UC",
-     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/product/2026/08/17/RWcU3ZJQs4zmcycI/img_OP17-016.webp",
+     "img": "https://files.martytcg.com/pics/x-914cf97fcb1b2bb7beadcb79d935a705f1d26f05",
      "src": "onepiece-cardgame.com/products/card_collection_007.html",
-     "keyName": "Rakuyo"
+     "keyName": "Rakuyo",
+     "imgSrc": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/product/2026/08/17/RWcU3ZJQs4zmcycI/img_OP17-016.webp"
     },
     {
      "no": "OP17-103",
      "name": "Charlotte Katakuri",
      "ra": "UC",
-     "img": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/product/2026/08/17/K75Vlf9qXIVBMP3L/img_OP17-103.webp",
+     "img": "https://files.martytcg.com/pics/x-633c92fa0aa23fcd4d0ead8177086a56093661ea",
      "src": "onepiece-cardgame.com/products/card_collection_007.html",
-     "keyName": "Charlotte Katakuri"
+     "keyName": "Charlotte Katakuri",
+     "imgSrc": "https://www.onepiece-cardgame.com/onepiececg/bccard/jp/product/2026/08/17/K75Vlf9qXIVBMP3L/img_OP17-103.webp"
     }
    ],
    "id": "onepiece|japanese exclusives|premium card collection best selection vol 7",
@@ -2326,88 +2470,98 @@
    "set": "Japanese Exclusives",
    "year": "2026",
    "aka": "プレミアムカードコレクション 熊本県スペシャル Kumamoto Prefecture",
-   "image": "https://media.karousell.com/media/photos/products/2026/2/24/one_piece_card_game_premium_ca_1771972108_37c03cf1.jpg",
+   "image": "https://files.martytcg.com/pics/x-0df8354f03884462d00fce103c71dd37c8207ba1",
    "ebay": true,
    "cards": [
     {
      "no": "DON",
      "name": "DON!! Card (Kumamon & Luffy)",
      "ra": "DON",
-     "img": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_kumamoto-sp/img_item02.webp",
+     "img": "https://files.martytcg.com/pics/x-7323f32920f563510aa9eab02840dd0c4a78a26d",
      "src": "onepiece-cardgame.com/products/other/premium-card_collection_kumamoto-sp.php (ドンカード 10種 各一枚ずつ); name as printed on the card",
-     "keyName": "DON!! Card (Kumamon & Luffy)"
+     "keyName": "DON!! Card (Kumamon & Luffy)",
+     "imgSrc": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_kumamoto-sp/img_item02.webp"
     },
     {
      "no": "DON",
      "name": "DON!! Card (Roronoa Zoro)",
      "ra": "DON",
-     "img": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_kumamoto-sp/img_item03.webp",
+     "img": "https://files.martytcg.com/pics/x-1b2e8782489eefb5924939092bd123e56a7b0902",
      "src": "onepiece-cardgame.com/products/other/premium-card_collection_kumamoto-sp.php (ドンカード 10種 各一枚ずつ); name as printed on the card",
-     "keyName": "DON!! Card (Roronoa Zoro)"
+     "keyName": "DON!! Card (Roronoa Zoro)",
+     "imgSrc": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_kumamoto-sp/img_item03.webp"
     },
     {
      "no": "DON",
      "name": "DON!! Card (Nami)",
      "ra": "DON",
-     "img": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_kumamoto-sp/img_item04.webp",
+     "img": "https://files.martytcg.com/pics/x-6aa9bff3ac41474b4c89a6a09eb1768a5b2615fd",
      "src": "onepiece-cardgame.com/products/other/premium-card_collection_kumamoto-sp.php (ドンカード 10種 各一枚ずつ); name as printed on the card",
-     "keyName": "DON!! Card (Nami)"
+     "keyName": "DON!! Card (Nami)",
+     "imgSrc": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_kumamoto-sp/img_item04.webp"
     },
     {
      "no": "DON",
      "name": "DON!! Card (Usopp)",
      "ra": "DON",
-     "img": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_kumamoto-sp/img_item05.webp",
+     "img": "https://files.martytcg.com/pics/x-7d8f841c00d6f89b0d1b08c1b47a0037b3ca903a",
      "src": "onepiece-cardgame.com/products/other/premium-card_collection_kumamoto-sp.php (ドンカード 10種 各一枚ずつ); name as printed on the card",
-     "keyName": "DON!! Card (Usopp)"
+     "keyName": "DON!! Card (Usopp)",
+     "imgSrc": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_kumamoto-sp/img_item05.webp"
     },
     {
      "no": "DON",
      "name": "DON!! Card (Sanji)",
      "ra": "DON",
-     "img": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_kumamoto-sp/img_item06.webp",
+     "img": "https://files.martytcg.com/pics/x-7077ae801e0554ab68858c93100313f59f5803ca",
      "src": "onepiece-cardgame.com/products/other/premium-card_collection_kumamoto-sp.php (ドンカード 10種 各一枚ずつ); name as printed on the card",
-     "keyName": "DON!! Card (Sanji)"
+     "keyName": "DON!! Card (Sanji)",
+     "imgSrc": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_kumamoto-sp/img_item06.webp"
     },
     {
      "no": "DON",
      "name": "DON!! Card (Tony Tony.Chopper)",
      "ra": "DON",
-     "img": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_kumamoto-sp/img_item07.webp",
+     "img": "https://files.martytcg.com/pics/x-0a0ff0869559d420ef3a781999b226bc6e8ec258",
      "src": "onepiece-cardgame.com/products/other/premium-card_collection_kumamoto-sp.php (ドンカード 10種 各一枚ずつ); name as printed on the card",
-     "keyName": "DON!! Card (Tony Tony.Chopper)"
+     "keyName": "DON!! Card (Tony Tony.Chopper)",
+     "imgSrc": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_kumamoto-sp/img_item07.webp"
     },
     {
      "no": "DON",
      "name": "DON!! Card (Nico Robin)",
      "ra": "DON",
-     "img": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_kumamoto-sp/img_item08.webp",
+     "img": "https://files.martytcg.com/pics/x-5857ba095bb77475c060b96718d96295269ee0fa",
      "src": "onepiece-cardgame.com/products/other/premium-card_collection_kumamoto-sp.php (ドンカード 10種 各一枚ずつ); name as printed on the card",
-     "keyName": "DON!! Card (Nico Robin)"
+     "keyName": "DON!! Card (Nico Robin)",
+     "imgSrc": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_kumamoto-sp/img_item08.webp"
     },
     {
      "no": "DON",
      "name": "DON!! Card (Franky)",
      "ra": "DON",
-     "img": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_kumamoto-sp/img_item09.webp",
+     "img": "https://files.martytcg.com/pics/x-6596fab0655c7d8a8dfd4a38f4fe6a1c40cfdd26",
      "src": "onepiece-cardgame.com/products/other/premium-card_collection_kumamoto-sp.php (ドンカード 10種 各一枚ずつ); name as printed on the card",
-     "keyName": "DON!! Card (Franky)"
+     "keyName": "DON!! Card (Franky)",
+     "imgSrc": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_kumamoto-sp/img_item09.webp"
     },
     {
      "no": "DON",
      "name": "DON!! Card (Brook)",
      "ra": "DON",
-     "img": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_kumamoto-sp/img_item10.webp",
+     "img": "https://files.martytcg.com/pics/x-9cd4ca59955fea7f79d9b21628ecc47f8adaf9f5",
      "src": "onepiece-cardgame.com/products/other/premium-card_collection_kumamoto-sp.php (ドンカード 10種 各一枚ずつ); name as printed on the card",
-     "keyName": "DON!! Card (Brook)"
+     "keyName": "DON!! Card (Brook)",
+     "imgSrc": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_kumamoto-sp/img_item10.webp"
     },
     {
      "no": "DON",
      "name": "DON!! Card (Jinbe)",
      "ra": "DON",
-     "img": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_kumamoto-sp/img_item11.webp",
+     "img": "https://files.martytcg.com/pics/x-d27410db6a4550ba988cbc696c6c587b76f8b5c9",
      "src": "onepiece-cardgame.com/products/other/premium-card_collection_kumamoto-sp.php (ドンカード 10種 各一枚ずつ); name as printed on the card",
-     "keyName": "DON!! Card (Jinbe)"
+     "keyName": "DON!! Card (Jinbe)",
+     "imgSrc": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_kumamoto-sp/img_item11.webp"
     }
    ],
    "id": "onepiece|japanese exclusives|premium card collection kumamoto special",
@@ -2418,7 +2572,8 @@
     "need": [
      "熊本県スペシャル"
     ]
-   }
+   },
+   "imageSrc": "https://media.karousell.com/media/photos/products/2026/2/24/one_piece_card_game_premium_ca_1771972108_37c03cf1.jpg"
   },
   {
    "game": "onepiece",
@@ -2426,7 +2581,7 @@
    "set": "Japanese Exclusives",
    "year": "2025",
    "aka": "BASE SHOP限定 BASE SHOPリミテッドカードコレクション vol.1 BASE SHOP Limited Card Collection vol.1",
-   "image": "https://www.onepiece-cardgame.com/renewal/images/products/other/cardcollection-baseshop001/img_item01.webp",
+   "image": "https://files.martytcg.com/pics/x-5f5f3d1e756af43155d8f41c4c486617b4f7004c",
    "ebay": true,
    "cards": [
     {
@@ -2434,54 +2589,60 @@
      "name": "Enel",
      "ja": "エネル",
      "ra": "L",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP05-098_p4.png",
+     "img": "https://files.martytcg.com/pics/x-43fb09c58460a952af26c21d2875e3905b2d0607",
      "src": "onepiece-cardgame.com card list",
-     "keyName": "Enel"
+     "keyName": "Enel",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/OP05-098_p4.png"
     },
     {
      "no": "OP06-021",
      "name": "Perona",
      "ja": "ペローナ",
      "ra": "L",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP06-021_p3.png",
+     "img": "https://files.martytcg.com/pics/x-71bf94c97e00b4495d118648bfb50f23149ad21e",
      "src": "onepiece-cardgame.com card list",
-     "keyName": "Perona"
+     "keyName": "Perona",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/OP06-021_p3.png"
     },
     {
      "no": "OP08-001",
      "name": "Tony Tony.Chopper",
      "ja": "トニートニー・チョッパー",
      "ra": "L",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP08-001_p3.png",
+     "img": "https://files.martytcg.com/pics/x-6d3177b1648af73f8f8758e70a1955419d070ce5",
      "src": "onepiece-cardgame.com card list",
-     "keyName": "Tony Tony.Chopper"
+     "keyName": "Tony Tony.Chopper",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/OP08-001_p3.png"
     },
     {
      "no": "OP10-003",
      "name": "Sugar",
      "ja": "シュガー",
      "ra": "L",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP10-003_p2.png",
+     "img": "https://files.martytcg.com/pics/x-a1531551fd48a5b3567bccca31381c9f5e9a3bdd",
      "src": "onepiece-cardgame.com card list",
-     "keyName": "Sugar"
+     "keyName": "Sugar",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/OP10-003_p2.png"
     },
     {
      "no": "OP10-042",
      "name": "Usopp",
      "ja": "ウソップ",
      "ra": "L",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP10-042_p3.png",
+     "img": "https://files.martytcg.com/pics/x-a75d02e72af4200b7cfdbd58931452ec7085989b",
      "src": "onepiece-cardgame.com card list",
-     "keyName": "Usopp"
+     "keyName": "Usopp",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/OP10-042_p3.png"
     },
     {
      "no": "ST21-001",
      "name": "Monkey.D.Luffy",
      "ja": "モンキー・D・ルフィ",
      "ra": "L",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/ST21-001_p2.png",
+     "img": "https://files.martytcg.com/pics/x-e8c529e9e78d7be8ed123e9b173961c5647dcdf2",
      "src": "onepiece-cardgame.com card list",
-     "keyName": "Monkey.D.Luffy"
+     "keyName": "Monkey.D.Luffy",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/ST21-001_p2.png"
     }
    ],
    "id": "onepiece|japanese exclusives|base shop limited card collection vol 1",
@@ -2496,7 +2657,8 @@
     "not": [
      "vol.2"
     ]
-   }
+   },
+   "imageSrc": "https://www.onepiece-cardgame.com/renewal/images/products/other/cardcollection-baseshop001/img_item01.webp"
   },
   {
    "game": "onepiece",
@@ -2504,7 +2666,7 @@
    "set": "Japanese Exclusives",
    "year": "2026",
    "aka": "イベント会場限定 オフィシャルプレイマット&カードセット Whole Cake Island Arc",
-   "image": "https://i.ebayimg.com/images/g/p1EAAeSwdk9q1Xtd/s-l1600.webp",
+   "image": "https://files.martytcg.com/pics/x-56036d7ec081efff2265411132e71c45d7b21fe5",
    "ebay": true,
    "cards": [
     {
@@ -2530,7 +2692,8 @@
       "whole cake"
      ]
     ]
-   }
+   },
+   "imageSrc": "https://i.ebayimg.com/images/g/p1EAAeSwdk9q1Xtd/s-l1600.webp"
   },
   {
    "game": "onepiece",
@@ -2538,7 +2701,7 @@
    "set": "Japanese Exclusives",
    "year": "2025",
    "aka": "プレミアムバンダイ プレミアムカードコレクション ONE PIECE DAY'25 One Piece Day 2025 Premium Card Collection -ONE PIECE DAY'25-",
-   "image": "https://i.ebayimg.com/images/g/n2UAAeSwh7Ro9oSj/s-l1600.webp",
+   "image": "https://files.martytcg.com/pics/x-8909cd6fa1545d44904aa32b290a1944a6956ab6",
    "ebay": true,
    "cards": [
     {
@@ -2546,17 +2709,19 @@
      "name": "Monkey.D.Luffy",
      "ja": "モンキー・D・ルフィ",
      "ra": "P",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/P-110.png",
+     "img": "https://files.martytcg.com/pics/x-839e0f1e80da019937f6b7357f1380ddf2db259e",
      "src": "onepiece-cardgame.com card list",
-     "keyName": "Monkey.D.Luffy"
+     "keyName": "Monkey.D.Luffy",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/P-110.png"
     },
     {
      "no": "DON",
      "name": "DON!! Card (ONE PIECE DAY'25)",
      "ra": "DON",
-     "img": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_op-day25/img_item04.webp",
+     "img": "https://files.martytcg.com/pics/x-c9a1a12f453d10dd341a0668868bc9b969a981c4",
      "src": "onepiece-cardgame.com/products/other/premium-card_collection_op-day25.php",
-     "keyName": "DON!! Card (ONE PIECE DAY'25)"
+     "keyName": "DON!! Card (ONE PIECE DAY'25)",
+     "imgSrc": "https://www.onepiece-cardgame.com/renewal/images/products/other/premium-card_collection_op-day25/img_item04.webp"
     }
    ],
    "id": "onepiece|japanese exclusives|premium card collection one piece day 25",
@@ -2580,7 +2745,8 @@
      "day 24",
      "film"
     ]
-   }
+   },
+   "imageSrc": "https://i.ebayimg.com/images/g/n2UAAeSwh7Ro9oSj/s-l1600.webp"
   },
   {
    "game": "onepiece",
@@ -2588,7 +2754,7 @@
    "set": "Japanese Exclusives",
    "year": "2025",
    "aka": "プレミアムバンダイ プレミアムカードコレクション ONE PIECE DAY'24 One Piece Day 2024 Premium Card Collection -ONE PIECE DAY'24-",
-   "image": "https://assets.catawiki.nl/assets/2025/2/7/c/d/6/cd6fdfeb-b1a3-4a6e-b847-0316ade2eddd.jpg",
+   "image": "https://files.martytcg.com/pics/x-c0b54303f605e3d6adb95b86f35b0c613bb1a918",
    "ebay": true,
    "cards": [
     {
@@ -2596,17 +2762,19 @@
      "name": "Monkey.D.Luffy",
      "ja": "モンキー・D・ルフィ",
      "ra": "SR",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP07-109_p2.png",
+     "img": "https://files.martytcg.com/pics/x-a223d2b6110d4a9222802e293d1e61aef5610139",
      "src": "onepiece-cardgame.com card list",
-     "keyName": "Monkey.D.Luffy"
+     "keyName": "Monkey.D.Luffy",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/OP07-109_p2.png"
     },
     {
      "no": "DON",
      "name": "DON!! Card (ONE PIECE DAY'24)",
      "ra": "DON",
-     "img": "https://www.onepiece-cardgame.com/images/products/other/premium-card_collection_op-day24/02.png",
+     "img": "https://files.martytcg.com/pics/x-5fe236fdb31577809dd11a43e70eca94d78c4e79",
      "src": "onepiece-cardgame.com/products/other/premium-card_collection_op-day24.php (カード：全2種)",
-     "keyName": "DON!! Card (ONE PIECE DAY'24)"
+     "keyName": "DON!! Card (ONE PIECE DAY'24)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/products/other/premium-card_collection_op-day24/02.png"
     }
    ],
    "id": "onepiece|japanese exclusives|premium card collection one piece day 24",
@@ -2629,7 +2797,8 @@
      "day25",
      "day 25"
     ]
-   }
+   },
+   "imageSrc": "https://assets.catawiki.nl/assets/2025/2/7/c/d/6/cd6fdfeb-b1a3-4a6e-b847-0316ade2eddd.jpg"
   },
   {
    "game": "onepiece",
@@ -2637,7 +2806,7 @@
    "set": "Japanese Exclusives",
    "year": "2023",
    "aka": "プレミアムバンダイ ONE PIECE カードゲーム 1st ANNIVERSARY SET",
-   "image": "https://i.ebayimg.com/images/g/Wm4AAeSw5VxqeMAx/s-l1600.webp",
+   "image": "https://files.martytcg.com/pics/x-547fb14edb68f2fd460055a958b18f2d0b129a40",
    "ebay": true,
    "cards": [
     {
@@ -2645,27 +2814,30 @@
      "name": "Otama",
      "ja": "お玉",
      "ra": "UC",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-006_p4.png",
+     "img": "https://files.martytcg.com/pics/x-e9ded1e3a98cf7201c2b8cb4dd6be0103300c39a",
      "src": "onepiece-cardgame.com card list",
-     "keyName": "Otama"
+     "keyName": "Otama",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/OP01-006_p4.png"
     },
     {
      "no": "OP02-015",
      "name": "Makino",
      "ja": "マキノ",
      "ra": "UC",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP02-015_p3.png",
+     "img": "https://files.martytcg.com/pics/x-af182a2cd43a88ca877671d9d6cec25f9a94b936",
      "src": "onepiece-cardgame.com card list",
-     "keyName": "Makino"
+     "keyName": "Makino",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/OP02-015_p3.png"
     },
     {
      "no": "OP03-013",
      "name": "Marco",
      "ja": "マルコ",
      "ra": "SR",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP03-013_p3.png",
+     "img": "https://files.martytcg.com/pics/x-63c6245b75d227635f860ce068b9a02c44f0dc04",
      "src": "onepiece-cardgame.com card list",
-     "keyName": "Marco"
+     "keyName": "Marco",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/OP03-013_p3.png"
     }
    ],
    "id": "onepiece|japanese exclusives|one piece japanese version 1st anniversary set",
@@ -2683,7 +2855,8 @@
      "中国",
      "英語"
     ]
-   }
+   },
+   "imageSrc": "https://i.ebayimg.com/images/g/Wm4AAeSw5VxqeMAx/s-l1600.webp"
   },
   {
    "game": "onepiece",
@@ -2691,7 +2864,7 @@
    "set": "Japanese Exclusives",
    "year": "2024",
    "aka": "プレミアムブースター ONE PIECE CARD THE BEST ストレージボックスセット PRB-01 PRB01 Premium Booster ONE PIECE CARD THE BEST Storage Box Set",
-   "image": "https://www.atpress.ne.jp/releases/421074/LL_img_421074_2.jpg",
+   "image": "https://files.martytcg.com/pics/x-eefe7124bc0051ae1a17e592167e4374f68023d8",
    "ebay": true,
    "cards": [
     {
@@ -2699,133 +2872,147 @@
      "name": "Spandine",
      "ja": "スパンダイン",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB01-043_p1.png",
+     "img": "https://files.martytcg.com/pics/x-df01c371d41754130552c24ebbecd5318291aade",
      "src": "onepiece-cardgame.com card list",
-     "keyName": "Spandine"
+     "keyName": "Spandine",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB01-043_p1.png"
     },
     {
      "no": "EB01-043",
      "name": "Spandine (Parallel)",
      "ja": "スパンダイン",
      "ra": "R",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/EB01-043_p2.png",
+     "img": "https://files.martytcg.com/pics/x-8aee1f1e729e0338906ab81b1528cf0551e43b50",
      "src": "onepiece-cardgame.com card list",
      "pv": 1,
-     "keyName": "Spandine (Parallel)"
+     "keyName": "Spandine (Parallel)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/EB01-043_p2.png"
     },
     {
      "no": "OP05-093",
      "name": "Rob Lucci",
      "ja": "ロブ・ルッチ",
      "ra": "SR",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP05-093_p3.png",
+     "img": "https://files.martytcg.com/pics/x-1546778419f3905421b502d62d03e31a288b8d3a",
      "src": "onepiece-cardgame.com card list",
-     "keyName": "Rob Lucci"
+     "keyName": "Rob Lucci",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/OP05-093_p3.png"
     },
     {
      "no": "OP05-093",
      "name": "Rob Lucci (Parallel)",
      "ja": "ロブ・ルッチ",
      "ra": "SR",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP05-093_p4.png",
+     "img": "https://files.martytcg.com/pics/x-d9dfec933588e9803a7b2dcaa494cb32a7b1bf12",
      "src": "onepiece-cardgame.com card list",
      "pv": 1,
-     "keyName": "Rob Lucci (Parallel)"
+     "keyName": "Rob Lucci (Parallel)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/OP05-093_p4.png"
     },
     {
      "no": "OP08-105",
      "name": "Jewelry Bonney",
      "ja": "ジュエリー・ボニー",
      "ra": "SR",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP08-105_p2.png",
+     "img": "https://files.martytcg.com/pics/x-1a3580a802f54146675ddd0454f2abee354ffc3f",
      "src": "onepiece-cardgame.com card list",
-     "keyName": "Jewelry Bonney"
+     "keyName": "Jewelry Bonney",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/OP08-105_p2.png"
     },
     {
      "no": "OP08-105",
      "name": "Jewelry Bonney (Parallel)",
      "ja": "ジュエリー・ボニー",
      "ra": "SR",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP08-105_p3.png",
+     "img": "https://files.martytcg.com/pics/x-fc57b2f6e4966336679212083ba5df12015ad202",
      "src": "onepiece-cardgame.com card list",
      "pv": 1,
-     "keyName": "Jewelry Bonney (Parallel)"
+     "keyName": "Jewelry Bonney (Parallel)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/OP08-105_p3.png"
     },
     {
      "no": "ST01-007",
      "name": "Nami",
      "ja": "ナミ",
      "ra": "C",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/ST01-007_p6.png",
+     "img": "https://files.martytcg.com/pics/x-1c6d2f92d8840f0fa65045e0eb262acc4668e7c5",
      "src": "onepiece-cardgame.com card list",
-     "keyName": "Nami"
+     "keyName": "Nami",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/ST01-007_p6.png"
     },
     {
      "no": "ST01-007",
      "name": "Nami (Parallel)",
      "ja": "ナミ",
      "ra": "C",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/ST01-007_p7.png",
+     "img": "https://files.martytcg.com/pics/x-2426185513b0d5c61ba56b16b468ff8212a247c6",
      "src": "onepiece-cardgame.com card list",
      "pv": 1,
-     "keyName": "Nami (Parallel)"
+     "keyName": "Nami (Parallel)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/ST01-007_p7.png"
     },
     {
      "no": "ST10-013",
      "name": "Eustass\"Captain\"Kid",
      "ja": "ユースタス・キッド",
      "ra": "SR",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/ST10-013_p3.png",
+     "img": "https://files.martytcg.com/pics/x-cd7ee3c8770fdab480f6cae37d17a924e2fc3147",
      "src": "onepiece-cardgame.com card list",
-     "keyName": "Eustass\"Captain\"Kid"
+     "keyName": "Eustass\"Captain\"Kid",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/ST10-013_p3.png"
     },
     {
      "no": "ST10-013",
      "name": "Eustass\"Captain\"Kid (Parallel)",
      "ja": "ユースタス・キッド",
      "ra": "SR",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/ST10-013_p4.png",
+     "img": "https://files.martytcg.com/pics/x-a4baf1af291276b2fc2a03c368df2e53de1a5115",
      "src": "onepiece-cardgame.com card list",
      "pv": 1,
-     "keyName": "Eustass\"Captain\"Kid (Parallel)"
+     "keyName": "Eustass\"Captain\"Kid (Parallel)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/ST10-013_p4.png"
     },
     {
      "no": "ST16-001",
      "name": "Uta",
      "ja": "ウタ",
      "ra": "SR",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/ST16-001_p1.png",
+     "img": "https://files.martytcg.com/pics/x-5cbd1c39f93460e858b46f4ac437dbaa77db11a2",
      "src": "onepiece-cardgame.com card list",
-     "keyName": "Uta"
+     "keyName": "Uta",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/ST16-001_p1.png"
     },
     {
      "no": "ST16-001",
      "name": "Uta (Parallel)",
      "ja": "ウタ",
      "ra": "SR",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/ST16-001_p2.png",
+     "img": "https://files.martytcg.com/pics/x-378c4261a70f62683e43da013d229665b5d20c02",
      "src": "onepiece-cardgame.com card list",
      "pv": 1,
-     "keyName": "Uta (Parallel)"
+     "keyName": "Uta (Parallel)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/ST16-001_p2.png"
     },
     {
      "no": "ST17-004",
      "name": "Boa Hancock",
      "ja": "ボア・ハンコック",
      "ra": "SR",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/ST17-004_p1.png",
+     "img": "https://files.martytcg.com/pics/x-c84ae3823c81438119e780f38bcf6ced403218be",
      "src": "onepiece-cardgame.com card list",
-     "keyName": "Boa Hancock"
+     "keyName": "Boa Hancock",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/ST17-004_p1.png"
     },
     {
      "no": "ST17-004",
      "name": "Boa Hancock (Parallel)",
      "ja": "ボア・ハンコック",
      "ra": "SR",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/ST17-004_p2.png",
+     "img": "https://files.martytcg.com/pics/x-b6b98741ca2156b6732e67ba270b4d49a9ed8757",
      "src": "onepiece-cardgame.com card list",
      "pv": 1,
-     "keyName": "Boa Hancock (Parallel)"
+     "keyName": "Boa Hancock (Parallel)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/ST17-004_p2.png"
     }
    ],
    "imgSrc": "Bandai Spirits press release (atpress.ne.jp/news/421074): the set box as sold",
@@ -2842,7 +3029,8 @@
     "not": [
      "ボーナスパック"
     ]
-   }
+   },
+   "imageSrc": "https://www.atpress.ne.jp/releases/421074/LL_img_421074_2.jpg"
   },
   {
    "game": "onepiece",
@@ -2850,7 +3038,7 @@
    "set": "Japanese Exclusives",
    "year": "2024",
    "aka": "イベント会場限定 チャンピオンシップセット2023 旧四皇",
-   "image": "https://i.ebayimg.com/images/g/7d0AAeSwxxRpfbza/s-l1600.webp",
+   "image": "https://files.martytcg.com/pics/x-a95aa4184e85f7a8795ed781bcfc3685968a6a17",
    "ebay": true,
    "cards": [
     {
@@ -2858,9 +3046,10 @@
      "name": "Edward.Newgate",
      "ja": "エドワード・ニューゲート",
      "ra": "L",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP02-001_p3.png",
+     "img": "https://files.martytcg.com/pics/x-63748aa4dce7e97db0efeafcf078f104dc598b53",
      "src": "onepiece-cardgame.com card list",
-     "keyName": "Edward.Newgate"
+     "keyName": "Edward.Newgate",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/OP02-001_p3.png"
     }
    ],
    "id": "onepiece|japanese exclusives|championship set 2023 former four emperors",
@@ -2877,7 +3066,8 @@
      "エース",
      "ベストセレクション"
     ]
-   }
+   },
+   "imageSrc": "https://i.ebayimg.com/images/g/7d0AAeSwxxRpfbza/s-l1600.webp"
   },
   {
    "game": "onepiece",
@@ -2885,7 +3075,7 @@
    "set": "Japanese Exclusives",
    "year": "2023",
    "aka": "イベント会場限定 チャンピオンシップセット2023 エース サボ ルフィ",
-   "image": "https://i.ebayimg.com/images/g/xvwAAeSwsfJpfsPt/s-l1600.webp",
+   "image": "https://files.martytcg.com/pics/x-ba5b5f41862bfbb50d0f7cb1a3e73323eba163a9",
    "ebay": true,
    "cards": [
     {
@@ -2893,9 +3083,10 @@
      "name": "Portgas.D.Ace",
      "ja": "ポートガス・D・エース",
      "ra": "L",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/OP03-001_p2.png",
+     "img": "https://files.martytcg.com/pics/x-5725d4f49b5d3b5d64f0569b1a40e986d9005aab",
      "src": "onepiece-cardgame.com card list",
-     "keyName": "Portgas.D.Ace"
+     "keyName": "Portgas.D.Ace",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/OP03-001_p2.png"
     }
    ],
    "id": "onepiece|japanese exclusives|championship set 2023 ace sabo luffy",
@@ -2910,7 +3101,8 @@
      "サボ",
      "ルフィ"
     ]
-   }
+   },
+   "imageSrc": "https://i.ebayimg.com/images/g/xvwAAeSwsfJpfsPt/s-l1600.webp"
   },
   {
    "game": "onepiece",
@@ -2918,7 +3110,7 @@
    "set": "Japanese Exclusives",
    "year": "2022",
    "aka": "プレミアムバンダイ チャンピオンシップセット2022 ユースタス・キッド",
-   "image": "https://i.ebayimg.com/images/g/BLQAAOSw5ihmCQQf/s-l1600.webp",
+   "image": "https://files.martytcg.com/pics/x-031ee02670bb4b0a7dc9f86aa650663c5e98fb69",
    "ebay": true,
    "cards": [
     {
@@ -2926,9 +3118,10 @@
      "name": "Eustass\"Captain\"Kid",
      "ja": "ユースタス・キッド",
      "ra": "P",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/P-003_p1.png",
+     "img": "https://files.martytcg.com/pics/x-9c2621369a991bf7c9cd3bdd6b5d8164c3f80eb6",
      "src": "onepiece-cardgame.com card list",
-     "keyName": "Eustass\"Captain\"Kid"
+     "keyName": "Eustass\"Captain\"Kid",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/P-003_p1.png"
     }
    ],
    "id": "onepiece|japanese exclusives|championship set 2022 eustass kid",
@@ -2951,7 +3144,8 @@
      "5種",
      "他"
     ]
-   }
+   },
+   "imageSrc": "https://i.ebayimg.com/images/g/BLQAAOSw5ihmCQQf/s-l1600.webp"
   },
   {
    "game": "onepiece",
@@ -2967,9 +3161,10 @@
      "name": "Trafalgar Law",
      "ja": "トラファルガー・ロー",
      "ra": "C",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/ST03-008_p1.png",
+     "img": "https://files.martytcg.com/pics/x-9945f213094c40f30263353203817d350731cc93",
      "src": "onepiece-cardgame.com card list",
-     "keyName": "Trafalgar Law"
+     "keyName": "Trafalgar Law",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/ST03-008_p1.png"
     }
    ],
    "id": "onepiece|japanese exclusives|championship set 2022 trafalgar law",
@@ -3000,7 +3195,7 @@
    "set": "Japanese Exclusives",
    "year": "2022",
    "aka": "プレミアムバンダイ チャンピオンシップセット2022 シャンクス",
-   "image": "https://i.ebayimg.com/images/g/OWUAAOSwGj9mCClI/s-l1600.webp",
+   "image": "https://files.martytcg.com/pics/x-1116b05ee4f17297696fbd506e685af351f3ee7e",
    "ebay": true,
    "cards": [
     {
@@ -3008,9 +3203,10 @@
      "name": "Trafalgar Law",
      "ja": "トラファルガー・ロー",
      "ra": "C",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/ST03-008_p1.png",
+     "img": "https://files.martytcg.com/pics/x-9945f213094c40f30263353203817d350731cc93",
      "src": "Law card in the Shanks set – Premium Bandai lottery text, quoted by daiz18.com and magi.camp",
-     "keyName": "Trafalgar Law"
+     "keyName": "Trafalgar Law",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/ST03-008_p1.png"
     }
    ],
    "id": "onepiece|japanese exclusives|championship set 2022 shanks",
@@ -3033,7 +3229,8 @@
      "5種",
      "他"
     ]
-   }
+   },
+   "imageSrc": "https://i.ebayimg.com/images/g/OWUAAOSwGj9mCClI/s-l1600.webp"
   },
   {
    "game": "onepiece",
@@ -3041,7 +3238,7 @@
    "set": "Japanese Exclusives",
    "year": "2022",
    "aka": "プレミアムバンダイ チャンピオンシップセット2022 ナミ",
-   "image": "https://i.ebayimg.com/images/g/I34AAeSwajlpyX1x/s-l1600.webp",
+   "image": "https://files.martytcg.com/pics/x-e0fa819b9176d3e1d9a768f7b43d48e4d4ea5568",
    "ebay": true,
    "cards": [
     {
@@ -3049,9 +3246,10 @@
      "name": "Eustass\"Captain\"Kid",
      "ja": "ユースタス・キッド",
      "ra": "P",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/P-003_p1.png",
+     "img": "https://files.martytcg.com/pics/x-9c2621369a991bf7c9cd3bdd6b5d8164c3f80eb6",
      "src": "Kid card in the Nami set – Premium Bandai lottery text, quoted by daiz18.com and magi.camp",
-     "keyName": "Eustass\"Captain\"Kid"
+     "keyName": "Eustass\"Captain\"Kid",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/P-003_p1.png"
     }
    ],
    "id": "onepiece|japanese exclusives|championship set 2022 nami",
@@ -3074,7 +3272,8 @@
      "5種",
      "他"
     ]
-   }
+   },
+   "imageSrc": "https://i.ebayimg.com/images/g/I34AAeSwajlpyX1x/s-l1600.webp"
   },
   {
    "game": "onepiece",
@@ -3082,7 +3281,7 @@
    "set": "Japanese Exclusives",
    "year": "2022",
    "aka": "プレミアムバンダイ チャンピオンシップセット2022 ポートガス・D・エース",
-   "image": "https://i.ebayimg.com/images/g/OYgAAeSwbzRpygSl/s-l1600.webp",
+   "image": "https://files.martytcg.com/pics/x-a6f0103dad76825dd61e5e4f12592cd6739ba900",
    "ebay": true,
    "cards": [
     {
@@ -3090,9 +3289,10 @@
      "name": "Eustass\"Captain\"Kid",
      "ja": "ユースタス・キッド",
      "ra": "P",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/P-003_p1.png",
+     "img": "https://files.martytcg.com/pics/x-9c2621369a991bf7c9cd3bdd6b5d8164c3f80eb6",
      "src": "Kid card in the Ace set – Premium Bandai lottery text, quoted by daiz18.com and magi.camp",
-     "keyName": "Eustass\"Captain\"Kid"
+     "keyName": "Eustass\"Captain\"Kid",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/P-003_p1.png"
     }
    ],
    "id": "onepiece|japanese exclusives|championship set 2022 portgas d ace",
@@ -3115,7 +3315,8 @@
      "5種",
      "他"
     ]
-   }
+   },
+   "imageSrc": "https://i.ebayimg.com/images/g/OYgAAeSwbzRpygSl/s-l1600.webp"
   },
   {
    "game": "onepiece",
@@ -3123,16 +3324,17 @@
    "set": "Japanese Exclusives",
    "year": "2022",
    "aka": "プレミアムバンダイ チャンピオンシップセット2022 ヤマト",
-   "image": "https://i.ebayimg.com/images/g/CVwAAeSwVKxq01AJ/s-l1600.webp",
+   "image": "https://files.martytcg.com/pics/x-a4b77eecf1bb27b27c805ef89ffe5b40bc4b5495",
    "ebay": true,
    "cards": [
     {
      "no": "P-001",
      "name": "Monkey.D.Luffy",
      "ra": "P",
-     "img": "https://www.onepiece-cardgame.com/images/cardlist/card/P-001_p2.png",
+     "img": "https://files.martytcg.com/pics/x-f2355510328ca23d887bf64386a896bcd714745e",
      "src": "onepiece-cardgame.com cardlist (チャンピオンシップセット2022); Premium Bandai text: P-001 parallel art in the Yamato set",
-     "keyName": "Monkey.D.Luffy"
+     "keyName": "Monkey.D.Luffy",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/cardlist/card/P-001_p2.png"
     }
    ],
    "id": "onepiece|japanese exclusives|championship set 2022 yamato",
@@ -3155,7 +3357,8 @@
      "5種",
      "他"
     ]
-   }
+   },
+   "imageSrc": "https://i.ebayimg.com/images/g/CVwAAeSwVKxq01AJ/s-l1600.webp"
   },
   {
    "game": "onepiece",
@@ -3163,88 +3366,98 @@
    "set": "Japanese Exclusives",
    "year": "2022",
    "aka": "プレミアムバンダイ JUMP SHOP限定 麦わらストア限定 ストレージボックス×ドン!!カードセット Storage Box DON Card Set",
-   "image": "https://i.ebayimg.com/images/g/f94AAeSwPIZp~fcx/s-l1600.webp",
+   "image": "https://files.martytcg.com/pics/x-787c8aa282bc277e972f4c59821bf2621f198355",
    "ebay": true,
    "cards": [
     {
      "no": "DON",
      "name": "DON!! Card (Monkey.D.Luffy)",
      "ra": "DON",
-     "img": "https://www.onepiece-cardgame.com/images/products/other/storage001/card_01.png",
+     "img": "https://files.martytcg.com/pics/x-2a9a7a21661f9a35d78d463cd3a03758981b0c1b",
      "src": "onepiece-cardgame.com/products/other/storage001.php (麦わらの一味がモチーフ, 全10種); character by the mark and colour on the card",
-     "keyName": "DON!! Card (Monkey.D.Luffy)"
+     "keyName": "DON!! Card (Monkey.D.Luffy)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/products/other/storage001/card_01.png"
     },
     {
      "no": "DON",
      "name": "DON!! Card (Roronoa Zoro)",
      "ra": "DON",
-     "img": "https://www.onepiece-cardgame.com/images/products/other/storage001/card_02.png",
+     "img": "https://files.martytcg.com/pics/x-4330fd22c1d649adae717f05f311703fd48ced97",
      "src": "onepiece-cardgame.com/products/other/storage001.php (麦わらの一味がモチーフ, 全10種); character by the mark and colour on the card",
-     "keyName": "DON!! Card (Roronoa Zoro)"
+     "keyName": "DON!! Card (Roronoa Zoro)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/products/other/storage001/card_02.png"
     },
     {
      "no": "DON",
      "name": "DON!! Card (Usopp)",
      "ra": "DON",
-     "img": "https://www.onepiece-cardgame.com/images/products/other/storage001/card_03.png",
+     "img": "https://files.martytcg.com/pics/x-eacde3185bf3be2a70cad4995d2176f5c0a213fb",
      "src": "onepiece-cardgame.com/products/other/storage001.php (麦わらの一味がモチーフ, 全10種); character by the mark and colour on the card",
-     "keyName": "DON!! Card (Usopp)"
+     "keyName": "DON!! Card (Usopp)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/products/other/storage001/card_03.png"
     },
     {
      "no": "DON",
      "name": "DON!! Card (Nami)",
      "ra": "DON",
-     "img": "https://www.onepiece-cardgame.com/images/products/other/storage001/card_04.png",
+     "img": "https://files.martytcg.com/pics/x-b18cd38b713f42ac19340abf6f7294b8647e982d",
      "src": "onepiece-cardgame.com/products/other/storage001.php (麦わらの一味がモチーフ, 全10種); character by the mark and colour on the card",
-     "keyName": "DON!! Card (Nami)"
+     "keyName": "DON!! Card (Nami)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/products/other/storage001/card_04.png"
     },
     {
      "no": "DON",
      "name": "DON!! Card (Sanji)",
      "ra": "DON",
-     "img": "https://www.onepiece-cardgame.com/images/products/other/storage001/card_05.png",
+     "img": "https://files.martytcg.com/pics/x-ebd1d65c20ddc5151da92f4a63f557a524fa4ae8",
      "src": "onepiece-cardgame.com/products/other/storage001.php (麦わらの一味がモチーフ, 全10種); character by the mark and colour on the card",
-     "keyName": "DON!! Card (Sanji)"
+     "keyName": "DON!! Card (Sanji)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/products/other/storage001/card_05.png"
     },
     {
      "no": "DON",
      "name": "DON!! Card (Tony Tony.Chopper)",
      "ra": "DON",
-     "img": "https://www.onepiece-cardgame.com/images/products/other/storage001/card_06.png",
+     "img": "https://files.martytcg.com/pics/x-c3dd730c3dcd8674e5cc90deb650a556201d3742",
      "src": "onepiece-cardgame.com/products/other/storage001.php (麦わらの一味がモチーフ, 全10種); character by the mark and colour on the card",
-     "keyName": "DON!! Card (Tony Tony.Chopper)"
+     "keyName": "DON!! Card (Tony Tony.Chopper)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/products/other/storage001/card_06.png"
     },
     {
      "no": "DON",
      "name": "DON!! Card (Nico Robin)",
      "ra": "DON",
-     "img": "https://www.onepiece-cardgame.com/images/products/other/storage001/card_07.png",
+     "img": "https://files.martytcg.com/pics/x-c8bbbef40cd15c6c1f368566e8fccb1357d916eb",
      "src": "onepiece-cardgame.com/products/other/storage001.php (麦わらの一味がモチーフ, 全10種); character by the mark and colour on the card",
-     "keyName": "DON!! Card (Nico Robin)"
+     "keyName": "DON!! Card (Nico Robin)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/products/other/storage001/card_07.png"
     },
     {
      "no": "DON",
      "name": "DON!! Card (Franky)",
      "ra": "DON",
-     "img": "https://www.onepiece-cardgame.com/images/products/other/storage001/card_08.png",
+     "img": "https://files.martytcg.com/pics/x-2fdef1c9b530fc6c7bd0b9ef3d7b100556f2c3f1",
      "src": "onepiece-cardgame.com/products/other/storage001.php (麦わらの一味がモチーフ, 全10種); character by the mark and colour on the card",
-     "keyName": "DON!! Card (Franky)"
+     "keyName": "DON!! Card (Franky)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/products/other/storage001/card_08.png"
     },
     {
      "no": "DON",
      "name": "DON!! Card (Brook)",
      "ra": "DON",
-     "img": "https://www.onepiece-cardgame.com/images/products/other/storage001/card_09.png",
+     "img": "https://files.martytcg.com/pics/x-81c87fc360f78cd98d2c867121111aa61b36d799",
      "src": "onepiece-cardgame.com/products/other/storage001.php (麦わらの一味がモチーフ, 全10種); character by the mark and colour on the card",
-     "keyName": "DON!! Card (Brook)"
+     "keyName": "DON!! Card (Brook)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/products/other/storage001/card_09.png"
     },
     {
      "no": "DON",
      "name": "DON!! Card (Jinbe)",
      "ra": "DON",
-     "img": "https://www.onepiece-cardgame.com/images/products/other/storage001/card_10.png",
+     "img": "https://files.martytcg.com/pics/x-67a515cb1c277382d1e8584b641d03ff1d3175dc",
      "src": "onepiece-cardgame.com/products/other/storage001.php (麦わらの一味がモチーフ, 全10種); character by the mark and colour on the card",
-     "keyName": "DON!! Card (Jinbe)"
+     "keyName": "DON!! Card (Jinbe)",
+     "imgSrc": "https://www.onepiece-cardgame.com/images/products/other/storage001/card_10.png"
     }
    ],
    "id": "onepiece|japanese exclusives|storage box don card set",
@@ -3257,7 +3470,8 @@
      "ドン",
      "カードセット"
     ]
-   }
+   },
+   "imageSrc": "https://i.ebayimg.com/images/g/f94AAeSwPIZp~fcx/s-l1600.webp"
   }
  ],
  "rejectedImages": [
