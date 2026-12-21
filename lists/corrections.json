@@ -1,5 +1,5 @@
 {
- "rev": "2026-12-21T00:45",
+ "rev": "2026-12-21T14:10",
  "about": "One corrections file, keyed by item (his order 20 Dec 2026: one system, not a patch list per kind). Each entry fixes one item wherever it is built: name, number, drop (another card filed under this one, its right number unknown). Keys: pi_<PokeInvest id> for Chinese cards. Applied once on the server when a page is built; the app reads the same file. Sources for each entry are in the app code history (lib/cnfacts.js, 12 and 20 Dec 2026: ChatGPT passes checked against card pictures and CardCorpus). Per set: \"sets\": { \"<set>\": { rarity: \"none printed\" | \"mixed\" } } – a set whose cards print no rarity mark (a blank rarity is right there, not a gap). eBay: an entry keyed \"tcg:<product id>\" with { ebay: { words, minus } } is that card's exact eBay search (moved from ebay-rules.json overrides, 20 Dec 2026). Per set, a blank number or rarity is right where the cards print none: number/rarity \"none printed\" for the whole set, numberBlankOk/rarityBlankOk – a pattern of names that print none, rarityBlankNumbers – the printed numbers that carry no rarity mark. \"games\": the same rules for every set of a game.",
  "items": {
   "pi_87866": {
@@ -159,6 +159,57 @@
   },
   "tcg:MT-Z9GB80": {
    "number": "UEPR/RLY-AP01"
+  },
+  "pi_69187": {
+   "number": "0101/15",
+   "rarity": "Common"
+  },
+  "pi_69188": {
+   "number": "0102/15",
+   "rarity": "Common"
+  },
+  "pi_69189": {
+   "number": "0103/15",
+   "rarity": "Common"
+  },
+  "pi_69190": {
+   "number": "0105/15",
+   "rarity": "Uncommon"
+  },
+  "pi_57581": {
+   "number": "0703/09",
+   "rarity": "Uncommon"
+  },
+  "pi_57576": {
+   "number": "0704/09",
+   "rarity": "Uncommon"
+  },
+  "pi_57579": {
+   "number": "0705/09",
+   "rarity": "Rare"
+  },
+  "pi_57577": {
+   "number": "0707/09",
+   "rarity": "Double Rare"
+  },
+  "pi_94025": {
+   "number": "130/222",
+   "rarity": "Double Rare"
+  },
+  "tcg:MT-WPSW4J": {
+   "number": "16/45"
+  },
+  "tcg:MT-NTFGRJ": {
+   "number": "41"
+  },
+  "tcg:MT-0RWY7C": {
+   "number": "44"
+  },
+  "tcg:MT-6P0B3W": {
+   "number": "57"
+  },
+  "tcg:MT-2CBWE4": {
+   "number": "216/350"
   }
  },
  "sets": {
@@ -264,9 +315,9 @@
    "why": "Magic 1993 Collector's Edition reproduces Beta: no collector number, no rarity mark (numbers came with Exodus, 1998) – Wizards; ChatGPT pass 20 Dec 2026 – card scans and publisher databases"
   },
   "Oversize Cards": {
-   "numberBlankOk": "Arena League|1st Place|2nd Place|3rd Place|Prize|Champion|Magazine|MicroProse|Scrye|InQuest|Duelist|Convention|Prerelease",
-   "rarityBlankOk": "Arena League|1st Place|2nd Place|3rd Place|Prize|Champion|Magazine|MicroProse|Scrye|InQuest|Duelist|Convention|Prerelease",
-   "why": "Magic oversize: early Arena League and placement prizes print no number or rarity; Planechase, Archenemy and Commander oversize do – ChatGPT pass 20 Dec 2026 – card scans and publisher databases; magazine, computer-game and convention oversize promos print neither – ChatGPT pass 20 Dec 2026 – card scans"
+   "numberBlankOk": "Arena League|1st Place|2nd Place|3rd Place|Prize|Champion|Magazine|MicroProse|Scrye|InQuest|Duelist|Convention|Prerelease|Caravan Tours|Comic Insert|Baldur's Gate Wilderness|Black Lotus Unknown Planechase",
+   "rarityBlankOk": "Arena League|1st Place|2nd Place|3rd Place|Prize|Champion|Magazine|MicroProse|Scrye|InQuest|Duelist|Convention|Prerelease|Caravan Tours|Comic Insert|Baldur's Gate Wilderness|Black Lotus Unknown Planechase",
+   "why": "Magic oversize: early Arena League and placement prizes print no number or rarity; Planechase, Archenemy and Commander oversize do – ChatGPT pass 20 Dec 2026 – card scans and publisher databases; magazine, computer-game and convention oversize promos print neither – ChatGPT pass 20 Dec 2026 – card scans; the Caravan Tours and comic-insert Serra Angel / Hurloon Minotaur, Baldur's Gate Wilderness and the Black Lotus Unknown Planechase planes print neither – ChatGPT pass 21 Dec 2026 (card scans, publisher databases)"
   },
   "World Championship Decks": {
    "numberBlankOk": "^(Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal|Fairy) Energy\\b",
@@ -274,9 +325,9 @@
    "why": "Pokémon World Championship decks carry the original set's number and rarity; their basic Energy cards are unnumbered with no rarity – ChatGPT pass 20 Dec 2026 – card scans and publisher databases"
   },
   "League & Championship Cards": {
-   "numberBlankOk": "^(Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal) Energy \\(2007-2008 League Promo\\)|Energy \\(WotC (2002 )?League Promo\\)|^(Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal|Fairy) Energy \\((20\\d\\d|WotC)",
-   "rarityBlankOk": "^(Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal) Energy \\(2007-2008 League Promo\\)|Energy \\(WotC (2002 )?League Promo\\)|^(Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal|Fairy) Energy \\((20\\d\\d|WotC)",
-   "why": "the 2007–2008 League Energy cards print no number or rarity; later League reprints keep their own – Bulbapedia; ChatGPT pass 20 Dec 2026 – card scans and publisher databases; the WotC League Energy cards (2002 Energize Your Game, Rainbow) are unnumbered – Pokumon/PkmnList scans; every League, Play! Pokémon and POP basic Energy promo is unnumbered (the League Energy printings checked on scans 20 Dec 2026)"
+   "numberBlankOk": "^(Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal) Energy \\(2007-2008 League Promo\\)|Energy \\(WotC (2002 )?League Promo\\)|^(Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal|Fairy) Energy \\((20\\d\\d|WotC)|^Victory Medal",
+   "rarityBlankOk": "^(Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal) Energy \\(2007-2008 League Promo\\)|Energy \\(WotC (2002 )?League Promo\\)|^(Grass|Fire|Water|Lightning|Psychic|Fighting|Darkness|Metal|Fairy) Energy \\((20\\d\\d|WotC)|^Victory Medal",
+   "why": "the 2007–2008 League Energy cards print no number or rarity; later League reprints keep their own – Bulbapedia; ChatGPT pass 20 Dec 2026 – card scans and publisher databases; the WotC League Energy cards (2002 Energize Your Game, Rainbow) are unnumbered – Pokumon/PkmnList scans; every League, Play! Pokémon and POP basic Energy promo is unnumbered (the League Energy printings checked on scans 20 Dec 2026); Victory Medals print no number or rarity – ChatGPT pass 21 Dec 2026 (card scans, publisher databases)"
   },
   "One Piece Promotion Cards": {
    "numberBlankOk": "^(DON!! Card|Monkey\\.D\\.Luffy \\((Leader Pack|Leader Pack - Live Action|Sealed Battle 2024 Vol\\. 2|4th Anniversary Leader Card)\\)|Flame-Flame Fruit Trophy Card)",
@@ -352,12 +403,16 @@
    "why": "Prize Pack basic Energy cards print no rarity; the Sword & Shield-era ones (Series 1–3) no number – ChatGPT pass 20 Dec 2026 – card scans"
   },
   "Unique and Miscellaneous Promos": {
-   "numberBlankOk": "^(Serra Angel|Rules Card \\(War Bundle\\)|Corpse Knight Reminder Card \\(Knights' Charge Brawl Deck\\)|(Elesh Norn|Jin-Gitaxias|Sheoldred|Urabrask|Vorinclex) Praetor Alignment Card|Construct Token \\((Left|Right)\\) \\(Kr Exclusive\\))$",
-   "why": "these print no collector number – ChatGPT pass 20 Dec 2026 (card scans, publisher databases), checked by eye on the Luffy, Buff, Frost Titan and Action Point scans"
+   "numberBlankOk": "^(Serra Angel|Rules Card \\(War Bundle\\)|Corpse Knight Reminder Card \\(Knights' Charge Brawl Deck\\)|(Elesh Norn|Jin-Gitaxias|Sheoldred|Urabrask|Vorinclex) Praetor Alignment Card|Construct Token \\((Left|Right)\\) \\(Kr Exclusive\\)|Rules Card \\(Spellslinger - [A-Za-z]+\\)|Blank Hero Token)$",
+   "why": "these print no collector number – ChatGPT pass 20 Dec 2026 (card scans, publisher databases), checked by eye on the Luffy, Buff, Frost Titan and Action Point scans; the Spellslinger rules cards and the Blank Hero Token too – ChatGPT pass 21 Dec 2026 (card scans, publisher databases)"
   },
   "Origins": {
    "numberBlankOk": "^Buff$",
    "why": "the Buff token prints OGN and a Common mark, no number – ChatGPT pass 20 Dec 2026 (card scans, publisher databases), checked by eye on the Luffy, Buff, Frost Titan and Action Point scans"
+  },
+  "Chinese Base Set": {
+   "rarityBlankOk": "^(Fighting|Fire|Grass|Lightning|Psychic|Water) Energy",
+   "why": "the basic Energies print no rarity mark (Traditional Chinese Base Set scans) – ChatGPT pass 21 Dec 2026 (card scans, publisher databases)"
   }
  },
  "games": {
