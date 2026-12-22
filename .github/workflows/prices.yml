@@ -17,6 +17,11 @@ permissions:
 concurrency:
   group: prices
   cancel-in-progress: false
+# Cloudflare's file store sometimes answers 'internal error' for a few minutes (22 Dec 2026: 5 of ~1,000 set pages
+# refused at 03:27 and 05:44 UTC, failing the whole run) – every upload is retried up to 10 times, waiting longer each time
+env:
+  AWS_RETRY_MODE: adaptive
+  AWS_MAX_ATTEMPTS: '10'
 jobs:
   prices:
     runs-on: ubuntu-latest
