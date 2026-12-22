@@ -1,5 +1,5 @@
 {
- "rev": "2026-12-21T23:25",
+ "rev": "2026-12-22T00:15",
  "about": "Chinese card pictures (his order 4 Dec 2026: \"Images of cards are facts\"). Key: set|number|name (lib/cnpics.js keyOf), and set|number|name|pattern for a Poké Ball / Master Ball print. Simplified Chinese sets and the Chinese promo lines: CardCorpus (cardcorpus.com, CC BY 4.0 – credited in Settings › About), each card checked against its English name; a few more from tcg.mik.moe. Traditional Chinese sets (m2–m6, m2aF, sv1a, sv2A, sv4aF, as6aC): the official Taiwan card site asia.pokemon-card.com/tw, by set and number (names checked). Where PokeInvest's name disagrees with the printed card: PokeInvest's own scan of the card it prices (clean scans only). Pictures on Minty's server (workflow \"Chinese card pictures\" → release cards-7 bundles → https://minty-cards.pages.dev/cards/). None: s8a and VMAX Climax (PokeInvest's numbers do not match the printed cards), Chinese Base Set, and cards whose name disagrees with no clean picture. 16 Dec 2026: kept on our own server (files.martytcg.com/cards/, the same files), and 156 cards no other source shows take Collectr's picture (read in his Chrome, each looked at, only a picture of the exact version), copied by the picture job to files.martytcg.com/pics/x-...; pictures never wait for prices. RGB Mews of Chinese 30th Celebration (20 Dec 2026, ChatGPT's search at his order): TT Poke's catalogue scans of the Simplified Chinese cards (868×1212, products 20018 R, 20007 G, 20002 B), checked by eye – Chinese text, R/RGB, G/RGB, B/RGB. Sealed products are listed as \"<set>|sealed|<name>\": the 30th Celebration booster box from Magic City Trading's straight photo of the Simplified Chinese box (20 Dec 2026, checked by eye: 宝可梦, 30thC, 30周年庆典). 46 more Chinese sealed products (20 Dec 2026): ChatGPT found the pictures (Magic City Trading, Vault TCG, PokeUnlimited, The Kave, Trendy Playing Cards, Papa Joey's, Bangerpack, BoxxDesu, official Pokémon Taiwan), each checked by eye; angled photos, retailer overlays and watermarked ones refused.",
  "base": "https://files.martytcg.com/",
  "v": 1,
@@ -10624,7 +10624,16 @@
   "Chinese Gem Pack 2|sealed|gem pack 2 booster box": "pics/x-95c40abe0f08bd1a154a0f4ab57e5c7bf065dbe2",
   "Chinese Gem Pack 2|sealed|gem pack 2 booster pack": "pics/x-4cafd9fbffecad8007354ae1a6cf27fa491d351f",
   "Chinese Gem Pack|sealed|gem pack sealed booster pack": "pics/x-1a5b11982d398680187f25b2560397e9e251789f",
-  "Chinese Gem Pack 2|sealed|gem pack 2 sealed booster box": "pics/x-95c40abe0f08bd1a154a0f4ab57e5c7bf065dbe2"
+  "Chinese Gem Pack 2|sealed|gem pack 2 sealed booster box": "pics/x-95c40abe0f08bd1a154a0f4ab57e5c7bf065dbe2",
+  "Chinese CSDC|sealed|promo pack blue": "pics/x-7cb2af9195659aa671248847021d6699094e32d0",
+  "Chinese CSV7C|sealed|csv7c jumbo booster box": "pics/x-492c5ad74dd6b2ef7ee770401944f86494d8ad69",
+  "Chinese CSM2.5C|sealed|csm2 5c booster box": "pics/x-89c0e01587e4bad6082fddb6fe1a5cd40ccf5a88",
+  "Chinese s8a|sealed|s8a booster box": "pics/x-f8edf3154d309eb7eb161ced520ac99bf7eb11fd",
+  "Chinese m6|sealed|m6 booster box": "pics/x-a35b7ad5aeab53e0afc6fd86bf01d641780c55b8",
+  "Chinese m5|sealed|m5 booster box": "pics/x-5951a0de5780176b1c62f08ba0e1f3ed3806381d",
+  "Chinese m4|sealed|m4 booster box": "pics/x-b2afb02147f544c794772e19e0c0a6ec6e88f55c",
+  "Chinese m2|sealed|m2 booster box": "pics/x-4c415963914be16c23d05e326d0c23ba31e4dee2",
+  "Chinese m2|sealed|m2 booster pack": "pics/x-4eece7837408a783a671bd83e64a6e90e8d54646"
  },
  "was": [
   "https://minty-cards.pages.dev/cards/"
