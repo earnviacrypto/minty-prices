@@ -22,6 +22,7 @@ jobs:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 50 }
       - name: Job code (private project)
         uses: actions/checkout@v4
         with:
@@ -32,7 +33,13 @@ jobs:
         with:
           node-version: 22
       - name: Put the newer lists
+        env:
+          BEFORE: ${{ github.event.before }}
         run: |
+          # lists edited by this push (22 Dec 2026: 25 checked Chinese pictures were added to cn-pictures.json without a new
+          # "rev", so the storage kept the morning copy and no page showed them) – an edited list goes out with a new rev
+          git cat-file -e "$BEFORE^{commit}" 2>/dev/null && git diff --name-only "$BEFORE" HEAD -- lists > /tmp/edited.txt || : > /tmp/edited.txt
+          echo "edited by this push:"; cat /tmp/edited.txt
           cd jobs && node -e "
           const fs = require('fs'), { GitHub } = require('./build/gh');
           (async () => {
@@ -43,6 +50,8 @@ jobs:
               let srv = null, sb = null; try { sb = await gh.download('prices', 'list-' + f); srv = sb ? JSON.parse(sb) : null; } catch (_) {}
               // the app reads its lists under /m/prices/ (sources2 M_FILES) – 14 Dec 2026: they were only ever saved under
               // /prices/, so no list change reached an installed app; every copy goes to both places (same bytes are skipped)
+              const edited = fs.readFileSync('/tmp/edited.txt', 'utf8').split('\\n').includes('lists/' + f);
+              if (edited && srv && String(srv.rev || '') >= String(mine.rev || '') && JSON.stringify(srv) !== JSON.stringify(mine)) { mine.rev = new Date().toISOString().slice(0, 16); const nb = Buffer.from(JSON.stringify(mine)); await gh.put('prices', 'list-' + f, nb); await gh.put('m/prices', 'list-' + f, nb); put++; console.log('put list-' + f, 'edited without a new rev – sent as rev', mine.rev); continue; }
               if (srv && String(srv.rev || '') >= String(mine.rev || '')) { kept++; await gh.put('m/prices', 'list-' + f, Buffer.from(sb)); continue; }
               await gh.put('prices', 'list-' + f, b); await gh.put('m/prices', 'list-' + f, b); put++; console.log('put list-' + f, 'rev', mine.rev || '(none)', 'was', srv ? srv.rev || '(none)' : 'missing');
             }
