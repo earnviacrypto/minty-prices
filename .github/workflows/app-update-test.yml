@@ -1,62 +1,73 @@
 name: Marty update test
 # Proves on a clean Windows computer that a fresh install works and that Marty updates itself (production plan areas 4
 # and 7, his OK 23 Dec 2026 – "if it doesn't waste any of my resources on GitHub": this project is public, so its runs
-# are free). Two test installers (2.4.701 and 2.4.702, built on Claude's computer) are put in files.martytcg.com/app-test/
-# – a test address real Marty never reads. This job writes the test latest.json offering 2.4.702.
-# The Windows computer installs 2.4.701 quietly, starts it pointed at the test address, and Marty must update itself to
-# 2.4.702 and open again. Afterwards everything in app-test/ is deleted. Started by hand only.
+# are free). The Windows computer reads Marty's code (same key as the hourly price book), builds two test installers
+# (2.4.701 and 2.4.702) and never publishes them: 2.4.702 goes only to files.martytcg.com/app-test/ – a test address real
+# Marty never reads. It installs 2.4.701 quietly, starts it pointed at the test address, and Marty must update itself to
+# 2.4.702 and open again. Screenshots go to files.martytcg.com/app-test-shots/<run>/ for Claude to check by eye.
+# Afterwards the test installer and latest.json are deleted. Started by hand only.
 on:
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
+concurrency: { group: app-update-test, cancel-in-progress: false }
 env:
   AWS_RETRY_MODE: adaptive
   AWS_MAX_ATTEMPTS: '10'
 jobs:
-  offer:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      GH_TOKEN: ${{ github.token }}
     steps:
-      - name: Offer 2.4.702 on the test address
+      - uses: actions/checkout@v4
+        with: { repository: earnviacrypto/marty-app, token: '${{ secrets.JOBS_TOKEN }}', path: app }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Build the two test installers (never published)
+        shell: bash
+        working-directory: app
         run: |
           set -euo pipefail
-          f=Marty-TCG-Portfolio-Tracker-Setup-2.4.702.exe; mkdir -p /tmp/rel
-          curl -fsSL -o "/tmp/rel/$f" "https://files.martytcg.com/app-test/$f?t=$(date +%s)"
-          size=$(stat -c %s "/tmp/rel/$f"); sum=$(sha256sum "/tmp/rel/$f" | cut -d' ' -f1)
+          npm ci --no-audit --no-fund
+          node scripts/marty-lists.js
+          python -m pip install --quiet pillow
+          python build/installer-ui/tobmp.py
+          for v in 2.4.701 2.4.702; do npx electron-builder --win --x64 --publish never -c.extraMetadata.version=$v > "../eb-$v.log" 2>&1 || { tail -40 "../eb-$v.log"; exit 1; }; done
+          mkdir -p ../rel && cp dist/*.exe ../rel/ && ls -l ../rel
+      - name: Cloudflare file-store keys
+        shell: bash
+        run: |
+          set -euo pipefail
           clean() { node -e 'const s=process.argv[1]||"";const m=s.match(/Bearer\s+([A-Za-z0-9_.-]+)/);process.stdout.write(m?m[1]:s.replace(/\s+/g,""))' "$1"; }
-          CLOUDFLARE_API_TOKEN=$(clean "$CLOUDFLARE_API_TOKEN"); CLOUDFLARE_ACCOUNT_ID=$(clean "$CLOUDFLARE_ACCOUNT_ID")
-          echo "::add-mask::$CLOUDFLARE_API_TOKEN"
-          v=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/tokens/verify" || curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/user/tokens/verify")
-          export AWS_ACCESS_KEY_ID=$(printf %s "$v" | node -pe 'JSON.parse(require("fs").readFileSync(0)).result.id')
-          export AWS_SECRET_ACCESS_KEY=$(printf %s "$CLOUDFLARE_API_TOKEN" | sha256sum | cut -d' ' -f1)
-          echo "::add-mask::$AWS_SECRET_ACCESS_KEY"
-          export AWS_DEFAULT_REGION=auto AWS_REQUEST_CHECKSUM_CALCULATION=when_required AWS_RESPONSE_CHECKSUM_VALIDATION=when_required
-          EP="https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com"
-          [ "$size" -gt 50000000 ] || { echo "test installer missing or cut short ($size bytes)"; exit 1; }
-          printf '{"version":"2.4.702","notes":["Update test"],"win":{"url":"https://files.martytcg.com/app-test/%s","sha256":"%s","size":%s}}' "$f" "$sum" "$size" > /tmp/latest.json
-          aws s3 cp /tmp/latest.json s3://marty-files/app-test/latest.json --content-type application/json --cache-control no-store --endpoint-url "$EP" --only-show-errors
-          curl -fsS "https://files.martytcg.com/app-test/latest.json?t=$(date +%s)"
-  windows:
-    needs: offer
-    runs-on: windows-latest
-    timeout-minutes: 30
-    env:
-      GH_TOKEN: ${{ github.token }}
-    steps:
+          T=$(clean "$CLOUDFLARE_API_TOKEN"); A=$(clean "$CLOUDFLARE_ACCOUNT_ID")
+          echo "::add-mask::$T"
+          v=$(curl -fsS -H "Authorization: Bearer $T" "https://api.cloudflare.com/client/v4/accounts/$A/tokens/verify" || curl -fsS -H "Authorization: Bearer $T" "https://api.cloudflare.com/client/v4/user/tokens/verify")
+          K=$(printf %s "$v" | node -pe 'JSON.parse(require("fs").readFileSync(0)).result.id'); S=$(printf %s "$T" | sha256sum | cut -d' ' -f1)
+          echo "::add-mask::$S"
+          { echo "AWS_ACCESS_KEY_ID=$K"; echo "AWS_SECRET_ACCESS_KEY=$S"; echo "AWS_DEFAULT_REGION=auto"; echo "AWS_REQUEST_CHECKSUM_CALCULATION=when_required"; echo "AWS_RESPONSE_CHECKSUM_VALIDATION=when_required"; echo "EP=https://$A.r2.cloudflarestorage.com"; } >> "$GITHUB_ENV"
+      - name: Offer 2.4.702 on the test address
+        shell: bash
+        run: |
+          set -euo pipefail
+          f=Marty-TCG-Portfolio-Tracker-Setup-2.4.702.exe
+          size=$(stat -c %s "rel/$f"); sum=$(sha256sum "rel/$f" | cut -d' ' -f1)
+          aws s3 cp "rel/$f" "s3://marty-files/app-test/$f" --content-type application/vnd.microsoft.portable-executable --endpoint-url "$EP" --only-show-errors
+          printf '{"version":"2.4.702","notes":["Update test"],"win":{"url":"https://files.martytcg.com/app-test/%s","sha256":"%s","size":%s}}' "$f" "$sum" "$size" > latest.json
+          aws s3 cp latest.json s3://marty-files/app-test/latest.json --content-type application/json --cache-control no-store --endpoint-url "$EP" --only-show-errors
+          curl -fsS "https://files.martytcg.com/app-test/latest.json?t=$(date +%s)"; echo
+          got=$(curl -fsSL "https://files.martytcg.com/app-test/$f?t=$(date +%s)" | sha256sum | cut -d' ' -f1)
+          [ "$got" = "$sum" ] || { echo "server copy does not match"; exit 1; }
       - name: Fresh install of 2.4.701, then Marty updates itself
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           Add-Type -AssemblyName System.Drawing, System.Windows.Forms
           New-Item -ItemType Directory -Force shots | Out-Null
-          function Shot($n) { $b = New-Object System.Drawing.Bitmap ([System.Windows.Forms.Screen]::PrimaryScreen.Bounds.Width), ([System.Windows.Forms.Screen]::PrimaryScreen.Bounds.Height); $g = [System.Drawing.Graphics]::FromImage($b); $g.CopyFromScreen(0, 0, 0, 0, $b.Size); $g.Dispose(); $b.Save("shots/$n.png"); $b.Dispose() }
+          function Shot($n) { $r = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $b = New-Object System.Drawing.Bitmap $r.Width, $r.Height; $g = [System.Drawing.Graphics]::FromImage($b); $g.CopyFromScreen(0, 0, 0, 0, $b.Size); $g.Dispose(); $b.Save("shots/$n.png"); $b.Dispose() }
           function Ver { (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -like 'Marty TCG*' } | Select-Object -First 1).DisplayVersion }
-          New-Item -ItemType Directory -Force rel | Out-Null
-          Invoke-WebRequest -UseBasicParsing -Uri 'https://files.martytcg.com/app-test/Marty-TCG-Portfolio-Tracker-Setup-2.4.701.exe' -OutFile 'rel\Marty-TCG-Portfolio-Tracker-Setup-2.4.701.exe'
           $t = Get-Date
           Start-Process -FilePath 'rel\Marty-TCG-Portfolio-Tracker-Setup-2.4.701.exe' -ArgumentList '/S' -Wait
           $v1 = Ver; Write-Host "installed: $v1 in $([int]((Get-Date) - $t).TotalSeconds) s"
@@ -68,7 +79,7 @@ jobs:
           Start-Process -FilePath $exe.FullName
           Start-Sleep -Seconds 15; Shot '1-marty-2.4.701-running'
           $ok = $false
-          for ($i = 0; $i -lt 60; $i++) { Start-Sleep -Seconds 5; $v = Ver; if ($v -eq '2.4.702') { $ok = $true; break } }
+          for ($i = 0; $i -lt 60; $i++) { Start-Sleep -Seconds 5; if ((Ver) -eq '2.4.702') { $ok = $true; break } }
           if (-not $ok) { Shot 'fail'; throw "Marty did not update itself (still '$(Ver)')" }
           Write-Host "updated to 2.4.702 after about $(($i + 1) * 5) s"
           $up = $false
@@ -76,31 +87,9 @@ jobs:
           Start-Sleep -Seconds 10; Shot '2-marty-2.4.702-reopened'
           if (-not $up) { throw 'Marty did not open again after updating' }
           Write-Host 'PASS: fresh install worked, Marty updated itself to 2.4.702 and opened again'
-      - name: Screenshots
+      - name: Screenshots to the test address, then tidy up
         if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: update-test-shots
-          path: shots
-          retention-days: 3
-  tidy:
-    needs: [offer, windows]
-    if: always()
-    runs-on: ubuntu-latest
-    env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      GH_TOKEN: ${{ github.token }}
-    steps:
-      - name: Delete everything in app-test/
+        shell: bash
         run: |
-          clean() { node -e 'const s=process.argv[1]||"";const m=s.match(/Bearer\s+([A-Za-z0-9_.-]+)/);process.stdout.write(m?m[1]:s.replace(/\s+/g,""))' "$1"; }
-          CLOUDFLARE_API_TOKEN=$(clean "$CLOUDFLARE_API_TOKEN"); CLOUDFLARE_ACCOUNT_ID=$(clean "$CLOUDFLARE_ACCOUNT_ID")
-          echo "::add-mask::$CLOUDFLARE_API_TOKEN"
-          v=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/tokens/verify" || curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/user/tokens/verify")
-          export AWS_ACCESS_KEY_ID=$(printf %s "$v" | node -pe 'JSON.parse(require("fs").readFileSync(0)).result.id')
-          export AWS_SECRET_ACCESS_KEY=$(printf %s "$CLOUDFLARE_API_TOKEN" | sha256sum | cut -d' ' -f1)
-          echo "::add-mask::$AWS_SECRET_ACCESS_KEY"
-          export AWS_DEFAULT_REGION=auto AWS_REQUEST_CHECKSUM_CALCULATION=when_required AWS_RESPONSE_CHECKSUM_VALIDATION=when_required
-          EP="https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com"
+          [ -d shots ] && aws s3 cp shots "s3://marty-files/app-test-shots/${{ github.run_id }}/" --recursive --content-type image/png --endpoint-url "$EP" --only-show-errors && ls shots | sed "s#^#https://files.martytcg.com/app-test-shots/${{ github.run_id }}/#"
           aws s3 rm s3://marty-files/app-test/ --recursive --endpoint-url "$EP" --only-show-errors || true
