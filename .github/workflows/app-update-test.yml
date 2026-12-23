@@ -1,10 +1,10 @@
 name: Marty update test
 # Proves on a clean Windows computer that a fresh install works and that Marty updates itself (production plan areas 4
 # and 7, his OK 23 Dec 2026 – "if it doesn't waste any of my resources on GitHub": this project is public, so its runs
-# are free). Two test installers (2.4.701 and 2.4.702, built on Claude's computer) wait in the DRAFT release "app-test"
-# (drafts are never public). 2.4.702 goes to files.martytcg.com/app-test/ – a test address real Marty never reads.
+# are free). Two test installers (2.4.701 and 2.4.702, built on Claude's computer) are put in files.martytcg.com/app-test/
+# – a test address real Marty never reads. This job writes the test latest.json offering 2.4.702.
 # The Windows computer installs 2.4.701 quietly, starts it pointed at the test address, and Marty must update itself to
-# 2.4.702 and open again. Afterwards the test installer and the draft are deleted. Started by hand only.
+# 2.4.702 and open again. Afterwards everything in app-test/ is deleted. Started by hand only.
 on:
   workflow_dispatch:
 permissions:
@@ -21,11 +21,11 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - name: Put 2.4.702 on the test address
+      - name: Offer 2.4.702 on the test address
         run: |
           set -euo pipefail
-          f=Marty-TCG-Portfolio-Tracker-Setup-2.4.702.exe
-          gh release download app-test -R "$GITHUB_REPOSITORY" -p "$f" -D /tmp/rel
+          f=Marty-TCG-Portfolio-Tracker-Setup-2.4.702.exe; mkdir -p /tmp/rel
+          curl -fsSL -o "/tmp/rel/$f" "https://files.martytcg.com/app-test/$f?t=$(date +%s)"
           size=$(stat -c %s "/tmp/rel/$f"); sum=$(sha256sum "/tmp/rel/$f" | cut -d' ' -f1)
           clean() { node -e 'const s=process.argv[1]||"";const m=s.match(/Bearer\s+([A-Za-z0-9_.-]+)/);process.stdout.write(m?m[1]:s.replace(/\s+/g,""))' "$1"; }
           CLOUDFLARE_API_TOKEN=$(clean "$CLOUDFLARE_API_TOKEN"); CLOUDFLARE_ACCOUNT_ID=$(clean "$CLOUDFLARE_ACCOUNT_ID")
@@ -36,9 +36,7 @@ jobs:
           echo "::add-mask::$AWS_SECRET_ACCESS_KEY"
           export AWS_DEFAULT_REGION=auto AWS_REQUEST_CHECKSUM_CALCULATION=when_required AWS_RESPONSE_CHECKSUM_VALIDATION=when_required
           EP="https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com"
-          aws s3 cp "/tmp/rel/$f" "s3://marty-files/app-test/$f" --content-type application/vnd.microsoft.portable-executable --endpoint-url "$EP" --only-show-errors
-          got=$(curl -fsSL "https://files.martytcg.com/app-test/$f?t=$(date +%s)" | sha256sum | cut -d' ' -f1)
-          [ "$got" = "$sum" ] || { echo "server copy does not match"; exit 1; }
+          [ "$size" -gt 50000000 ] || { echo "test installer missing or cut short ($size bytes)"; exit 1; }
           printf '{"version":"2.4.702","notes":["Update test"],"win":{"url":"https://files.martytcg.com/app-test/%s","sha256":"%s","size":%s}}' "$f" "$sum" "$size" > /tmp/latest.json
           aws s3 cp /tmp/latest.json s3://marty-files/app-test/latest.json --content-type application/json --cache-control no-store --endpoint-url "$EP" --only-show-errors
           curl -fsS "https://files.martytcg.com/app-test/latest.json?t=$(date +%s)"
@@ -57,7 +55,8 @@ jobs:
           New-Item -ItemType Directory -Force shots | Out-Null
           function Shot($n) { $b = New-Object System.Drawing.Bitmap ([System.Windows.Forms.Screen]::PrimaryScreen.Bounds.Width), ([System.Windows.Forms.Screen]::PrimaryScreen.Bounds.Height); $g = [System.Drawing.Graphics]::FromImage($b); $g.CopyFromScreen(0, 0, 0, 0, $b.Size); $g.Dispose(); $b.Save("shots/$n.png"); $b.Dispose() }
           function Ver { (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -like 'Marty TCG*' } | Select-Object -First 1).DisplayVersion }
-          gh release download app-test -R $env:GITHUB_REPOSITORY -p 'Marty-TCG-Portfolio-Tracker-Setup-2.4.701.exe' -D rel
+          New-Item -ItemType Directory -Force rel | Out-Null
+          Invoke-WebRequest -UseBasicParsing -Uri 'https://files.martytcg.com/app-test/Marty-TCG-Portfolio-Tracker-Setup-2.4.701.exe' -OutFile 'rel\Marty-TCG-Portfolio-Tracker-Setup-2.4.701.exe'
           $t = Get-Date
           Start-Process -FilePath 'rel\Marty-TCG-Portfolio-Tracker-Setup-2.4.701.exe' -ArgumentList '/S' -Wait
           $v1 = Ver; Write-Host "installed: $v1 in $([int]((Get-Date) - $t).TotalSeconds) s"
@@ -93,7 +92,7 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - name: Delete the test installer and the draft
+      - name: Delete everything in app-test/
         run: |
           clean() { node -e 'const s=process.argv[1]||"";const m=s.match(/Bearer\s+([A-Za-z0-9_.-]+)/);process.stdout.write(m?m[1]:s.replace(/\s+/g,""))' "$1"; }
           CLOUDFLARE_API_TOKEN=$(clean "$CLOUDFLARE_API_TOKEN"); CLOUDFLARE_ACCOUNT_ID=$(clean "$CLOUDFLARE_ACCOUNT_ID")
@@ -105,4 +104,3 @@ jobs:
           export AWS_DEFAULT_REGION=auto AWS_REQUEST_CHECKSUM_CALCULATION=when_required AWS_RESPONSE_CHECKSUM_VALIDATION=when_required
           EP="https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com"
           aws s3 rm s3://marty-files/app-test/ --recursive --endpoint-url "$EP" --only-show-errors || true
-          gh release delete app-test -R "$GITHUB_REPOSITORY" --yes --cleanup-tag || true
