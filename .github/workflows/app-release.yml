@@ -1,55 +1,103 @@
 name: Marty new version
-# Puts a new Marty installer on our server and tells every installed Marty about it (production plan area 4, 22 Dec 2026).
-# The installer is built on Claude's computer and attached to a DRAFT release here (drafts are never public); this job copies
-# it to files.martytcg.com/app/, writes app/latest.json (version, address, SHA-256) and deletes the draft. Runs only when
-# started by hand – a new version goes out only when he asks for an installer.
+# Builds a new Marty installer, puts it on our server and tells every installed Marty about it (production plan area 4).
+# 23 Dec 2026: built here on GitHub's free computers (this project is public, so its runs cost nothing – his condition
+# "if it doesn't waste any of my resources on GitHub"), from Marty's code (same key as the hourly price book); nothing is
+# published on GitHub. Order: Marty's tests on Linux → build on Windows → quiet install on that clean Windows computer must
+# work and Marty must open → installer to files.martytcg.com/app/ → identical check → app/latest.json.
+# Runs only when started by hand – a new version goes out only when he asks for an installer.
 on:
   workflow_dispatch:
     inputs:
-      version: { description: 'Version, e.g. 2.4.8', required: true }
+      version: { description: 'Version, e.g. 2.4.8 – must equal package.json in Marty', required: true }
       notes: { description: 'What is new, lines split by |', required: false, default: '' }
+      ref: { description: 'Marty commit or branch to build', required: false, default: main }
+      test: { description: 'Test run – goes to app-test/ (real Marty never reads it) and is deleted after', type: boolean, default: false }
 permissions:
-  contents: write
+  contents: read
+concurrency: { group: app-release, cancel-in-progress: false }
 env:
   AWS_RETRY_MODE: adaptive
   AWS_MAX_ATTEMPTS: '10'
 jobs:
-  release:
+  test:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: earnviacrypto/marty-app, token: '${{ secrets.JOBS_TOKEN }}', ref: '${{ inputs.ref }}' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Version matches
+        env: { V: '${{ inputs.version }}' }
+        run: |
+          echo "$V" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "bad version $V"; exit 1; }
+          p=$(node -p "require('./package.json').version"); [ "$p" = "$V" ] || { echo "package.json says $p, asked for $V"; exit 1; }
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+  release:
+    needs: test
+    runs-on: windows-latest
+    timeout-minutes: 60
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-      GH_TOKEN: ${{ github.token }}
       V: ${{ inputs.version }}
       NOTES: ${{ inputs.notes }}
+      DIR: ${{ inputs.test && 'app-test' || 'app' }}
     steps:
-      - name: Copy the installer to our server and announce it
+      - uses: actions/checkout@v4
+        with: { repository: earnviacrypto/marty-app, token: '${{ secrets.JOBS_TOKEN }}', ref: '${{ inputs.ref }}', path: app }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Build the installer (never published on GitHub)
+        shell: bash
+        working-directory: app
         run: |
           set -euo pipefail
-          echo "$V" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "bad version $V"; exit 1; }
+          npm ci --no-audit --no-fund
+          node scripts/marty-lists.js
+          python -m pip install --quiet pillow
+          python build/installer-ui/tobmp.py
+          npx electron-builder --win --x64 --publish never > ../eb.log 2>&1 || { tail -40 ../eb.log; exit 1; }
+          f="Marty-TCG-Portfolio-Tracker-Setup-$V.exe"; [ -f "dist/$f" ] || { ls dist; echo "no $f"; exit 1; }
+          s=$(stat -c %s "dist/$f"); [ "$s" -gt 50000000 ] || { echo "installer too small ($s)"; exit 1; }
+          mkdir -p ../rel && cp "dist/$f" ../rel/
+      - name: Quiet install on this clean Windows computer, Marty must open
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Start-Process -FilePath "rel\Marty-TCG-Portfolio-Tracker-Setup-$env:V.exe" -ArgumentList '/S' -Wait
+          $v = (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -like 'Marty TCG*' } | Select-Object -First 1).DisplayVersion
+          if ($v -ne $env:V) { throw "install failed (version '$v')" }
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'Marty TCG Portfolio Tracker.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $exe) { throw 'Marty.exe not found after install' }
+          Start-Process -FilePath $exe.FullName; Start-Sleep -Seconds 20
+          if (-not (Get-Process | Where-Object { $_.Path -eq $exe.FullName })) { throw 'Marty did not stay open' }
+          Write-Host "OK: $env:V installs and opens"
+      - name: Installer to our server, then tell every Marty
+        shell: bash
+        run: |
+          set -euo pipefail
           f="Marty-TCG-Portfolio-Tracker-Setup-$V.exe"
-          gh release download "app-v$V" -R "$GITHUB_REPOSITORY" -p "$f" -D /tmp/rel
-          size=$(stat -c %s "/tmp/rel/$f"); sum=$(sha256sum "/tmp/rel/$f" | cut -d' ' -f1)
-          [ "$size" -gt 20000000 ] || { echo "installer too small ($size)"; exit 1; }
+          size=$(stat -c %s "rel/$f"); sum=$(sha256sum "rel/$f" | cut -d' ' -f1)
           clean() { node -e 'const s=process.argv[1]||"";const m=s.match(/Bearer\s+([A-Za-z0-9_.-]+)/);process.stdout.write(m?m[1]:s.replace(/\s+/g,""))' "$1"; }
-          CLOUDFLARE_API_TOKEN=$(clean "$CLOUDFLARE_API_TOKEN"); CLOUDFLARE_ACCOUNT_ID=$(clean "$CLOUDFLARE_ACCOUNT_ID")
-          echo "::add-mask::$CLOUDFLARE_API_TOKEN"
-          v=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/tokens/verify" || curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/user/tokens/verify")
+          T=$(clean "$CLOUDFLARE_API_TOKEN"); A=$(clean "$CLOUDFLARE_ACCOUNT_ID")
+          echo "::add-mask::$T"
+          v=$(curl -fsS -H "Authorization: Bearer $T" "https://api.cloudflare.com/client/v4/accounts/$A/tokens/verify" || curl -fsS -H "Authorization: Bearer $T" "https://api.cloudflare.com/client/v4/user/tokens/verify")
           export AWS_ACCESS_KEY_ID=$(printf %s "$v" | node -pe 'JSON.parse(require("fs").readFileSync(0)).result.id')
-          export AWS_SECRET_ACCESS_KEY=$(printf %s "$CLOUDFLARE_API_TOKEN" | sha256sum | cut -d' ' -f1)
+          export AWS_SECRET_ACCESS_KEY=$(printf %s "$T" | sha256sum | cut -d' ' -f1)
           echo "::add-mask::$AWS_SECRET_ACCESS_KEY"
           export AWS_DEFAULT_REGION=auto AWS_REQUEST_CHECKSUM_CALCULATION=when_required AWS_RESPONSE_CHECKSUM_VALIDATION=when_required
-          EP="https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com"
-          aws s3 cp "/tmp/rel/$f" "s3://marty-files/app/$f" --content-type application/vnd.microsoft.portable-executable --endpoint-url "$EP" --only-show-errors
+          EP="https://$A.r2.cloudflarestorage.com"
+          aws s3 cp "rel/$f" "s3://marty-files/$DIR/$f" --content-type application/vnd.microsoft.portable-executable --endpoint-url "$EP" --only-show-errors
           # the installer must be downloadable and identical before any Marty is told about it
-          got=$(curl -fsSL "https://files.martytcg.com/app/$f?t=$(date +%s)" | sha256sum | cut -d' ' -f1)
+          got=$(curl -fsSL "https://files.martytcg.com/$DIR/$f?t=$(date +%s)" | sha256sum | cut -d' ' -f1)
           [ "$got" = "$sum" ] || { echo "server copy does not match"; exit 1; }
           node -e '
-            const [v, f, sum, size, notes] = process.argv.slice(1);
+            const [v, f, sum, size, notes, dir] = process.argv.slice(1);
             const m = { version: v, released: new Date().toISOString(), notes: notes ? notes.split("|").map(s => s.trim()).filter(Boolean) : [],
-              win: { url: "https://files.martytcg.com/app/" + f, sha256: sum, size: +size } };
-            require("fs").writeFileSync("/tmp/latest.json", JSON.stringify(m, null, 2));' "$V" "$f" "$sum" "$size" "$NOTES"
-          aws s3 cp /tmp/latest.json s3://marty-files/app/latest.json --content-type application/json --cache-control no-store --endpoint-url "$EP" --only-show-errors
-          curl -fsS "https://files.martytcg.com/app/latest.json?t=$(date +%s)"
-          gh release delete "app-v$V" -R "$GITHUB_REPOSITORY" --yes --cleanup-tag || true
+              win: { url: "https://files.martytcg.com/" + dir + "/" + f, sha256: sum, size: +size } };
+            require("fs").writeFileSync("latest.json", JSON.stringify(m, null, 2));' "$V" "$f" "$sum" "$size" "$NOTES" "$DIR"
+          aws s3 cp latest.json "s3://marty-files/$DIR/latest.json" --content-type application/json --cache-control no-store --endpoint-url "$EP" --only-show-errors
+          curl -fsS "https://files.martytcg.com/$DIR/latest.json?t=$(date +%s)"
+          if [ "$DIR" = app-test ]; then sleep 5; aws s3 rm s3://marty-files/app-test/ --recursive --endpoint-url "$EP" --only-show-errors; echo; echo "test run: app-test/ cleared"; fi
