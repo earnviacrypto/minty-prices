@@ -1,0 +1,44 @@
+name: Chinese page number lists
+# Repairs every Chinese set page whose number list points past its cards (23 Dec 2026: cards dropped as another set's
+# left old number lists – the app showed "Cannot read properties of undefined (reading 'printings')"). The price book now
+# rebuilds the list itself; this puts the live pages right at once. Started by hand.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Job code (private project)
+        uses: actions/checkout@v4
+        with:
+          repository: earnviacrypto/minty-jobs
+          token: ${{ secrets.JOBS_TOKEN }}
+          path: jobs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Repair the pages
+        run: |
+          cd jobs && node -e "
+          const { GitHub } = require('./build/gh');
+          (async () => {
+            const gh = new GitHub({ repo: 'earnviacrypto/minty-prices', token: process.env.GITHUB_TOKEN, fetch, log: console.log });
+            const idx = JSON.parse(await gh.download('prices', 'sets/cn-index.json'));
+            let fixed = 0, seen = 0;
+            for (const s of idx.sets || []) {
+              let d; try { d = JSON.parse(await gh.download('prices', 'sets/' + s.key + '.json')); } catch (_) { continue; }
+              if (!d || !Array.isArray(d.results)) continue; seen++;
+              const n = d.results.length, ok = Array.isArray(d.numbers) && d.numbers.length === n && d.numbers.every(x => (x.idx || []).every(i => i < n));
+              if (ok) continue;
+              d.numbers = d.results.map((r, i) => ({ no: r.number ? String(r.number).trim() : '', idx: [i], pic: i, base: true, tag: '' })); d.total = n;
+              await gh.put('prices', 'sets/' + s.key + '.json', Buffer.from(JSON.stringify(d))); fixed++; console.log('repaired', s.key, n, 'cards');
+            }
+            console.log('Chinese pages read:', seen, 'repaired:', fixed);
+          })().catch(e => { console.error(e); process.exit(1); });"
