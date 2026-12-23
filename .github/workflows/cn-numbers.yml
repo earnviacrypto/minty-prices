@@ -30,10 +30,11 @@ jobs:
           const { GitHub } = require('./build/gh');
           (async () => {
             const gh = new GitHub({ repo: 'earnviacrypto/minty-prices', token: process.env.GITHUB_TOKEN, fetch, log: console.log });
-            const idx = JSON.parse(await gh.download('prices', 'sets/cn-index.json'));
+            const get = async k => { const r = await fetch('https://files.martytcg.com/prices/sets/' + k + '.json?t=' + Date.now()); return r.ok ? r.json() : null; };
+            const idx = await get('cn-index');
             let fixed = 0, seen = 0;
             for (const s of idx.sets || []) {
-              let d; try { d = JSON.parse(await gh.download('prices', 'sets/' + s.key + '.json')); } catch (_) { continue; }
+              let d; try { d = await get(s.key); } catch (_) { continue; }
               if (!d || !Array.isArray(d.results)) continue; seen++;
               const n = d.results.length, ok = Array.isArray(d.numbers) && d.numbers.length === n && d.numbers.every(x => (x.idx || []).every(i => i < n));
               if (ok) continue;
