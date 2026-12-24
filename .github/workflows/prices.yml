@@ -1,5 +1,7 @@
 name: Prices
-# Every hour: does work only when TCGCSV has new prices (once a day) or archive days are still to be read.
+# Every hour at :17, started by our server's timer (sync-worker JOBS). 24 Dec 2026, his "rebuild only what changed": the job no
+# longer waits ~16 minutes at the end to start its own next run (that wait held the queue and doubled the timer's runs), and the
+# price book stops its passes as soon as one finds nothing new; each source is asked only when it is due.
 on:
   # started on time by our server's timer (sync-worker JOBS), not GitHub's schedule
   workflow_dispatch:
@@ -12,7 +14,7 @@ on:
     paths: ['.github/workflows/prices.yml', 'auth/refresh.enc']
 permissions:
   contents: write
-  actions: write # lets the job start its next run itself
+  actions: write # lets the job start the other daily jobs when due
   id-token: write # the price book step: the sync service answers the way back (Marty ID → TCGplayer) only to this workflow on main
 concurrency:
   group: prices
@@ -254,17 +256,3 @@ jobs:
           if [ "$hm" -ge 0343 ] && [ "$(busy 'CardTrader pictures')" = "0" ] && [ "$(etday "$l")" != "$today" ]; then gh workflow run pictures-ct.yml --ref main && echo "picture job started"; fi
           l=$(last "Price history to R2")
           if [ "$hm" -ge 1213 ] && [ "$(busy 'Price history to R2')" = "0" ] && { [ "$(etday "$l")" != "$today" ] || [ "$(etmin "$l")" -lt 1213 ]; }; then gh workflow run r2history.yml --ref main && echo "R2 price history started"; fi
-      - name: Next run
-        # GitHub's hourly schedule can be skipped for days, so the job keeps itself going:
-        # wait until about an hour after this run started, then start the next run if none is waiting.
-        if: always()
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          gh() { for i in 1 2 3 4 5; do command gh "$@" && return 0; sleep $((i * 15)); done; return 1; }
-          started=$(date -d "$(gh run view ${{ github.run_id }} --json startedAt -q .startedAt)" +%s)
-          left=$(( started + 3500 - $(date +%s) ))
-          if [ $left -gt 0 ]; then sleep $left; fi
-          waiting=$(gh run list -w Prices --json status -q '[.[] | select(.status=="queued" or .status=="waiting" or .status=="pending")] | length')
-          if [ "$waiting" = "0" ]; then gh workflow run Prices --ref main; echo "next run started"; else echo "a run is already waiting"; fi
