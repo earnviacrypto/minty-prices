@@ -1,0 +1,73 @@
+name: Marty clean-PC check
+# Production plan area 7 (23 Dec 2026): Marty as a new user gets it, on a clean Windows computer – GitHub's free one (this
+# project is public, so its runs cost nothing). Builds the installer from Marty's code (never published), installs it quietly,
+# starts the INSTALLED Marty with a fresh user folder, and runs the live screen check (tools/livecheck.js) against it:
+# terms agreement, searches, live prices, pictures, set pages, top movers. Report and pictures go to
+# files.martytcg.com/app-test-shots/<run>/ for Claude to check by eye. Started by hand only.
+on:
+  workflow_dispatch:
+    inputs:
+      ref: { description: 'Marty commit or branch', required: false, default: main }
+permissions:
+  contents: read
+concurrency: { group: app-cleanpc, cancel-in-progress: false }
+env:
+  AWS_RETRY_MODE: adaptive
+  AWS_MAX_ATTEMPTS: '10'
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: earnviacrypto/marty-app, token: '${{ secrets.JOBS_TOKEN }}', ref: '${{ inputs.ref }}', path: app }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Build the installer (never published)
+        shell: bash
+        working-directory: app
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          node scripts/marty-lists.js
+          python -m pip install --quiet pillow
+          python build/installer-ui/tobmp.py
+          npx electron-builder --win --x64 --publish never > ../eb.log 2>&1 || { tail -40 ../eb.log; exit 1; }
+          mkdir -p ../rel && cp dist/*.exe ../rel/ && ls -l ../rel
+          npm i --no-save --no-audit --no-fund playwright-core@1 > /dev/null
+      - name: Install like a user, start the installed Marty, run the live screen check on it
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $setup = Get-ChildItem rel\*.exe | Select-Object -First 1
+          Start-Process -FilePath $setup.FullName -ArgumentList '/S' -Wait
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'Marty TCG Portfolio Tracker.exe' | Select-Object -First 1
+          if (-not $exe) { throw 'Marty not installed' }
+          Write-Host "installed: $($exe.FullName) $((Get-Item $exe.FullName).VersionInfo.ProductVersion)"
+          Start-Process -FilePath $exe.FullName -ArgumentList '--remote-debugging-port=9333'
+          $up = $false; for ($i = 0; $i -lt 60; $i++) { Start-Sleep 2; try { Invoke-WebRequest -UseBasicParsing http://localhost:9333/json/version | Out-Null; $up = $true; break } catch {} }
+          if (-not $up) { throw 'installed Marty did not open' }
+          Start-Sleep 20
+          $env:PLAYWRIGHT = (Resolve-Path app\node_modules\playwright-core).Path
+          Push-Location app; node tools/livecheck.js; $code = $LASTEXITCODE; Pop-Location
+          New-Item -ItemType Directory -Force shots | Out-Null; Copy-Item app\out\livecheck\* shots\ -Recurse -ErrorAction SilentlyContinue
+          if ($code -ne 0) { throw "live screen check on the installed Marty found problems (exit $code)" }
+          Write-Host 'PASS: installed on a clean Windows computer; every live screen check passed on the installed Marty'
+      - name: Report and pictures to the test address
+        if: always()
+        shell: bash
+        run: |
+          [ -d shots ] || exit 0
+          clean() { node -e 'const s=process.argv[1]||"";const m=s.match(/Bearer\s+([A-Za-z0-9_.-]+)/);process.stdout.write(m?m[1]:s.replace(/\s+/g,""))' "$1"; }
+          T=$(clean "$CLOUDFLARE_API_TOKEN"); A=$(clean "$CLOUDFLARE_ACCOUNT_ID")
+          echo "::add-mask::$T"
+          v=$(curl -fsS -H "Authorization: Bearer $T" "https://api.cloudflare.com/client/v4/accounts/$A/tokens/verify" || curl -fsS -H "Authorization: Bearer $T" "https://api.cloudflare.com/client/v4/user/tokens/verify")
+          export AWS_ACCESS_KEY_ID=$(printf %s "$v" | node -pe 'JSON.parse(require("fs").readFileSync(0)).result.id')
+          export AWS_SECRET_ACCESS_KEY=$(printf %s "$T" | sha256sum | cut -d' ' -f1)
+          echo "::add-mask::$AWS_SECRET_ACCESS_KEY"
+          export AWS_DEFAULT_REGION=auto AWS_REQUEST_CHECKSUM_CALCULATION=when_required AWS_RESPONSE_CHECKSUM_VALIDATION=when_required
+          aws s3 cp shots "s3://marty-files/app-test-shots/${{ github.run_id }}/" --recursive --endpoint-url "https://$A.r2.cloudflarestorage.com" --only-show-errors
+          ls shots | sed "s#^#https://files.martytcg.com/app-test-shots/${{ github.run_id }}/#"
