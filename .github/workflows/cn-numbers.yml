@@ -24,6 +24,28 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Chinese search file with products (23 Dec 2026)
+        # the app's Chinese search reads sets/cn-cards.json; products now go in it with their set address and year (the
+        # price book writes the same on its next Chinese pass) – rebuilt here from the live pages at once
+        run: |
+          cd jobs && node -e "
+          const { GitHub } = require('./build/gh');
+          (async () => {
+            const gh = new GitHub({ repo: 'earnviacrypto/minty-prices', token: process.env.GITHUB_TOKEN, fetch, log: console.log });
+            const get = async k => { const r = await fetch('https://files.martytcg.com/prices/sets/' + k + '.json?t=' + Date.now()); return r.ok ? r.json() : null; };
+            const idx = await get('cn-index'), cards = []; let pages = 0, prods = 0;
+            for (const s of idx.sets || []) {
+              let d; try { d = await get(s.key); } catch (_) { continue; }
+              if (!d || !Array.isArray(d.results)) continue; pages++;
+              const name = (d.aka && d.aka[0]) || d.set, yr = (/^(19|20)\\d\\d/.exec(String(d.released || '')) || [''])[0];
+              for (const r of d.results) { const pi = r.refs && r.refs.pokeinvest && r.refs.pokeinvest.id; if (!pi) continue; const p0 = (r.printings || [])[0] || {};
+                if (r.kind === 'sealed') prods++;
+                cards.push([name, String(r.number || ''), r.name, p0.price || null, pi, r.image || '', r.rarity || '', r.url || '', p0.printing || '', r.kind === 'sealed' ? 'sealed' : '', r.setKey || s.key, r.year || yr]); }
+            }
+            if (pages < 70 || cards.length < 5000) throw new Error('too few pages/cards: ' + pages + ' ' + cards.length);
+            await gh.put('prices', 'sets/cn-cards.json', Buffer.from(JSON.stringify({ key: 'cn-cards', built: new Date().toISOString(), fields: ['set', 'number', 'name', 'price', 'pi', 'image', 'rarity', 'url', 'printing', 'kind', 'setKey', 'year'], cards, results: [] })));
+            console.log('Chinese search file: pages', pages, 'rows', cards.length, 'products', prods);
+          })().catch(e => { console.error(e); process.exit(1); });"
       - name: Repair the pages
         run: |
           cd jobs && node -e "
