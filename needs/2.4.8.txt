@@ -1,5 +1,3 @@
-https://files.martytcg.com/app-test/latest.json
-https://files.martytcg.com/app/latest.json
 https://files.martytcg.com/cards/ca-promo-sdcc-2026-back.webp
 https://files.martytcg.com/cards/tp-bp-advch-pack.png
 https://files.martytcg.com/media/ca-back-demo-philly.webp
