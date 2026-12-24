@@ -47,6 +47,7 @@ jobs:
           $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter 'Marty TCG Portfolio Tracker.exe' | Select-Object -First 1
           if (-not $exe) { throw 'Marty not installed' }
           Write-Host "installed: $($exe.FullName) $((Get-Item $exe.FullName).VersionInfo.ProductVersion)"
+          $env:TCG_BACKUP_PATH = "$env:RUNNER_TEMP\marty-test-backup.zip"   # first-use check saves its backup here, no Save window
           Start-Process -FilePath $exe.FullName -ArgumentList '--remote-debugging-port=9333'
           $up = $false; for ($i = 0; $i -lt 60; $i++) { Start-Sleep 2; try { Invoke-WebRequest -UseBasicParsing http://localhost:9333/json/version | Out-Null; $up = $true; break } catch {} }
           if (-not $up) { throw 'installed Marty did not open' }
@@ -55,7 +56,11 @@ jobs:
           Push-Location app; node tools/livecheck.js; $code = $LASTEXITCODE; Pop-Location
           New-Item -ItemType Directory -Force shots | Out-Null; Copy-Item app\out\livecheck\* shots\ -Recurse -ErrorAction SilentlyContinue
           if ($code -ne 0) { throw "live screen check on the installed Marty found problems (exit $code)" }
-          Write-Host 'PASS: installed on a clean Windows computer; every live screen check passed on the installed Marty'
+          # first use: add a card like a new user, check its price and picture, save a backup and read it back
+          $env:FIRSTUSE_SHOTS = (Resolve-Path shots).Path
+          Push-Location app; node tools/firstuse.js; $fu = $LASTEXITCODE; Pop-Location
+          if ($fu -ne 0) { throw "first-use check on the installed Marty found problems (exit $fu)" }
+          Write-Host 'PASS: installed on a clean Windows computer; every live screen check and the first-use check (add a card, price, picture, backup) passed on the installed Marty'
       - name: Report and pictures to the test address
         if: always()
         shell: bash
