@@ -252,6 +252,10 @@ jobs:
           etmin() { [ -n "$1" ] && TZ=America/New_York date -d "$1" +%H%M || echo 0000; }
           l=$(last "Storage check")
           if [ "$(busy 'Storage check')" = "0" ] && { [ -z "$l" ] || [ $(( now - $(date -d "$l" +%s) )) -ge 10500 ]; }; then gh workflow run storecheck.yml --ref main && echo "storage check started"; fi
+          # the app's daily price audit (24 Dec 2026: GitHub's own schedule for it did not fire and the Watchdog went red) – started here
+          # from 06:41 New York time if it has not run today; its own schedule stays as a second chance
+          l=$(last "App price audit (daily)")
+          if [ "$hm" -ge 0641 ] && [ "$(busy 'App price audit (daily)')" = "0" ] && [ "$(etday "$l")" != "$today" ]; then gh workflow run appaudit.yml --ref main && echo "app price audit started"; fi
           l=$(last "CardTrader pictures")
           if [ "$hm" -ge 0343 ] && [ "$(busy 'CardTrader pictures')" = "0" ] && [ "$(etday "$l")" != "$today" ]; then gh workflow run pictures-ct.yml --ref main && echo "picture job started"; fi
           l=$(last "Price history to R2")
