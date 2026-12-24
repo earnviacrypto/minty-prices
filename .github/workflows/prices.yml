@@ -256,6 +256,9 @@ jobs:
           # from 06:41 New York time if it has not run today; its own schedule stays as a second chance
           l=$(last "App price audit (daily)")
           if [ "$hm" -ge 0641 ] && [ "$(busy 'App price audit (daily)')" = "0" ] && [ "$(etday "$l")" != "$today" ]; then gh workflow run appaudit.yml --ref main && echo "app price audit started"; fi
+          # the weekly Chinese card list (cncorpus.yml) – same reason as the audit: started here when its last run is a week old
+          l=$(last "Chinese card list")
+          if [ "$(busy 'Chinese card list')" = "0" ] && { [ -z "$l" ] || [ $(( now - $(date -d "$l" +%s) )) -ge 604800 ]; }; then gh workflow run cncorpus.yml --ref main && echo "Chinese card list started"; fi
           l=$(last "CardTrader pictures")
           if [ "$hm" -ge 0343 ] && [ "$(busy 'CardTrader pictures')" = "0" ] && [ "$(etday "$l")" != "$today" ]; then gh workflow run pictures-ct.yml --ref main && echo "picture job started"; fi
           l=$(last "Price history to R2")
