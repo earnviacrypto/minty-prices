@@ -54,7 +54,7 @@ jobs:
             (async () => {
               let old = {}; try { const r = await fetch("https://files.martytcg.com/prices/sets-fingerprints.json?t=" + Date.now()); if (r.ok) old = (await r.json()).pages || {}; } catch (_) {}
               const now = {}, up = [];
-              for (const f of fs.readdirSync(dir)) { const h = crypto.createHash("sha256").update(fs.readFileSync(dir + "/" + f)).digest("hex").slice(0, 32); now[f] = h; if (old[f] !== h) up.push(f); }
+              for (const f of fs.readdirSync(dir)) { let body = fs.readFileSync(dir + "/" + f, "utf8"); try { const j = JSON.parse(body); delete j.built; body = JSON.stringify(j); } catch (_) {} /* the build time is stamped in every page – it is not a change */ const h = crypto.createHash("sha256").update(body).digest("hex").slice(0, 32); now[f] = h; if (old[f] !== h) up.push(f); }
               fs.mkdirSync("/tmp/up", { recursive: true }); for (const f of up) fs.copyFileSync(dir + "/" + f, "/tmp/up/" + f);
               fs.writeFileSync("/tmp/sets-fingerprints.json", JSON.stringify({ updated: new Date().toISOString(), pages: now }));
               console.log("set pages: " + up.length + " changed of " + Object.keys(now).length);
