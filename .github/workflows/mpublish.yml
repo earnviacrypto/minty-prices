@@ -4,11 +4,8 @@ name: Marty-numbered data files
 on:
   workflow_dispatch:
   # started on time by our server's timer (sync-worker JOBS), not GitHub's schedule
-  # right after the price job (7 Dec 2026: GitHub ran the hourly slot once in five hours, so the app's Marty-numbered
-  # price files stayed a day old and Price lookup kept reading them again – his "it just keeps on rotating")
-  workflow_run:
-    workflows: ['Prices']
-    types: [completed]
+  # (25 Dec 2026: it was also started after every price run, so it – and Set pages after it – ran twice an hour; the timer at
+  # :52 comes after the price run, which now ends around :40)
 permissions:
   contents: read
 concurrency:

@@ -46,5 +46,20 @@ jobs:
           export AWS_SECRET_ACCESS_KEY=$(printf %s "$CLOUDFLARE_API_TOKEN" | sha256sum | cut -d' ' -f1)
           echo "::add-mask::$AWS_SECRET_ACCESS_KEY"
           export AWS_DEFAULT_REGION=auto AWS_REQUEST_CHECKSUM_CALCULATION=when_required AWS_RESPONSE_CHECKSUM_VALIDATION=when_required
-          for base in prices m/prices; do aws s3 cp /tmp/setpages/sets "s3://marty-files/$base/sets/" --recursive --content-type application/json --endpoint-url "https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com" --only-show-errors; done
-          echo "set pages uploaded: $(ls /tmp/setpages/sets | wc -l)"
+          # ONLY CHANGED PAGES (25 Dec 2026): every run copied all ~5,070 pages twice (~10,000 writes) about twice an hour – some
+          # 525,000 writes a day, far past the storage's free 1 million a month, and he was billed. Each page's fingerprint is kept
+          # in prices/sets-fingerprints.json (read for free over the public address); only pages whose fingerprint changed go up.
+          node -e '
+            const fs = require("fs"), crypto = require("crypto"), dir = "/tmp/setpages/sets";
+            (async () => {
+              let old = {}; try { const r = await fetch("https://files.martytcg.com/prices/sets-fingerprints.json?t=" + Date.now()); if (r.ok) old = (await r.json()).pages || {}; } catch (_) {}
+              const now = {}, up = [];
+              for (const f of fs.readdirSync(dir)) { const h = crypto.createHash("sha256").update(fs.readFileSync(dir + "/" + f)).digest("hex").slice(0, 32); now[f] = h; if (old[f] !== h) up.push(f); }
+              fs.mkdirSync("/tmp/up", { recursive: true }); for (const f of up) fs.copyFileSync(dir + "/" + f, "/tmp/up/" + f);
+              fs.writeFileSync("/tmp/sets-fingerprints.json", JSON.stringify({ updated: new Date().toISOString(), pages: now }));
+              console.log("set pages: " + up.length + " changed of " + Object.keys(now).length);
+            })().catch(e => { console.error(e); process.exit(1); });'
+          if [ -n "$(ls /tmp/up)" ]; then for base in prices m/prices; do aws s3 cp /tmp/up "s3://marty-files/$base/sets/" --recursive --content-type application/json --endpoint-url "https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com" --only-show-errors; done; fi
+          # the fingerprints go up last – only after the pages themselves are saved
+          aws s3 cp /tmp/sets-fingerprints.json s3://marty-files/prices/sets-fingerprints.json --content-type application/json --cache-control no-store --endpoint-url "https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com" --only-show-errors
+          echo "set pages uploaded: $(ls /tmp/up | wc -l) changed (x2 copies)"
