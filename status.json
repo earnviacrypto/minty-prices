@@ -1,7 +1,7 @@
 {
-  "pricesUpdated": "2026-12-29T20:06:10.000Z",
+  "pricesUpdated": "2026-12-30T20:05:56.000Z",
   "historyFrom": "2024-02-08",
-  "historyTo": "2026-12-29",
+  "historyTo": "2026-12-30",
   "archiveDaysLeft": 0,
   "categories": [
     1,
@@ -39,5 +39,5 @@
     92,
     95
   ],
-  "built": "2026-12-29T20:50:35.901Z"
+  "built": "2026-12-30T20:50:55.492Z"
 }
