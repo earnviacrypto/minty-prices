@@ -42,12 +42,5 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VALUES_PER_RUN: ${{ github.event.inputs.limit || '1500' }}
           VALUES_GAP_MS: '1000'
-      # 30 Dec 2026: CARDZ Market Cap graded prices (CC BY 4.0) for the held Pokémon and One Piece cards, about 120 a run,
-      # each read again after a week → prices/cardzgraded.json; mpublish adds them to the Values file where Values has none
-      - name: Graded prices from CARDZ (held cards)
-        if: always()
-        run: node build/cardzgraded-test.js && node build/cardzgraded.js
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          CARDZ_PER_RUN: '120'
-          CARDZ_GAP_MS: '1500'
+      # 30 Dec 2026: a CARDZ step for PSA 7-9 and CGC 10 was tried and removed the same day – CARDZ's card pages with those
+      # grades (/v2/cards) answer 403 to this job, and its MCP server gives PSA 10 only (already in the app from CARDZ V1)
