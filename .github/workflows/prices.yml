@@ -172,8 +172,13 @@ jobs:
           # one chart per product (31 Dec 2026, server/charts.js) – kept here, read by the app from /m/prices/ (no TCGplayer numbers in it)
           if [ -f /tmp/app/server/out/charts.json.gz ]; then for d in prices m/prices; do aws s3 cp /tmp/app/server/out/charts.json.gz "s3://marty-files/$d/charts.json.gz" --content-type application/octet-stream --endpoint-url "https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com" --only-show-errors; done; echo "charts saved: $(wc -c < /tmp/app/server/out/charts.json.gz) bytes"; fi
           echo "book saved: $(wc -c < /tmp/app/server/out/book.json) bytes"
+          # the app reads the book's Marty-numbered copy (/m/prices/book.json, made by mpublish): started now, so a new book –
+          # and the charts it names – reaches the app within minutes, not at the copy job's next hour (31 Dec 2026: the charts
+          # waited an hour while the app still read the 12:40 book)
+          curl -fsS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/actions/workflows/mpublish.yml/dispatches" -d '{"ref":"main"}' && echo "Marty-numbered copy started" || echo "Marty-numbered copy not started – its hourly run will copy it"
         env:
           JOBS_TOKEN: ${{ secrets.JOBS_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
       - name: Reported mistakes – each one checked again
         # 20 Dec 2026 (his "I do like for the same mistakes to stop coming back"): every mistake he reported is a case in the job
         # code's build/guards.json, checked every hour against what is live with the app's own code → prices/guards.json, shown in
