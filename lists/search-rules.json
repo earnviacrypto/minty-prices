@@ -1,0 +1,7 @@
+{
+  "rev": "2026-12-31a",
+  "about": "How search results are ordered when a name and full number match several cards (31 Dec 2026, his rule: the server provides the data, the app is the container). later: results whose field matches 'match' go after the others of the same match, unless the search itself matches 'unless'. A change here reaches every copy of Marty within the hour, with no installer.",
+  "later": [
+    { "field": "set", "match": "^chinese\\b", "unless": "\\bchinese\\b", "why": "27 Dec 2026: 'mew ex 205/165' opened the Chinese sv2A Mew ex instead of the 151 one" }
+  ]
+}
