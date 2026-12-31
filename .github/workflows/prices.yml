@@ -116,7 +116,7 @@ jobs:
         # item's recent eBay sales (sale price only – shipping never added; a sale whose photo shows a slab is not a raw sale) read once a week through the free keys in turn (SellerComps, eBay Sold Listings API, Trawl, CompSniper,
         # CompsAPI, SoldComps, OpenWeb Ninja, Apify, CardSight) → prices/slabs.json (figures only)
         if: always()
-        run: node build/slabs-test.js && node build/slabs.js
+        run: node build/slabs-test.js && node build/slabs-share-test.js && node build/slabs.js
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SELLERCOMPS_API_KEY: ${{ secrets.SELLERCOMPS_API_KEY }}
