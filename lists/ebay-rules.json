@@ -1,55 +1,34 @@
 {
- "rev": "2026-12-19d",
- "about": "eBay search rules (his order 19 Dec 2026: \"Shit like this should be solved on the server\"). The app builds every eBay search from this list; a fix here needs no installer. overrides: one card's exact words, keyed \"tcg:<TCGplayer product id>\".",
- "maxMinus": 12,
- "notSealed": [
-  "lot",
-  "empty",
-  "opened",
-  "code"
- ],
- "langs": [
-  "japanese",
-  "chinese",
-  "korean"
- ],
- "graders": [
-  "psa",
-  "bgs",
-  "cgc",
-  "tag",
-  "ace",
-  "sgc",
-  "beckett",
-  "graded"
- ],
- "singlesMinus": [
-  "proxy",
-  "lot"
- ],
- "gameWords": {
-  "pokemoncn": "Pokemon Chinese",
-  "pokemon": "(Pokemon,Pokémon)",
-  "magic": "MTG",
-  "yugioh": "Yugioh",
-  "onepiece": "One Piece",
-  "lorcana": "Lorcana",
-  "riftbound": "Riftbound",
-  "swu": "Star Wars Unlimited",
-  "fab": "Flesh and Blood",
-  "gundam": "Gundam",
-  "cyberpunk": "Cyberpunk",
-  "cataclysm": "Cataclysm"
- },
- "labelsOutWithNumber": [
-  "magic",
-  "cyberpunk"
- ],
- "numberBothWays": "^([A-Za-z]{1,4})\\s*(\\d+[a-z]?)$",
- "overrides": {
-  "tcg:MT-8XF9GH": {
-   "words": "Cyberpunk Jackie Welles Mama's Favorite (B152,152,Iconic)",
-   "minus": [
+  "rev": "2026-12-31a",
+  "about": "eBay search rules (his order 19 Dec 2026: \"Shit like this should be solved on the server\"). The app builds every eBay search from this list; a fix here needs no installer. overrides: one card's exact words, keyed \"tcg:<TCGplayer product id>\".",
+  "maxMinus": 24,
+  "notSealed": [
+    "lot",
+    "empty",
+    "opened",
+    "code",
+    "sleeves",
+    "sleeve",
+    "dice",
+    "guide",
+    "guides",
+    "booklet",
+    "divider",
+    "dividers",
+    "protector",
+    "magnetic",
+    "acrylic",
+    "holder",
+    "display",
+    "storage",
+    "coins"
+  ],
+  "langs": [
+    "japanese",
+    "chinese",
+    "korean"
+  ],
+  "graders": [
     "psa",
     "bgs",
     "cgc",
@@ -57,69 +36,106 @@
     "ace",
     "sgc",
     "beckett",
-    "graded",
+    "graded"
+  ],
+  "singlesMinus": [
     "proxy",
-    "lot",
-    "japanese",
-    "chinese"
-   ]
+    "lot"
+  ],
+  "gameWords": {
+    "pokemoncn": "Pokemon Chinese",
+    "pokemon": "(Pokemon,Pokémon)",
+    "magic": "MTG",
+    "yugioh": "Yugioh",
+    "onepiece": "One Piece",
+    "lorcana": "Lorcana",
+    "riftbound": "Riftbound",
+    "swu": "Star Wars Unlimited",
+    "fab": "Flesh and Blood",
+    "gundam": "Gundam",
+    "cyberpunk": "Cyberpunk",
+    "cataclysm": "Cataclysm"
   },
-  "tcg:MT-Y1FJQR": {
-   "words": "Cyberpunk Judy Alvarez Braindance Maestro (010,Pre-Release)",
-   "minus": [
-    "psa",
-    "bgs",
-    "cgc",
-    "tag",
-    "ace",
-    "sgc",
-    "beckett",
-    "graded",
-    "proxy",
-    "lot",
-    "japanese",
-    "chinese"
-   ]
-  }
- },
- "nameCuts": [
-  "\\s+-\\s+\\d+[a-z]?(?:/\\d+)?(?=\\s*(?:\\(|$))"
- ],
- "labelWords": [
-  [
-   "^build-a-bear.*$",
-   "Build-A-Bear"
+  "labelsOutWithNumber": [
+    "magic",
+    "cyberpunk"
   ],
-  [
-   "^winner pack.*$",
-   "Winner"
+  "numberBothWays": "^([A-Za-z]{1,4})\\s*(\\d+[a-z]?)$",
+  "overrides": {
+    "tcg:MT-8XF9GH": {
+      "words": "Cyberpunk Jackie Welles Mama's Favorite (B152,152,Iconic)",
+      "minus": [
+        "psa",
+        "bgs",
+        "cgc",
+        "tag",
+        "ace",
+        "sgc",
+        "beckett",
+        "graded",
+        "proxy",
+        "lot",
+        "japanese",
+        "chinese"
+      ]
+    },
+    "tcg:MT-Y1FJQR": {
+      "words": "Cyberpunk Judy Alvarez Braindance Maestro (010,Pre-Release)",
+      "minus": [
+        "psa",
+        "bgs",
+        "cgc",
+        "tag",
+        "ace",
+        "sgc",
+        "beckett",
+        "graded",
+        "proxy",
+        "lot",
+        "japanese",
+        "chinese"
+      ]
+    }
+  },
+  "nameCuts": [
+    "\\s+-\\s+\\d+[a-z]?(?:/\\d+)?(?=\\s*(?:\\(|$))"
   ],
-  [
-   "^premium card collection.*$",
-   "Premium Card Collection"
+  "labelWords": [
+    [
+      "^build-a-bear.*$",
+      "Build-A-Bear"
+    ],
+    [
+      "^winner pack.*$",
+      "Winner"
+    ],
+    [
+      "^premium card collection.*$",
+      "Premium Card Collection"
+    ],
+    [
+      "^alternate holo$",
+      ""
+    ],
+    [
+      "^(.+?) (promo|exclusive)$",
+      "$1"
+    ]
   ],
-  [
-   "^alternate holo$",
-   ""
+  "rarityOr": {
+    "cyberpunk": {
+      "IL": "Iconic"
+    }
+  },
+  "numberZeros": true,
+  "numberOff": [
+    "cataclysm"
   ],
-  [
-   "^(.+?) (promo|exclusive)$",
-   "$1"
-  ]
- ],
- "rarityOr": {
-  "cyberpunk": {
-   "IL": "Iconic"
-  }
- },
- "numberZeros": true,
- "numberOff": [
-  "cataclysm"
- ],
- "setOr": {
-  "cyberpunk": {
-   "Pre-Release Beta": "Pre-Release",
-   "Pre-Release Retail": "Pre-Release"
-  }
- }
+  "setOr": {
+    "cyberpunk": {
+      "Pre-Release Beta": "Pre-Release",
+      "Pre-Release Retail": "Pre-Release"
+    }
+  },
+  "notSealedWhy": "31 Dec 2026 (his two eBay links for Destined Rivals Elite Trainer Box): sorted by lowest price, the first 14 listings were sleeves, dice, player’s guides, dividers and display cases whose titles name the box. A word the product name itself has is kept (a Booster Display keeps display)."
 }
