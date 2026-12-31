@@ -146,7 +146,7 @@ jobs:
         # no continue-on-error (11 Dec 2026): a failure here turns the run red; the steps after it still run (if: always())
         run: |
           rm -rf /tmp/app && mv app /tmp/app
-          node /tmp/app/server/pricebook-test.js && node /tmp/app/server/pricebook.js
+          node /tmp/app/server/pricebook-test.js && node /tmp/app/server/charts-test.js && node /tmp/app/server/pricebook.js
           # the saved key and account are read the way the job code reads them (build/gh.js keyOf: a "Bearer …" line or the key with
           # its spaces and line ends removed) – 11 Dec 2026 22:21: both checks answered 400 with the key as saved, so the book was
           # priced and not saved
@@ -169,6 +169,8 @@ jobs:
           # server set pages never reached the app. Both places, every run.
           aws s3 cp "/tmp/app/server/out/graders.json" "s3://marty-files/m/prices/graders.json" --content-type application/json --endpoint-url "https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com" --only-show-errors
           if [ -d /tmp/app/server/out/sets ]; then aws s3 cp /tmp/app/server/out/sets "s3://marty-files/m/prices/sets/" --recursive --content-type application/json --endpoint-url "https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com" --only-show-errors; fi
+          # one chart per product (31 Dec 2026, server/charts.js) – kept here, read by the app from /m/prices/ (no TCGplayer numbers in it)
+          if [ -f /tmp/app/server/out/charts.json.gz ]; then for d in prices m/prices; do aws s3 cp /tmp/app/server/out/charts.json.gz "s3://marty-files/$d/charts.json.gz" --content-type application/octet-stream --endpoint-url "https://$CLOUDFLARE_ACCOUNT_ID.r2.cloudflarestorage.com" --only-show-errors; done; echo "charts saved: $(wc -c < /tmp/app/server/out/charts.json.gz) bytes"; fi
           echo "book saved: $(wc -c < /tmp/app/server/out/book.json) bytes"
         env:
           JOBS_TOKEN: ${{ secrets.JOBS_TOKEN }}
