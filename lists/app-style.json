@@ -1,0 +1,5 @@
+{
+ "rev": "2026-12-31a",
+ "_about": "Styles the server adds to the app's screens (his rule 31 Dec 2026: the app is the container; a look fixed on the server reaches every user without an installer). Plain CSS, applied after the app's own.",
+ "css": ""
+}

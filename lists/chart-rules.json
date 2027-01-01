@@ -1,0 +1,5 @@
+{
+ "rev": "2026-12-31a",
+ "_about": "How the portfolio line is drawn, set on the server: smoothW = points averaged on each side (0 = none); the window narrows at both ends so the line meets its exact first and last values.",
+ "smoothW": 8
+}
