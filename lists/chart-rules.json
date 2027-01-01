@@ -1,5 +1,7 @@
 {
- "rev": "2026-12-31a",
- "_about": "How the portfolio line is drawn, set on the server: smoothW = points averaged on each side (0 = none); the window narrows at both ends so the line meets its exact first and last values.",
- "smoothW": 8
+ "rev": "2027-01-01a",
+ "_about": "How charts are drawn, set on the server: smoothW = points averaged on each side of the portfolio line (0 = none; the window narrows at both ends so the line meets its exact first and last values); minSpan = the least height of the scale as a share of the value (0.01 = 1%, so a move of cents never fills the chart); band = pixels kept on top of a chart with a start label or Bought marks, for the label and the marks’ ×N tags.",
+ "smoothW": 8,
+ "minSpan": 0.01,
+ "band": 44
 }
