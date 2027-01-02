@@ -1,5 +1,5 @@
 {
- "rev": "2027-01-01a",
+ "rev": "2027-01-02a",
  "_about": "Styles the server adds to the app's screens (his rule 31 Dec 2026: the app is the container; a look fixed on the server reaches every user without an installer). Plain CSS, applied after the app's own.",
- "css": "[data-head]{flex:1 1 0;min-width:280px}\n[data-head]>.row{flex-wrap:nowrap;min-width:0}\n[data-head]>.row .hl{white-space:nowrap;flex:0 0 auto}\n[data-head]>.row .upd{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}\n[data-head]>.row .iconbtn{flex:0 0 auto}\n#pvbox:has(.chart:hover) [data-head=\"pv\"] .upd{visibility:hidden}\n#pvbox .pvtop{flex-wrap:wrap;row-gap:10px}"
+ "css": "[data-head]{flex:1 1 0;min-width:280px}\n[data-head]>.row{flex-wrap:nowrap;min-width:0}\n[data-head]>.row .hl{white-space:nowrap;flex:0 0 auto}\n[data-head]>.row .upd{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}\n[data-head]>.row .iconbtn{flex:0 0 auto}\n#pvbox:has(.chart:hover) [data-head=\"pv\"] .upd{visibility:hidden}\n#pvbox .pvtop{flex-wrap:wrap;row-gap:10px}\n.rkwrap{overflow-x:auto}\n@media (max-width:1100px){.rkwrap th,.rkwrap td{padding-left:7px;padding-right:7px}}"
 }
